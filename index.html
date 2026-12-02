@@ -1602,7 +1602,7 @@ aside.privacy h3{margin:0 0 6px}
     <div id="toolsP"></div>
     <div class="charts" hidden>
       <div class="panel chart"><h3>Hexágono Ubuntu</h3><div id="hexBox"></div></div>
-      <div class="panel chart"><h3>La rueda de mi liderazgo</h3><div id="wheelBox"></div></div>
+      <div class="panel chart"><h3>La huella del líder</h3><div id="wheelBox"></div></div>
     </div>
     <div class="panel" id="keepBox" hidden>
       <h3>Envíate tus resultados</h3>
@@ -1928,7 +1928,7 @@ function lectura(){
 function drawCharts(){
   var wb=$('wheelBox'),hb=$('hexBox');
   if(wheelDone()){
-    var wi=wheelIdx();wb.innerHTML='<div class="idx"><b>'+wi+'</b><span>de 100 · '+lvl(wi)+'</span><p>Índice de mi rueda</p></div><canvas id="wheelCv" width="900" height="480" role="img" aria-label="Cinco ondas, del centro hacia afuera: autopercepción, coherencia, capacidades, equipo, y cultura y propósito"></canvas><div class="bars">'+RING.slice().reverse().map(function(i){return '<div class="bar"><span>'+WHEEL[i].n+'</span><span class="track"><i style="width:'+pct(wheel.s[i])+'%;background:'+SPCOL[i]+'"></i></span><b>'+pct(wheel.s[i])+'</b></div>'}).join('')+'</div><p class="muted">Del centro hacia afuera: de lo que depende de mí a lo esencial de TMF. Más intenso el color, más alto el puntaje.</p>'+
+    var wi=wheelIdx();wb.innerHTML='<div class="idx"><b>'+wi+'</b><span>de 100 · '+lvl(wi)+'</span><p>Índice de huella</p></div><canvas id="wheelCv" width="900" height="480" role="img" aria-label="Cinco ondas, del centro hacia afuera: autopercepción, coherencia, capacidades, equipo, y cultura y propósito"></canvas><div class="bars">'+RING.slice().reverse().map(function(i){return '<div class="bar"><span>'+WHEEL[i].n+'</span><span class="track"><i style="width:'+pct(wheel.s[i])+'%;background:'+SPCOL[i]+'"></i></span><b>'+pct(wheel.s[i])+'</b></div>'}).join('')+'</div><p class="muted">Del centro hacia afuera: de lo que depende de mí a lo esencial de TMF. Más intenso el color, más alto el puntaje.</p>'+
       (wheel.a?'<p class="muted"><b>Ya tengo:</b> '+esc(wheel.a)+'</p>':'')+(wheel.b?'<p class="muted"><b>Quiero fortalecer:</b> '+esc(wheel.b)+'</p>':'')+'<div class="row"><button type="button" class="small ghost" data-flow="rueda">Revisar mis respuestas</button></div>';
     drawWheel($('wheelCv'),wheel.s,pal());
   }else wb.innerHTML='<div class="empty"><p>Cinco preguntas para mirarte como líder. Toma unos tres minutos.</p><div class="row" style="justify-content:center;margin-top:12px"><button type="button" data-flow="rueda">'+(wheel.s.some(Boolean)?'Continuar la rueda':'Empezar la rueda')+'</button></div></div>';
@@ -1942,7 +1942,7 @@ function drawCharts(){
 function myCode(){return (wheelDone()?wheel.s.join(''):'')+(hexDone()?ans.join(''):'')}
 function summaryText(){
   var n=nm.value.trim(),t='Mi perfil de liderazgo'+(n?' · '+n:'')+' · Ubuntu en acción, TMF Group Perú\n';
-  if(wheelDone())t+='\nLa rueda de mi liderazgo · índice '+wheelIdx()+' / 100\n'+WHEEL.map(function(w,i){return w.n+': '+pct(wheel.s[i])+' / 100'}).join('\n')+(wheel.a?'\nYa tengo: '+wheel.a:'')+(wheel.b?'\nQuiero fortalecer: '+wheel.b:'')+'\n';
+  if(wheelDone())t+='\nLa huella del líder · Índice de huella '+wheelIdx()+' / 100\n'+WHEEL.map(function(w,i){return w.n+': '+pct(wheel.s[i])+' / 100'}).join('\n')+(wheel.a?'\nYa tengo: '+wheel.a:'')+(wheel.b?'\nQuiero fortalecer: '+wheel.b:'')+'\n';
   if(hexDone()){var sc=scores();var si=spIdx();t+='\nHexágono Ubuntu · Índice Ubuntu '+hexIdx()+' / 100 ('+lvl(hexIdx())+')\n'+POWERS.map(function(P,i){return P.n+': '+si[i]+' / 100'}).join('\n')+'\n'}
   var sc2=SHORT['UP'+myCode()];return t+'\nMi código para recuperarlo: '+(sc2&&sc2.length===6?sc2:myCode());
 }
@@ -1999,11 +1999,11 @@ function restoreCode(v){v=(v||'').trim();
 function renderTools(){
   var w=wheel.s.filter(Boolean).length,hh=ans.filter(Boolean).length;
   var TT={
-   hex:{id:'hex',c:'#B77BC8',c2:'#5B5BD6',no:'Personal · 1 de 2',tags:['Construcción del líder','7 min'],h:'Hexágono Ubuntu',d:'24 afirmaciones sobre lo que haces habitualmente. Te da tu Índice Ubuntu de 0 a 100, para compararlo en el Taller 4, el 18 de diciembre.',n:hh,of:24,ok:hexDone()?'Completo · Índice Ubuntu '+hexIdx()+' de 100':''},
-   rueda:{id:'rueda',c:'#2FB7B0',c2:'#1267E0',no:'Personal · 2 de 2',tags:['Rueda del liderazgo','2 min'],h:'La rueda de mi liderazgo',d:'Cinco preguntas para mirarte como líder y dos para decidir qué quieres fortalecer.',n:w,of:5,ok:wheelDone()?'Completo · índice '+wheelIdx()+' de 100':''},
-   piloto:{id:'piloto',c:'#C98A4B',c2:'#D9738F',no:'Equipo · 1 de 2',tags:['Piloto de un mes','8 pasos'],h:'Ritual de mi equipo',d:'El ritual que tu equipo practicará durante un mes: qué hacen, cuándo, quién conduce y cómo sabrán que funciona.',n:teams.length?1:0,of:0,ti:teams.length?0:null},
-   compr:{id:'compr',c:'#5B5BD6',c2:'#1267E0',no:'Equipo · 2 de 2',tags:['Círculo de dirección','5 pasos'],h:'Compromiso del círculo de dirección con los equipos',d:'Qué protege, cómo acompaña y cómo reconoce el círculo de dirección los rituales de sus equipos.',n:compr?1:0,of:0},
-   lideres:{id:'lideres',c:'#D9738F',c2:'#5B5BD6',no:'Círculo de líderes · 1 de 1',tags:['Líderes por área','8 pasos'],h:'Compromiso de los líderes por área',d:'El ritual del círculo de líderes: compartir buenas prácticas y oportunidades de mejora entre las áreas, con sus acuerdos.',n:lid?1:0,of:0}
+   hex:{id:'hex',c:'#B77BC8',c2:'#5B5BD6',no:'Personal · 1 de 2',tags:['Construcción del líder','Índice Ubuntu','7 min'],h:'Hexágono Ubuntu',d:'24 afirmaciones sobre lo que haces habitualmente. Te da tu Índice Ubuntu de 0 a 100, para compararlo en el Taller 4, el 18 de diciembre.',n:hh,of:24,ok:hexDone()?'Completo · Índice Ubuntu '+hexIdx()+' de 100':''},
+   rueda:{id:'rueda',c:'#2FB7B0',c2:'#1267E0',no:'Personal · 2 de 2',tags:['Huella del líder','Índice de huella','2 min'],h:'La huella del líder',d:'Cinco preguntas para mirarte como líder y dos para decidir qué quieres fortalecer.',n:w,of:5,ok:wheelDone()?'Completo · Índice de huella '+wheelIdx()+' de 100':''},
+   piloto:{id:'piloto',c:'#C98A4B',c2:'#D9738F',no:'Equipo · 1 de 2',tags:['Rituales con sentido','Piloto de un mes','8 pasos'],h:'Ritual de mi equipo',d:'El ritual que tu equipo practicará durante un mes: qué hacen, cuándo, quién conduce y cómo sabrán que funciona.',n:teams.length?1:0,of:0,ti:teams.length?0:null},
+   compr:{id:'compr',c:'#5B5BD6',c2:'#1267E0',no:'Equipo · 2 de 2',tags:['El respaldo de la dirección','5 pasos'],h:'Compromiso del círculo de dirección con los equipos',d:'Qué protege, cómo acompaña y cómo reconoce el círculo de dirección los rituales de sus equipos.',n:compr?1:0,of:0},
+   lideres:{id:'lideres',c:'#D9738F',c2:'#5B5BD6',no:'Círculo de líderes · 1 de 1',tags:['El círculo de líderes','8 pasos'],h:'Compromiso de los líderes por área',d:'El ritual del círculo de líderes: compartir buenas prácticas y oportunidades de mejora entre las áreas, con sus acuerdos.',n:lid?1:0,of:0}
   };
   function card(x){
     var st=x.of?(x.n===0?'Sin empezar':x.n<x.of?x.n+' de '+x.of:(x.ok||'Completo')):(x.n?'Completo':'Sin empezar');
@@ -2047,7 +2047,7 @@ function stepsBase(key,team){
   }
   function f(key2,q,help,ph,type,opt){return{k:'Piloto de un mes',q:q,help:help,ph:ph,type:type||'text',opt:opt,val:function(){return team[key2]},set:function(v){team[key2]=v;saveTeams()}}}
   function W(i){return wheelDone()?'<b>'+WHEEL[i].n+'</b> '+pct(wheel.s[i])+'/100':''}
-  function C(tool,body){return function(){var b=body();return '<p class="ctx-t">Lo que traes de '+tool+'</p><p>'+(b||'Completa '+(tool==='tu rueda'?'La rueda de mi liderazgo':'el Hexágono Ubuntu')+' en Mi espacio y aquí verás tu punto de partida.')+'</p>'}}
+  function C(tool,body){return function(){var b=body();return '<p class="ctx-t">Lo que traes de '+tool+'</p><p>'+(b||'Completa '+(tool==='tu rueda'?'La huella del líder':'el Hexágono Ubuntu')+' en Mi espacio y aquí verás tu punto de partida.')+'</p>'}}
   function X(st,k,ctx){st.k=k;st.ctx=ctx;return st}
   function hexLine(){if(!hexDone())return '';var sc=scores(),mx=Math.max.apply(null,sc),mn=Math.min.apply(null,sc);
     return 'Tu práctica más constante: <b>'+POWERS.filter(function(_,i){return sc[i]===mx}).map(function(P){return P.n}).join(' y ')+'</b>. Más espacio para crecer: <b>'+POWERS.filter(function(_,i){return sc[i]===mn}).map(function(P){return P.n}).join(' y ')+'</b>. Compártelo con tu equipo antes de elegir.'}
@@ -2072,7 +2072,7 @@ var INTRO={
   need:"Tu última semana real de trabajo, con sus cierres y sus imprevistos. No tu mejor día.",
   res:"Un Índice Ubuntu de 0 a 100, un gráfico de seis vértices y una lectura de dónde está tu práctica más constante y dónde hay más espacio.",
   tips:["Responde por lo que hiciste, no por lo que sabes que deberías hacer.","Si dudas entre dos números, elige el menor. Un puntaje honesto te sirve más que uno alto.","Cada afirmación trae la frecuencia debajo de cada opción (por ejemplo, «una o dos veces al mes»). Úsala como referencia, no tu impresión general.","Muy revelador y opcional: pide a una persona de confianza que conteste las mismas 24 afirmaciones sobre ti. Las diferencias valen más que el promedio."]},
- rueda:{title:"La rueda de mi liderazgo",lead:"Cinco preguntas para mirarte como líder, desde lo que depende de ti hasta lo esencial de TMF, y dos para decidir qué quieres fortalecer.",
+ rueda:{title:"La huella del líder",lead:"Cinco preguntas para mirarte como líder, desde lo que depende de ti hasta lo esencial de TMF, y dos para decidir qué quieres fortalecer.",
   para:"Tener una mirada rápida de tu liderazgo antes de elegir el ritual de tu equipo. Los resultados aparecen como contexto cuando diseñes tu ritual.",
   quien:"Individual, unos 2 minutos. Las notas que escribas son solo para ti.",
   need:"Un par de situaciones recientes de tu equipo en la cabeza. Responde pensando en ellas.",
@@ -2160,7 +2160,7 @@ function introHTML(it){
    (it.ej?'<details class="tip exfull"><summary>Ver un ejemplo completo (ilustrativo)</summary><dl>'+it.ej.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl><p class="legend" style="margin-top:10px">Es un ejemplo para orientarte. Cámbialo por la realidad de tu equipo.</p></details>':'')+'</div>'}
 function exHTML(s){return s.ex&&(s.type==="text"||s.type==="long")?'<div class="exs"><p class="ctx-t">Ejemplos (toca uno para usarlo como punto de partida)</p>'+s.ex.map(function(x,i){return '<button type="button" class="exbtn" data-x="'+i+'">'+esc(x)+'</button>'}).join('')+'</div>':''}
 
-var FT={rueda:'La rueda de mi liderazgo',hex:'Hexágono Ubuntu',piloto:'Ritual de mi equipo',compr:'Compromiso del círculo de dirección con los equipos',lideres:'Compromiso de los líderes por área'};
+var FT={rueda:'La huella del líder',hex:'Hexágono Ubuntu',piloto:'Ritual de mi equipo',compr:'Compromiso del círculo de dirección con los equipos',lideres:'Compromiso de los líderes por área'};
 function openFlow(key,ti){
   var team=null,isNew=ti==null;
   if(key==='piloto'){if(ti==null){team={equipo:eq.n||'',para:'',poder:'',gesto:'',freq:'',con:'',senal:'',disp:'',inicio:today()};teams.push(team);ti=teams.length-1}else team=teams[ti]}
@@ -2621,7 +2621,7 @@ async function buildProfile(){
     y=Math.max(y,270)+22;
     var wl=[];if(wheel.a)wl.push(['Ya tengo',wheel.a]);if(wheel.b)wl.push(['Quiero fortalecer',wheel.b]);
     y+=toolBand(c,y,hexDone()?{eyebrow:'Personal',title:'Hexágono Ubuntu',draw:function(t){drawHex(t,sc,LIGHT)},rows:POWERS.map(function(P,i){return [P.n,spIdx()[i]/20,spIdx()[i]+' / 100',SPCOL[i]]}),rh:62,notes:[['Lectura',lectura()]]}:{empty:1,eyebrow:'Personal',title:'Hexágono Ubuntu'})+26;
-    toolBand(c,y,wn?{eyebrow:'Personal',title:'La rueda de mi liderazgo',draw:function(t){drawWheel(t,wheel.s,LIGHT)},rows:RING.slice().reverse().map(function(i){return [WHEEL[i].n,wheel.s[i]?(wheel.s[i]-1)*1.25:0,pct(wheel.s[i])+' / 100',SPCOL[i]]}),rh:66,notes:[['Índice de mi rueda',wheelIdx()+' / 100 · '+lvl(wheelIdx())]].concat(wl)}:{empty:1,eyebrow:'Personal',title:'La rueda de mi liderazgo'});});
+    toolBand(c,y,wn?{eyebrow:'Personal',title:'La huella del líder',draw:function(t){drawWheel(t,wheel.s,LIGHT)},rows:RING.slice().reverse().map(function(i){return [WHEEL[i].n,wheel.s[i]?(wheel.s[i]-1)*1.25:0,pct(wheel.s[i])+' / 100',SPCOL[i]]}),rh:66,notes:[['Índice de huella',wheelIdx()+' / 100 · '+lvl(wheelIdx())]].concat(wl)}:{empty:1,eyebrow:'Personal',title:'La huella del líder'});});
   var items=[],dn=[];WHEEL.forEach(function(w,i){if(wheel.n[i])dn.push([w.n,wheel.n[i]])});
   if(dn.length)items.push({h:notesH(c,dn),draw:function(c,y){return notesBand(c,y,dn)}});
   teams.forEach(function(t){items.push({h:teamBand(c,0,t,true),draw:function(c,y){return teamBand(c,y,t)}})});
@@ -2761,13 +2761,13 @@ var T3={
       mat:'Celular o laptop.',
       prod:'Tu Índice Ubuntu de noviembre y el superpoder que llevas al diseño del ritual.',link:['#perfil','Abrir Mi espacio']}
    ]},
-   {t:'La rueda de mi liderazgo',m:10,d:'Cómo impacto, de mí hacia TMF.',blocks:[
+   {t:'La huella del líder',m:10,d:'Cómo impacto, de mí hacia TMF.',blocks:[
      {type:'tema',k:'Cómo impacto',t:'Cinco dimensiones, de mí hacia TMF',
       lead:'Ya sé cómo estoy. Ahora miro <b>cómo impacto</b>. Como ondas en el agua, lo que hago <b>empieza en mí</b> y llega, onda a onda, hasta <b>lo esencial de TMF</b>.',
       body:'La autopercepción se completa con la mirada de los demás: lo que creo que aporto no siempre es lo que mi equipo ve. Por eso, después del taller, pregúntale a alguien de tu equipo cómo te ve en tu dimensión más frágil.',
       viz:'rueda',cap:'Las cinco dimensiones, del centro hacia afuera. Pasa el cursor por cada onda para ver su pregunta.',
       take:'Lo que empieza en mí llega hasta TMF.',src:['blind','purpose']},
-     {type:'din',t:'La rueda de mi liderazgo',fmt:'ind',m:6,
+     {type:'din',t:'La huella del líder',fmt:'ind',m:6,
       para:'Ver cómo impacto hoy en las cinco dimensiones que el ritual va a tocar.',
       pasos:['Abre <b>Mi espacio</b> y responde las cinco preguntas.','Mira tu rueda: ¿cuál es tu dimensión <b>más sólida</b> y cuál la <b>más frágil</b>?','Anota en una frase por qué crees que la más frágil está así.'],
       mat:'Celular o laptop.',
@@ -2897,7 +2897,7 @@ var FRA=[['Cada ','cuándo','El momento que lo activa y su frecuencia, puesto en
 var FRC={'Coherencia':3,'Capacidades':2,'Equipo':1,'Cultura y propósito':4,'Autopercepción':0};
 function fraCol(f){var d=f[3].split(' · ')[1];return d in FRC?SPCOL[FRC[d]]:SPCOL[5]}
 function vizFra(){function grp(tool,lab){return '<div class="g"><p class="gl">'+lab+'</p><ul>'+FRA.filter(function(f){return f[3].indexOf(tool)===0}).map(function(f){return '<li style="--dot:'+fraCol(f)+'"><span>'+f[3].split(' · ')[1]+'</span><b>'+f[1]+'</b></li>'}).join('')+'</ul></div>'}
-  return '<div class="vz vz-fra"><p class="f">«'+FRA.map(function(f){return f[0]+'<span class="hot s"'+nAttr(f[2]+' Viene de: '+f[3]+'.')+' style="--dot:'+fraCol(f)+'">'+f[1]+'</span>'}).join('')+'.»</p><div class="map2">'+grp('Rueda','De la rueda de mi liderazgo')+grp('Hexágono','Del Hexágono Ubuntu')+'</div></div>'}
+  return '<div class="vz vz-fra"><p class="f">«'+FRA.map(function(f){return f[0]+'<span class="hot s"'+nAttr(f[2]+' Viene de: '+f[3]+'.')+' style="--dot:'+fraCol(f)+'">'+f[1]+'</span>'}).join('')+'.»</p><div class="map2">'+grp('Rueda','De la huella del líder')+grp('Hexágono','Del Hexágono Ubuntu')+'</div></div>'}
 var EJF=['Cada lunes, al abrir la reunión','quien conduce esa semana','todo el equipo','elige un principio de TMF y cuenta en cinco minutos una situación reciente en la que lo vimos en acción con un cliente','que todo el equipo le hable al cliente con una misma voz','la Comunicación','lo hacemos 4 de 4 lunes, si el equipo lo siente útil en el check-in y si el cliente recibe un mismo mensaje de todos'];
 function vizEjf(){return '<div class="vz vz-fra vz-ejf"><p class="f">«'+FRA.map(function(f,i){var s=f[0];if(i===0)s='';return s+'<span class="hot s"'+nAttr(f[1]+' · '+f[3])+' style="--dot:'+fraCol(f)+'">'+EJF[i]+'</span>'}).join('')+'.»</p><p class="ej-src">Inspirado en un caso real: el <i>line-up</i> diario de Ritz-Carlton. Desde 1983, al inicio de cada turno y en todas las áreas, el equipo dedica no más de diez minutos a uno de sus principios. <a href="'+L.ritz[2]+'" target="_blank" rel="noopener">'+esc(L.ritz[0])+'</a> · '+esc(L.ritz[1])+'</p></div>'}
 function vizCiclo(){var C=[['Hoy · Taller 3','Una dimensión, un superpoder','El equipo elige lo que más necesita el área y lo practica durante un mes, hasta el Taller 4.'],['Taller 4','Medimos','Volvemos al Hexágono y a las tres señales del ritual: ¿qué cambió y para quién?'],['Después','Sumamos la siguiente','El mismo ritual suma una dimensión de la rueda. No es otra tarea: es el mismo gesto, más profundo.'],['Con el tiempo','Cultura Ubuntu','Cada equipo, a su ritmo, alinea su forma de trabajar con el propósito de TMF.']];
@@ -2955,10 +2955,11 @@ function t3Page(){var h='';
     if(M.close)h+=vizIdeas()+(M.after?'<p class="ed-after">'+M.after+supHTML(M.src)+'</p>':'')+(T3.closeNote?'<div class="note">'+T3.closeNote+'</div>':'');
     h+='</section>'});
   h+='<section class="mom ed-src" id="'+T3.key+'-fuentes"><p class="mom-k">Para profundizar</p><h2>Fuentes</h2><ol>'+T3.src.map(function(k,i){var e=L[k];return '<li id="'+T3.key+'-f'+(i+1)+'"><a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> <span>'+esc(e[1])+'</span></li>'}).join('')+
-    '</ol></section>';
+    '</ol><p class="ed-after"><b>Nota de actualización.</b> '+UPD_NOTE+'</p></section>';
   return h}
 
 /* ---------- La presentación (y su PDF): mismas secciones, mismo orden ---------- */
+var UPD_NOTE='Nombres actualizados en diciembre de 2026 para fortalecer los conceptos del programa: la <b>construcción del líder</b> se mide con el <b>Índice Ubuntu</b> y se ve en el <b>Hexágono Ubuntu</b>; la <b>huella del líder</b> se mide con el <b>Índice de huella</b> y se ve en la <b>rueda de cinco círculos</b>. El contenido del taller no cambió.';
 function t3Slides(){var S=[],alt=0;
   function add(cls,inner){S.push({html:'<div class="slide sx '+cls+'">'+inner+'</div>'})}
   S.push({html:'<div class="slide cover sx-cover"><img src="img/'+T3.photo+'.jpg" alt=""><div class="tx"><p class="eyebrow">Taller '+T3.num+' de 4 · Ubuntu en acción</p><h2 class="xl">'+T3.title+'</h2></div></div>'});
@@ -2978,6 +2979,7 @@ function t3Slides(){var S=[],alt=0;
       if(b.type==='nota'){add('v-quote sx-nota','<div class="tx"><p class="eyebrow">'+mk+' · '+b.t+' · '+FMT[b.fmt][0]+' · '+b.m+' min</p><h2>'+b.txt+'</h2></div>');return}
       add(bg+' sx-tema sx-'+b.viz+(b.wide?' sx-wide':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="lead">'+b.lead+'</p><p class="take">'+b.take+'</p>'+slLinks(b.src)+'</div><figure class="vz-wrap">'+VIZ[b.viz]()+'</figure>')})});
   add('bg-b sx-fuentes','<div class="tx"><p class="eyebrow">Para profundizar</p><h2>Fuentes</h2><ol'+(T3.src.length>12?' class="c2"':'')+'>'+T3.src.map(function(k){var e=L[k];return '<li><a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> · '+esc(e[1])+'</li>'}).join('')+'</ol></div>');
+  add('v-quote sx-nota sx-upd','<div class="tx"><p class="eyebrow">Nota de actualización · Diciembre 2026</p><h2>Afinamos los nombres para fortalecer los conceptos</h2><p class="sp-p">'+UPD_NOTE+'</p></div>');
   return S}
 function renderDoc(D){var keep=T3;T3=D;if(D.nm==null)prepDoc(D);
   DECKS[D.key]={title:'Taller '+D.num+' · '+D.title.replace(/<[^>]+>/g,''),slides:t3Slides()};
@@ -3035,13 +3037,13 @@ var T1D={key:'t1',num:1,photo:'t1',title:'¿Cómo lideras cuando no tienes todas
       viz:'lid',cap:'Tres ideas que sostienen la definición. Pasa el cursor por cada una para ver un ejemplo.',
       take:'¿Qué necesita esta situación de mí?',src:['uncert','psafe','change']}
    ]},
-   {t:'La rueda de mi liderazgo',d:'Cinco preguntas para mirarme.',blocks:[
+   {t:'La huella del líder',d:'Cinco preguntas para mirarme.',blocks:[
      {type:'tema',k:'Mirarme',t:'Cinco preguntas, de mí hacia TMF',
       lead:'Antes de decidir qué quiero cambiar, me miro con honestidad. La rueda hace <b>cinco preguntas</b>, una por dimensión, y va <b>de mí hacia lo esencial de TMF</b>.',
       body:'Autopercepción: ¿qué aporto? Equipo: ¿qué necesita cada persona? Capacidades: ¿desarrollo capacidad en otros? Coherencia: ¿qué pienso, qué siento y qué hago? Cultura y propósito: ¿qué hago visible de la cultura de TMF? En el Taller 1 la dibujamos en papel; hoy queda registrada en <a href="#perfil">Mi espacio</a>.',
       viz:'rueda',cap:'Las cinco dimensiones de la rueda, del centro hacia afuera. Pasa el cursor por cada onda para ver su pregunta.',
       take:'Lo que empieza en mí llega hasta TMF.',src:['blind']},
-     {type:'din',t:'La rueda de mi liderazgo',fmt:'indpair',m:15,
+     {type:'din',t:'La huella del líder',fmt:'indpair',m:15,
       para:'Mirarme con honestidad antes de decidir qué quiero cambiar.',
       pasos:['Cada persona responde las <b>cinco preguntas</b> de la rueda.','Mira su rueda: ¿qué dimensión es la <b>más sólida</b> y cuál la <b>más frágil</b>?','En parejas: ¿qué descubriste que ya tienes? ¿Qué quisieras fortalecer?'],
       mat:'La rueda en papel, o celular o laptop.',
