@@ -1921,9 +1921,10 @@ function drawWheel(cv,s,p){
 }
 function lectura(){
   var sc=scores(),mx=Math.max.apply(null,sc),mn=Math.min.apply(null,sc);
-  var hi=POWERS.filter(function(_,i){return sc[i]===mx}).map(function(P){return P.n}).join(' y ');
-  var lo=POWERS.filter(function(_,i){return sc[i]===mn}).map(function(P){return P.n}).join(' y ');
-  var n=hexIdx();return 'Tu Índice Ubuntu es '+n+' de 100: '+lvl(n).toLowerCase()+'. '+(mx===mn?'Tus seis superpoderes están parejos hoy. Elige el que más necesita tu equipo.':'Tu práctica más constante es '+hi+'. Donde hay más espacio para crecer es '+lo+'. En el Taller 4 vuelves a medirte: subir 10 puntos en un superpoder es un avance real.');
+  function yj(a){return a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0]}
+  var hi=yj(POWERS.filter(function(_,i){return sc[i]===mx}).map(function(P){return P.n}));
+  var lo=yj(POWERS.filter(function(_,i){return sc[i]===mn}).map(function(P){return P.n}));
+  var n=hexIdx();return 'Tu Índice Ubuntu es '+n+' de 100: '+lvl(n).toLowerCase()+'. '+(mx===mn?'Tus seis superpoderes están parejos hoy. Elige el que más necesita tu equipo.':'Tu práctica más constante es '+hi+'. El mayor espacio para crecer está en '+lo+'. En el Taller 4 vuelves a medirte: subir 10 puntos en un superpoder es un avance real.');
 }
 function drawCharts(){
   var wb=$('wheelBox'),hb=$('hexBox');
@@ -2562,42 +2563,45 @@ $('allFichas').onclick=function(){fichasPDF(CARDS,'24-poderes-del-lider.pdf')};
 
 /* ---------- Mi perfil en PDF: herramientas a lo ancho y códigos como texto copiable ---------- */
 var PW=1240,PH=1754,PM=70,PCW=PW-2*PM,CONF='Confidencial · uso exclusivo para el taller en TMF Group Perú';
-function pageBase(c){sky(c,PW,PH);c.fillStyle='rgba(234,242,247,.72)';c.fillRect(0,0,PW,PH);word(c,'UBUNTU',PW/2,300,330,.5)}
-function pageFoot(c,n){txt(c,'Ubuntu en acción · '+CONF,PM,PH-56,{font:'500 17px '+FB,color:MUT,lh:24});txt(c,'Página '+n,PW-PM,PH-56,{font:'500 17px '+FB,color:MUT,lh:24,align:'right'})}
+function pageBase(c){sky(c,PW,PH);c.fillStyle='rgba(234,242,247,.8)';c.fillRect(0,0,PW,PH)}
+function hRule(c,y,x,w){c.fillStyle='rgba(16,38,58,.14)';c.fillRect(x==null?PM:x,y,w==null?PCW:w,2)}
+function pageFoot(c,n){hRule(c,PH-80);txt(c,'Ubuntu en acción · '+CONF,PM,PH-56,{font:'500 17px '+FB,color:MUT,lh:24});txt(c,'Página '+n,PW-PM,PH-56,{font:'500 17px '+FB,color:MUT,lh:24,align:'right'})}
 function fld(c,x,y,w,label,text,dry){
   var a=txt(c,label.toUpperCase(),x,y,{font:'600 15px '+FB,color:MUT,lh:22,gap:4,dry:dry});
-  return txt(c,text||'Sin completar',x,a,{font:'400 23px '+FB,color:text?INK:MUT,lh:32,w:w,gap:16,dry:dry})-y}
+  return txt(c,text||'Sin completar',x,a,{font:'400 23px '+FB,color:text?INK:MUT,lh:32,w:w,gap:14,dry:dry})-y}
 function barRows(c,x,y,w,rows,rh){rows.forEach(function(r,i){var yy=y+i*rh;
   txt(c,r[0],x,yy,{font:'600 22px '+FB,color:INK,lh:28});txt(c,r[2],x+w,yy,{font:'600 22px '+FB,color:INK,lh:28,align:'right'});
   rr(c,x,yy+34,w,14,7,'rgba(16,38,58,.1)');if(r[1]>0)rr(c,x,yy+34,Math.max(14,w*r[1]/5),14,7,r[3])});return rows.length*rh}
-function toolBand(c,y,o){
-  var x=PM,w=PCW,pad=40,ch=340,gx=50,rw=w-2*pad-ch-gx,top=y+pad+66;
-  if(o.empty){var h0=pad+66+70+pad;rr(c,x,y,w,h0,32,'rgba(255,255,255,.86)','#fff');txt(c,o.eyebrow.toUpperCase(),x+pad,y+pad,{font:'600 17px '+FB,color:DEEP,lh:26});txt(c,o.title,x+pad,y+pad+26,{font:'400 40px '+FD,color:INK,lh:46});txt(c,'Pendiente. Complétalo en Mi espacio y vuelve a generar tu PDF.',x+pad,y+pad+80,{font:'400 22px '+FB,color:MUT,lh:32});return h0}
+function toolBand(c,y,o,dry){
+  var x=PM,w=PCW,pad=40,ch=o.ch||320,gx=56,rw=w-2*pad-ch-gx,top=y+pad+66;
+  if(o.empty){var h0=pad+66+70+pad;if(dry)return h0;rr(c,x,y,w,h0,32,'rgba(255,255,255,.86)','#fff');txt(c,o.eyebrow.toUpperCase(),x+pad,y+pad,{font:'600 17px '+FB,color:DEEP,lh:26});txt(c,o.title,x+pad,y+pad+26,{font:'400 40px '+FD,color:INK,lh:46});txt(c,'Pendiente. Complétalo en Mi espacio y vuelve a generar tu PDF.',x+pad,y+pad+80,{font:'400 22px '+FB,color:MUT,lh:32});return h0}
   var rowsH=o.rows.length*o.rh,mid=Math.max(ch,rowsH),nh=0;
-  o.notes.forEach(function(n){nh+=fld(c,0,0,w-2*pad,n[0],n[1],true)});
-  var h=pad+66+mid+(nh?26+nh:0)+pad-6;
+  var nc=o.notes.length>1&&o.notes.every(function(n){return String(n[1]).length<140})?o.notes.length:1,ncw=(w-2*pad-(nc-1)*36)/nc;
+  if(nc>1)nh=Math.max.apply(null,o.notes.map(function(n){return fld(c,0,0,ncw,n[0],n[1],true)}));else o.notes.forEach(function(n){nh+=fld(c,0,0,w-2*pad,n[0],n[1],true)});
+  var h=pad+66+mid+(nh?26+nh:0)+pad-6;if(dry)return h;
   rr(c,x,y,w,h,32,'rgba(255,255,255,.86)','#fff');
   txt(c,o.eyebrow.toUpperCase(),x+pad,y+pad,{font:'600 17px '+FB,color:DEEP,lh:26});txt(c,o.title,x+pad,y+pad+26,{font:'400 40px '+FD,color:INK,lh:46});
   var t=mk(760,760);o.draw(t);c.drawImage(t,x+pad,top+(mid-ch)/2,ch,ch);
   barRows(c,x+pad+ch+gx,top+(mid-rowsH)/2+4,rw,o.rows,o.rh);
-  var ny=top+mid+26;o.notes.forEach(function(n){ny+=fld(c,x+pad,ny,w-2*pad,n[0],n[1])});
+  var ny=top+mid+26;if(nc>1){hRule(c,ny-14,x+pad,w-2*pad);o.notes.forEach(function(n,i){fld(c,x+pad+i*(ncw+36),ny,ncw,n[0],n[1])})}else{hRule(c,ny-14,x+pad,w-2*pad);o.notes.forEach(function(n){ny+=fld(c,x+pad,ny,w-2*pad,n[0],n[1])})}
   return h}
 function teamBody(c,y,t,go,col){
   var x=PM,w=PCW,pad=40,iw=w-2*pad,cw=(iw-34)/2,dry=!go,yy=y+pad;
-  yy=txt(c,'RITUAL DE MI EQUIPO · PILOTO DE UN MES'+(t.shared?' · COMPARTIDO CONMIGO':''),x+pad+8,yy,{font:'600 17px '+FB,color:DEEP,lh:26,gap:4,dry:dry});
-  yy=txt(c,t.equipo||'Equipo',x+pad+8,yy,{font:'400 44px '+FD,color:INK,lh:52,w:iw,max:1,gap:4,dry:dry});
-  yy=txt(c,'Superpoder: '+(t.poder||'por definir')+(t.para?' · Para: '+t.para:''),x+pad+8,yy,{font:'400 23px '+FB,color:MUT,lh:32,w:iw,gap:22,dry:dry});
+  yy=txt(c,'RITUALES CON SENTIDO · PILOTO DE UN MES'+(t.shared?' · COMPARTIDO CONMIGO':''),x+pad+8,yy,{font:'600 17px '+FB,color:DEEP,lh:26,gap:6,dry:dry});
+  yy=txt(c,t.equipo||'Equipo',x+pad+8,yy,{font:'400 44px '+FD,color:INK,lh:54,w:iw,max:2,gap:10,dry:dry});
+  yy=txt(c,'Superpoder · '+(t.poder||'por definir'),x+pad+8,yy,{font:'600 22px '+FB,color:col||MUT,lh:30,w:iw,gap:20,dry:dry});
+  if(t.para)yy+=fld(c,x+pad+8,yy,iw,'Para qué',t.para,dry);
   yy+=fld(c,x+pad+8,yy,iw,'Qué hacemos',t.gesto,dry);
   var a=fld(c,x+pad+8,yy,cw,'Cuándo',t.disp||t.freq,dry),b=fld(c,x+pad+8+cw+34,yy,cw,'Con quién y quién conduce',t.con,dry);yy+=Math.max(a,b);
   yy+=fld(c,x+pad+8,yy,iw,'Cómo sabremos que funciona',t.senal,dry);
   if(t.mbr)yy+=fld(c,x+pad+8,yy,iw,'Integrantes',mbrNames(t.mbr),dry);
-  if(compr)yy+=fld(c,x+pad+8,yy,iw,'Cómo nos respalda el círculo de dirección',comprLine(),dry);
+  if(compr)yy+=fld(c,x+pad+8,yy,iw,'El respaldo de la dirección',comprLine(),dry);
   var bw=(iw-48)/3;
   if(go)[['Inicio',0],['Check-in · semana 2',14],['Cierre · Taller 4',30]].forEach(function(d,i){var bx=x+pad+8+i*(bw+24);rr(c,bx,yy,bw-3,112,24,i?'rgba(18,103,224,.08)':col,i?'rgba(18,103,224,.18)':null);
     txt(c,d[0].toUpperCase(),bx+22,yy+20,{font:'600 15px '+FB,color:i?MUT:'#fff',lh:22});txt(c,niceD(pilotD(t,d[1])),bx+22,yy+52,{font:'400 24px '+FD,color:i?INK:'#fff',lh:32,w:bw-34})});
   return yy+112+pad-y}
 function teamBand(c,y,t,dry){
-  var h=teamBody(c,y,t,false);if(dry)return h;
+  var h=teamBody(c,y,t,false,SPCOL[spOf(t.poder)]);if(dry)return h;
   var col=SPCOL[spOf(t.poder)];
   rr(c,PM,y,PCW,h,32,'rgba(255,255,255,.86)','#fff');c.save();rr(c,PM,y,PCW,h,32);c.clip();c.fillStyle=col;c.fillRect(PM,y,10,h);c.restore();
   teamBody(c,y,t,true,col);return h}
@@ -2611,28 +2615,32 @@ function notesH(c,items){var h=0;items.forEach(function(n){h+=fld(c,0,0,PCW-80,n
 function notesBand(c,y,items){var h=notesH(c,items),x=PM,pad=40;rr(c,x,y,PCW,h,32,'rgba(255,255,255,.86)','#fff');
   txt(c,'LO QUE ME LLEVO',x+pad,y+pad,{font:'600 17px '+FB,color:DEEP,lh:26});var ny=y+pad+44;
   items.forEach(function(n){ny+=fld(c,x+pad,ny,PCW-80,n[0],n[1])});return h}
-function pageHead(c,eyebrow,title,sub){pageBase(c);var y=txt(c,eyebrow,PM,96,{font:'600 18px '+FB,color:DEEP,lh:28,gap:12});y=txt(c,title,PM,y,{font:'300 80px '+FD,color:INK,lh:88,w:PCW-260,gap:8,max:2});if(sub)y=txt(c,sub,PM,y,{font:'400 24px '+FB,color:MUT,lh:34});return y}
+function pageHead(c,eyebrow,title,sub,small){pageBase(c);var y=txt(c,eyebrow,PM,small?80:96,{font:'600 18px '+FB,color:DEEP,lh:28,gap:small?6:12});
+  y=txt(c,title,PM,y,small?{font:'400 40px '+FD,color:INK,lh:48,w:PCW,gap:6,max:1}:{font:'300 72px '+FD,color:INK,lh:82,w:PCW-260,gap:10,max:2});
+  if(sub)y=txt(c,sub,PM,y,{font:'400 24px '+FB,color:MUT,lh:34});hRule(c,y+(small?18:26));return y+(small?18:26)+(small?28:34)}
+function paginate(d,c,cv,imgs,items,open){var pn=0,cy=0,top=0,GAP=24,LIM=PH-100;
+  function close(){pageFoot(c,pn);var du=cv.toDataURL('image/jpeg',.92);imgs.push(du);d.addImage(du,'JPEG',0,0,210,297)}
+  return (async function(){pn=1;cy=top=await open(1);
+    for(var i=0;i<items.length;i++){var it=items[i];if(cy+it.h>LIM&&cy>top){close();d.addPage();pn++;c.clearRect(0,0,PW,PH);cy=top=await open(pn)}it.draw(c,cy);cy+=it.h+GAP}
+    close();return pn})()}
 async function buildProfile(){
   var d=J({unit:'mm',format:'a4'});if(!d){toast('El PDF no está disponible aquí.');return null}
   await fontsReady();var cv=mk(PW,PH),c=cv.getContext('2d'),k=210/PW,name=nm.value.trim()||'Mi perfil',pages=[],imgs=[],codeList=[];
   var sc=hexDone()?scores():[],wn=wheelDone();
-  pages.push(async function(c){var y=pageHead(c,'MI PERFIL DE LIDERAZGO · UBUNTU EN ACCIÓN',name,'TMF Group Perú · '+niceD(new Date()));
-    var hi=await img('hero');if(hi){c.save();var s=190;c.beginPath();c.arc(PW-PM-s/2,80+s/2,s/2,0,7);c.clip();c.fillStyle='#B4D1E1';c.fillRect(PW-PM-s,80,s,s);cover(c,hi,PW-PM-s,80,s,s,0,.7);c.restore()}
-    y=Math.max(y,270)+22;
-    var wl=[];if(wheel.a)wl.push(['Ya tengo',wheel.a]);if(wheel.b)wl.push(['Quiero fortalecer',wheel.b]);
-    y+=toolBand(c,y,hexDone()?{eyebrow:'Personal',title:'Hexágono Ubuntu',draw:function(t){drawHex(t,sc,LIGHT)},rows:POWERS.map(function(P,i){return [P.n,spIdx()[i]/20,spIdx()[i]+' / 100',SPCOL[i]]}),rh:62,notes:[['Lectura',lectura()]]}:{empty:1,eyebrow:'Personal',title:'Hexágono Ubuntu'})+26;
-    toolBand(c,y,wn?{eyebrow:'Personal',title:'La huella del líder',draw:function(t){drawWheel(t,wheel.s,LIGHT)},rows:RING.slice().reverse().map(function(i){return [WHEEL[i].n,wheel.s[i]?(wheel.s[i]-1)*1.25:0,pct(wheel.s[i])+' / 100',SPCOL[i]]}),rh:66,notes:[['Índice de huella',wheelIdx()+' / 100 · '+lvl(wheelIdx())]].concat(wl)}:{empty:1,eyebrow:'Personal',title:'La huella del líder'});});
-  var items=[],dn=[];WHEEL.forEach(function(w,i){if(wheel.n[i])dn.push([w.n,wheel.n[i]])});
+  var wl=[];if(wheel.a)wl.push(['Ya tengo',wheel.a]);if(wheel.b)wl.push(['Quiero fortalecer',wheel.b]);
+  var hexO=hexDone()?{eyebrow:'Construcción del líder · Índice Ubuntu',title:'Hexágono Ubuntu',draw:function(t){drawHex(t,sc,LIGHT)},rows:POWERS.map(function(P,i){return [P.n,spIdx()[i]/20,spIdx()[i]+' / 100',SPCOL[i]]}),rh:56,ch:340,notes:[['Lectura',lectura()]]}:{empty:1,eyebrow:'Construcción del líder · Índice Ubuntu',title:'Hexágono Ubuntu'};
+  var whO=wn?{eyebrow:'Huella del líder · Índice de huella',title:'La huella del líder',draw:function(t){drawWheel(t,wheel.s,LIGHT)},rows:RING.slice().reverse().map(function(i){return [WHEEL[i].n,wheel.s[i]?(wheel.s[i]-1)*1.25:0,pct(wheel.s[i])+' / 100',SPCOL[i]]}),rh:60,ch:300,notes:[['Índice de huella',wheelIdx()+' / 100 · '+lvl(wheelIdx())]].concat(wl)}:{empty:1,eyebrow:'Huella del líder · Índice de huella',title:'La huella del líder'};
+  var items=[{h:toolBand(c,0,hexO,true),draw:function(c,y){return toolBand(c,y,hexO)}},{h:toolBand(c,0,whO,true),draw:function(c,y){return toolBand(c,y,whO)}}],dn=[];WHEEL.forEach(function(w,i){if(wheel.n[i])dn.push([w.n,wheel.n[i]])});
   if(dn.length)items.push({h:notesH(c,dn),draw:function(c,y){return notesBand(c,y,dn)}});
   teams.forEach(function(t){items.push({h:teamBand(c,0,t,true),draw:function(c,y){return teamBand(c,y,t)}})});
-  if(compr)items.push({h:agreeBand(c,0,'CÍRCULO DE DIRECCIÓN','Compromiso del círculo de dirección con los equipos',comprFields(),'#5B5BD6',true),draw:function(c,y){return agreeBand(c,y,'CÍRCULO DE DIRECCIÓN','Compromiso del círculo de dirección con los equipos',comprFields(),'#5B5BD6')}});
-  if(lid)items.push({h:agreeBand(c,0,'LÍDERES POR ÁREA','Compromiso de los líderes por área',lidFields(),'#D9738F',true),draw:function(c,y){return agreeBand(c,y,'LÍDERES POR ÁREA','Compromiso de los líderes por área',lidFields(),'#D9738F')}});
-  var cur=null,cy=0;items.forEach(function(it){if(!cur||cy+it.h>PH-120){cur={a:[]};pages.push(cur);cy=300}cur.a.push({y:cy,it:it});cy+=it.h+26});
-  var n=0;for(var i=0;i<pages.length;i++){n++;if(i)d.addPage();c.clearRect(0,0,PW,PH);
-    if(i===0)await pages[0](c);else{pageHead(c,'MI PERFIL · '+name.toUpperCase(),'Mis acuerdos de equipo y mis notas','');pages[i].a.forEach(function(e){e.it.draw(c,e.y)})}
-    pageFoot(c,n);var du=cv.toDataURL('image/jpeg',.9);imgs.push(du);d.addImage(du,'JPEG',0,0,210,297)}
+  if(compr)items.push({h:agreeBand(c,0,'EL RESPALDO DE LA DIRECCIÓN','Compromiso del círculo de dirección con los equipos',comprFields(),'#5B5BD6',true),draw:function(c,y){return agreeBand(c,y,'EL RESPALDO DE LA DIRECCIÓN','Compromiso del círculo de dirección con los equipos',comprFields(),'#5B5BD6')}});
+  if(lid)items.push({h:agreeBand(c,0,'EL CÍRCULO DE LÍDERES','Compromiso de los líderes por área',lidFields(),'#D9738F',true),draw:function(c,y){return agreeBand(c,y,'EL CÍRCULO DE LÍDERES','Compromiso de los líderes por área',lidFields(),'#D9738F')}});
+  await paginate(d,c,cv,imgs,items,async function(n){if(n>1)return pageHead(c,'MI PERFIL · '+name.toUpperCase(),'Mi perfil de liderazgo','',1);
+    var y=pageHead(c,'MI PERFIL DE LIDERAZGO · UBUNTU EN ACCIÓN',name,'TMF Group Perú · '+niceD(new Date()));
+    var hi=await img('hero');if(hi){c.save();var s=180;c.beginPath();c.arc(PW-PM-s/2,76+s/2,s/2,0,7);c.clip();c.fillStyle='#B4D1E1';c.fillRect(PW-PM-s,76,s,s);cover(c,hi,PW-PM-s,76,s,s,0,.7);c.restore()}
+    return Math.max(y,290)});
   /* última página: códigos como texto real, para copiar y pegar */
-  var codes=[];if(myCode()){var pc=await shortOf('UP'+myCode());codes.push(['Código de mi perfil (rueda y Hexágono)',pc.length===6?pc:myCode()])}
+  var codes=[];if(myCode()){var pc=await shortOf('UP'+myCode());codes.push(['Código de mi perfil (huella y Hexágono)',pc.length===6?pc:myCode()])}
   if(eqHas())codes.push(['Código del equipo'+(eq.n?' · '+eq.n:'')+' (las dos actividades)',await packE()]);
   if(lid)codes.push(['Código del círculo de líderes'+(circ.n?' · '+circ.n:''),await packK()]);
   codeList=codes;
@@ -2680,14 +2688,12 @@ $('waSend').onclick=sendWA;
 async function buildTeam(kind){var isL=kind==='lid';
   var d=J({unit:'mm',format:'a4'});if(!d){toast('El PDF no está disponible aquí.');return null}
   await fontsReady();var cv=mk(PW,PH),c=cv.getContext('2d'),name=isL?(circ.n||'Círculo de líderes'):(eq.n||'Mi equipo'),imgs=[],items=[];
-  var L=parseMbr(isL?circ.mbr:eq.mbr);if(L.length){var mf=[['Integrantes',L.map(function(m){return m.n}).join(', ')]],mt=isL?'CÍRCULO DE LÍDERES':'EQUIPO',mc=isL?'#D9738F':'#1267E0';items.push({h:agreeBand(c,0,mt,name,mf,mc,true),draw:function(c,y){return agreeBand(c,y,mt,name,mf,mc)}})}
+  var L=parseMbr(isL?circ.mbr:eq.mbr);if(L.length){var mf=[['Nombres',L.map(function(m){return m.n}).join(', ')]],mt=(isL?'EL CÍRCULO DE LÍDERES':'EQUIPO')+' · '+L.length+' INTEGRANTES',mc=isL?'#D9738F':'#1267E0';items.push({h:agreeBand(c,0,mt,'Quiénes somos',mf,mc,true),draw:function(c,y){return agreeBand(c,y,mt,'Quiénes somos',mf,mc)}})}
   if(!isL)teams.forEach(function(t){items.push({h:teamBand(c,0,t,true),draw:function(c,y){return teamBand(c,y,t)}})});
-  if(!isL&&compr)items.push({h:agreeBand(c,0,'CÍRCULO DE DIRECCIÓN','Compromiso del círculo de dirección con los equipos',comprFields(),'#5B5BD6',true),draw:function(c,y){return agreeBand(c,y,'CÍRCULO DE DIRECCIÓN','Compromiso del círculo de dirección con los equipos',comprFields(),'#5B5BD6')}});
-  if(isL&&lid)items.push({h:agreeBand(c,0,'LÍDERES POR ÁREA','Compromiso de los líderes por área',lidFields(),'#D9738F',true),draw:function(c,y){return agreeBand(c,y,'LÍDERES POR ÁREA','Compromiso de los líderes por área',lidFields(),'#D9738F')}});
-  var pn=0,cy=0;
-  function open(){if(pn)d.addPage();pn++;c.clearRect(0,0,PW,PH);cy=pageHead(c,pn===1?(isL?'CÍRCULO DE LÍDERES · UBUNTU EN ACCIÓN':'FICHA DEL EQUIPO · UBUNTU EN ACCIÓN'):(isL?'CÍRCULO DE LÍDERES · '+name.toUpperCase():'FICHA DEL EQUIPO · '+name.toUpperCase()),pn===1?name:(isL?'Compromiso de los líderes':'Ficha del equipo'),pn===1?'TMF Group Perú · '+niceD(new Date()):'')+28}
-  function close(){pageFoot(c,pn);var du=cv.toDataURL('image/jpeg',.9);imgs.push(du);d.addImage(du,'JPEG',0,0,210,297)}
-  open();items.forEach(function(it){if(cy+it.h>PH-120&&cy>420){close();open()}it.draw(c,cy);cy+=it.h+26});close();
+  if(!isL&&compr)items.push({h:agreeBand(c,0,'EL RESPALDO DE LA DIRECCIÓN','Compromiso del círculo de dirección con los equipos',comprFields(),'#5B5BD6',true),draw:function(c,y){return agreeBand(c,y,'EL RESPALDO DE LA DIRECCIÓN','Compromiso del círculo de dirección con los equipos',comprFields(),'#5B5BD6')}});
+  if(isL&&lid)items.push({h:agreeBand(c,0,'EL CÍRCULO DE LÍDERES','Compromiso de los líderes por área',lidFields(),'#D9738F',true),draw:function(c,y){return agreeBand(c,y,'EL CÍRCULO DE LÍDERES','Compromiso de los líderes por área',lidFields(),'#D9738F')}});
+  await paginate(d,c,cv,imgs,items,async function(n){var eb=isL?'EL CÍRCULO DE LÍDERES':'FICHA DEL EQUIPO';
+    return n===1?pageHead(c,eb+' · UBUNTU EN ACCIÓN',name,'TMF Group Perú · '+niceD(new Date())):pageHead(c,eb+' · '+name.toUpperCase(),isL?'Compromiso de los líderes':'Ficha del equipo','',1)});
   var code=isL?await packK():await packE(),CW=isL?'DEL CÍRCULO':'DEL EQUIPO';
   d.addPage();d.setFillColor(234,242,247);d.rect(0,0,210,297,'F');
   d.setTextColor(11,77,176);d.setFont('helvetica','bold');d.setFontSize(9);d.text('CÓDIGO '+CW+' · UBUNTU EN ACCIÓN',20,24);
