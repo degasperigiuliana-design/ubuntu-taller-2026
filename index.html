@@ -144,6 +144,7 @@ dialog#fichaDlg::backdrop{background:rgba(10,20,16,.55)}
 #fichaBody ul,#fichaBody ol{margin:0;padding-left:20px;display:grid;gap:4px}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .deck{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.deck.clean .deck-bar,.deck.clean .deck-nav{display:none}
 .deck[hidden]{display:none}
 .deck-bar,.deck-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-weight:600}
 .deck-nav{justify-content:center}.deck-nav button{font-size:1.3rem;padding:8px 22px}
@@ -3299,7 +3300,7 @@ function openDeck(k){dk=k;di=0;deckFocus=document.activeElement;deck.hidden=fals
 function closeDeck(){deck.hidden=true;document.body.style.overflow='';if(deckFocus)deckFocus.focus()}
 function go(n){var len=DECKS[dk].slides.length;di=Math.max(0,Math.min(len-1,di+n));renderSlide()}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-present]');if(b)openDeck(b.dataset.present);var p=e.target.closest('[data-pdf]');if(p)deckPDF(p.dataset.pdf)});
-$('deckClose').onclick=closeDeck;$('deckPrev').onclick=function(){go(-1)};$('deckNext').onclick=function(){go(1)};$('deckPdf').onclick=function(){deckPDF(dk)};
+$('deckClose').onclick=closeDeck;$('deckPrev').onclick=function(){go(-1)};$('deckNext').onclick=function(){go(1)};if(/[?&]clean(&|$)/.test(location.search))deck.classList.add('clean');$('deckPdf').onclick=function(){deckPDF(dk)};
 document.addEventListener('keydown',function(e){if(deck.hidden)return;if(/^(input|textarea)$/i.test(e.target.tagName||'')&&e.key!=='Escape')return;if(e.key==='Escape')closeDeck();if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1)}if(e.key==='ArrowLeft')go(-1)});
 var tx=null;deck.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
 deck.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(dx<0?1:-1);tx=null});
