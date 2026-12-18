@@ -3083,7 +3083,7 @@ var VIZ={ciclo:vizCiclo,sps:vizSps,rueda:vizRueda,hex:vizHex,niv:vizNiv,why:vizW
 
 function dinHTML(b,slide){var f=FMT[b.fmt];
   var ejH=b.ej?'<p class="lbl">Ejemplo</p><p class="din-ej">'+b.ej+'</p>':'';
-  var a=(b.para?'<p class="lbl">Para qué</p><p>'+b.para+'</p>':'')+(b.mat?'<p class="lbl">Materiales</p><p>'+b.mat+'</p>'+(b.dl?'<p class="din-dl"><a class="btn" href="'+b.dl[0]+'" target="_blank" rel="noopener">↓ '+b.dl[1]+'</a></p>':''):'')+'<p class="lbl">Resultado</p><p>'+b.prod+'</p>'+(slide?ejH:'')+(b.link&&!slide?'<p><a class="btn" href="'+b.link[0]+'">'+b.link[1]+' ›</a></p>':'');
+  var a=(b.para?'<p class="lbl">Para qué</p><p>'+b.para+'</p>':'')+(b.mat?'<p class="lbl">Materiales</p><p>'+b.mat+'</p>'+(b.dl?'<p class="din-dl"><a class="btn" href="'+b.dl[0]+'" target="_blank" rel="noopener">'+(/^https?:/.test(b.dl[0])?'↗ ':'↓ ')+b.dl[1]+'</a></p>':''):'')+'<p class="lbl">Resultado</p><p>'+b.prod+'</p>'+(slide?ejH:'')+(b.link&&!slide?'<p><a class="btn" href="'+b.link[0]+'">'+b.link[1]+' ›</a></p>':'');
   var gH=b.guia?'<p class="lbl">Guía</p><ul class="din-g">'+b.guia.map(function(g){return '<li><span>'+g+'</span></li>'}).join('')+'</ul>':'';
   if(slide&&b.gl){a+=gH;gH=''}
   var c='<p class="lbl">Cómo</p><ol>'+b.pasos.map(function(p){return '<li><span>'+p+'</span></li>'}).join('')+'</ol>'+
@@ -3394,7 +3394,7 @@ var T4D={
       para:'Recordar cómo nos fue con el ritual, revisarlo en su presentación y exponerlo a todos.',
       pasos:['<b>Recordamos el ritual:</b> lo que hicimos, lo que no hicimos y por qué, sin reproches (8 min).','<b>Lo llevamos a la presentación:</b> verificamos si las recomendaciones que recibimos concuerdan con el ritual que planteamos (10 min).','<b>Nos preparamos para exponer</b> (7 min).','<b>Exponemos:</b> cada área presenta su ritual y el círculo de líderes, su Mesa de prácticas (15 min).'],
       guia:['<b>Antes de empezar:</b> las áreas trabajan su ritual y el círculo de líderes trabaja aparte su Mesa de prácticas. Si ya la hizo, cuenta cómo le fue; si aún no, la prepara y fija su primera fecha.','<b>Dos exposiciones:</b> cada área presenta su ritual en dos minutos, primero con preguntas que abren y luego con aportes; el círculo de líderes presenta su Mesa de prácticas.','Si un equipo aún no hizo su ritual, sale con <b>fecha</b>: queda como compromiso.','La <i>indaba</i> es el encuentro Ubuntu donde se conversa lo que importa a todos.'],
-      mat:'La presentación, el Excel y la encuesta de nuestro ritual.',
+      mat:'La presentación, el Excel y la encuesta de nuestro ritual.',dl:['https://1drv.ms/f/c/4633d7494c3c6665/IgB8fstaP2oCSIlluzSz3N9uARa4eQDbOYjm38i4KeFIAzE?e=R3ejjD','Abrir los materiales de cada equipo'],
       prod:'Los cinco rituales a la vista de todos: cuatro de equipo y la Mesa de prácticas.'},
      {type:'dos',slideOnly:1,k:'Paso 4 · Exponemos',t:'Dos exposiciones',c:[[1,'Las áreas','Cada área presenta su ritual en dos minutos. Primero preguntas que abren, luego aportes.','2 min por área'],[4,'Círculo de líderes','Presenta su Mesa de prácticas: cómo le fue o cuándo la hará.','Su Mesa de prácticas']],nota:'Si un equipo aún no hizo su ritual, sale con fecha. Es nuestra <i>indaba</i>: conversamos lo que importa a todos.'}
    ]},
