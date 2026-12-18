@@ -1002,6 +1002,10 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .slide.sx-jugamos{grid-template-columns:1fr;justify-items:center;text-align:center}
 .slide.sx-jugamos .tx{justify-items:center}
 .slide.sx-jugamos h2{font:700 clamp(4.5rem,13vw,11rem)/1 var(--display);letter-spacing:-.03em;color:#fff;margin:0}
+.slide.sx-jugamos .mimo{position:absolute;left:6%;bottom:0;height:90%;width:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));transform:rotate(-2deg);transform-origin:bottom center;pointer-events:none}
+.slide.sx-jugamos:has(.mimo){justify-items:end}
+.slide.sx-jugamos:has(.mimo) .tx{margin-right:2%}
+.slide.sx-jugamos:has(.mimo) h2{font-size:clamp(3.5rem,9vw,8.5rem)}
 .slide.sx.sx-nota.sx-big{grid-template-columns:1fr;justify-items:center}
 .deck[data-k="t4"] .slide:not(.sx-big):not(.sx-jugamos):not(.sx-juego):not(.cover):not(.sx-din):not(:has(.vz-fic)):not(.sx-her):not(.sx-mir)>:not(.bgw):not(.art):not(img){zoom:1.36}
 .deck[data-k="t4"] .slide.sx-mir>:not(.bgw):not(.art):not(img){zoom:1.2}
@@ -1100,6 +1104,7 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .vz-fic{background:#fff;color:#14283A;border:1px solid #CBD6DF;border-radius:16px;padding:22px 26px;display:grid;gap:16px}
 .vz-fic .fh{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0}
 .vz-fic .fh .tmf{width:58px;height:58px;border-radius:4px;flex:none}
+.vz-fic .fh .abe{height:52px;width:auto;flex:none;margin-left:-6px}
 .vz-fic .fh .ft{margin:0;display:grid;gap:2px;flex:1 1 auto}
 .vz-fic .fh .ft i{font-style:normal;font-size:.8rem;color:#51687A;letter-spacing:.01em}
 .vz-fic .fh b{font:600 1.4rem var(--display);line-height:1.1}
@@ -3162,7 +3167,7 @@ function t3Slides(){var S=[],alt=0;
       add((b.bg||bg)+' sx-tema sx-'+b.viz+(b.wide?' sx-wide':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="lead">'+b.lead+'</p><p class="take">'+b.take+'</p>'+slLinks(b.src)+'</div><figure class="vz-wrap">'+VIZ[b.viz]()+'</figure>')});
     if(M.first)F1=S.length});
   if(!T3.noSrcSlide)add('bg-b sx-fuentes','<div class="tx"><p class="eyebrow">Para profundizar</p><h2>Fuentes</h2><ol'+(T3.src.length>12?' class="c2"':'')+'>'+T3.src.map(function(k){var e=L[k];return '<li><a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> · '+esc(e[1])+'</li>'}).join('')+'</ol></div>');
-  if(F0!=null&&F1>F0){var FS=S.splice(F0,F1-F0);FS.unshift({html:'<div class="slide v-dark sx sx-jugamos"><div class="tx"><h2>¿Jugamos?</h2></div></div>'});S=FS.concat(S)}
+  if(F0!=null&&F1>F0){var FS=S.splice(F0,F1-F0);FS.unshift({html:'<div class="slide v-dark sx sx-jugamos"><img class="mimo" src="img/mimo.png" alt="Un mimo sonriente jala una cuerda invisible"><div class="tx"><h2>¿Jugamos?</h2></div></div>'});S=FS.concat(S)}
   if(!T3.noUpd)add('v-quote sx-nota sx-upd','<div class="tx"><p class="eyebrow">Nota de actualización · Diciembre 2026</p><h2>Afinamos los nombres para fortalecer los conceptos</h2><p class="sp-p">'+UPD_NOTE+'</p></div>');
   return S}
 function renderDoc(D){var keep=T3;T3=D;if(D.nm==null)prepDoc(D);
@@ -3349,7 +3354,7 @@ VIZ.her=function(){return vTres([['El anfitrión','Abre, modera y registra. Prim
 VIZ.resp=function(){return vTres([['Protege','el tiempo del ritual: nadie agenda reuniones a esa hora.','Ejemplo ilustrativo. El círculo de dirección dice en sala cómo lo hará.','P'],['Acompaña','las ediciones del ritual cuando el equipo lo pide.','Ejemplo ilustrativo. El círculo de dirección dice en sala cómo lo hará.','A'],['Reconoce','lo que cada equipo logra con su ritual.','Ejemplo ilustrativo. El círculo de dirección dice en sala cómo lo hará.','R']])};
 VIZ.mir=function(){return vCiclo([['Persona','Autopercepción','Lo que percibo que soy y doy.','Eurich distingue cómo me veo y cómo me ven los demás.'],['Equipo','Interacción, coherencia y capacidades','Cómo nos tratamos, si cumplo lo que ofrezco y lo que sabemos hacer juntos.','Google encontró que la seguridad psicológica es lo que más pesa en un equipo.'],['Área','Rituales y recursos','Los rituales que nos ordenan y lo que necesitamos: materiales, cursos, espacio.','Gallup Q12: «Tengo los materiales y el equipo que necesito».'],['TMF','Cultura y propósito','Lo que TMF necesita de cada área, equipo y persona.','El norte: los objetivos de cada área, alineados con los de TMF.']],'',[0,2,4,3])};
 function vFicha(o){var D=[0,2,4,3];
-  return '<div class="vz vz-fic'+(o.cls?' '+o.cls:'')+'"><div class="fh"><img class="tmf" src="img/tmf-logo.png" alt="TMF Group"><p class="ft"><b>'+o.h+'</b><i>TMF · «We make a complex world simple» · Hacemos simple un mundo complejo</i></p><span>'+o.f+' <i class="ln"></i></span></div><ol>'+o.R.map(function(r,i){return '<li style="--dot:'+SPCOL[D[i]]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><i class="ln"></i><i class="ln"></i></li>'}).join('')+'</ol><p class="ff"><b>'+o.fr[0]+'</b> '+o.fr[1]+'</p></div>'}
+  return '<div class="vz vz-fic'+(o.cls?' '+o.cls:'')+'"><div class="fh"><img class="tmf" src="img/tmf-logo.png" alt="TMF Group"><img class="abe" src="img/abejaruco.png" alt="Silueta de un abejaruco en vuelo"><p class="ft"><b>'+o.h+'</b><i>TMF · «We make a complex world simple» · Hacemos simple un mundo complejo</i></p><span>'+o.f+' <i class="ln"></i></span></div><ol>'+o.R.map(function(r,i){return '<li style="--dot:'+SPCOL[D[i]]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><i class="ln"></i><i class="ln"></i></li>'}).join('')+'</ol><p class="ff"><b>'+o.fr[0]+'</b> '+o.fr[1]+'</p></div>'}
 VIZ.fic=function(){return vFicha({h:'Mi huella',f:'Nombre',R:[['Hacia mí','Lo que quiero trabajar en mí.'],['Hacia mi equipo','Lo que quiero que mi equipo logre.'],['Hacia mi área','Lo que necesitamos para lograrlo.'],['Hacia TMF','Lo que aporto para que TMF haga simple lo complejo.']],fr:['Mi frase','Quiero <i class="ln s"></i> para que mi equipo <i class="ln s"></i>, con <i class="ln s"></i>, y así TMF <i class="ln s"></i>.']})};
 VIZ.lie=function(){return vFicha({cls:'lie',h:'El lienzo del círculo',f:'Nuestro ritual',R:[['Hacia nosotros','Lo que nuestro ritual cambia en cada líder del círculo.'],['Hacia nuestros equipos','Lo que nuestros equipos ganan con él.'],['Hacia las áreas','Lo que ordena y lo que necesitamos para sostenerlo.'],['Hacia TMF','Lo que aporta para que TMF haga simple lo complejo.']],fr:['Nuestra frase','Nuestro ritual <i class="ln s"></i> para que nuestros equipos <i class="ln s"></i>, con <i class="ln s"></i>, y así TMF <i class="ln s"></i>.']})};
 VIZ.rep=function(){return vTres([['Liderar sin todas las respuestas','11 de septiembre. Cuatro estilos de liderazgo y la idea que sostiene el programa: Ubuntu.','Taller 1: el escape room y la rueda de la huella del líder.','1'],['La construcción del líder','16 de octubre. Seis superpoderes y 24 poderes que se observan y se entrenan.','Taller 2: el juego de roles sobre nuestro día a día.','2'],['Rituales que nos sostienen','20 de noviembre. Cada equipo diseñó su ritual y medimos el Hexágono Ubuntu.','Taller 3: un ritual de un mes, con tres señales.','3'],['Volamos juntos','Hoy. Cinco rituales con herramientas, el respaldo de la dirección y la huella de cada líder.','Taller 4: el Hexágono de diciembre y el mural de huellas.','4']],'c4')};
@@ -3414,7 +3419,7 @@ var T4D={
       take:'Cada mirada suma al mismo norte.',src:['eurich','rework','q12']},
      {type:'din',t:'La huella que elijo dejar',fmt:'ind',m:20,par:1,
       para:'Decidir mi compromiso conmigo, con mi equipo, con lo que demanda mi área y con TMF.',
-      pasos:['Escribo en mi ficha mi huella <b>hacia mí, mi equipo, mi área y TMF</b> (10 min).','La resumo en <b>una frase</b> y la pego en una <b>rama del mural</b> (5 min).','Algunos leen su frase en voz alta (5 min).'],
+      pasos:['Escribo en mi ficha mi huella <b>hacia mí, mi equipo, mi área y TMF</b> (10 min).','La resumo en <b>una frase</b> y la pego en una <b>rama del mural</b> (5 min).','Algunos leen su frase en voz alta (3 min).','Cerramos con una <b>lluvia de palabras</b>: cada uno dice en una palabra la huella que elige dejar (2 min).'],
       guia:['<b>La frase:</b> Quiero <i>(hacia mí)</i> para que mi equipo <i>(hacia mi equipo)</i>, con <i>(hacia mi área)</i>, y así TMF <i>(hacia TMF)</i>.','<b>En paralelo:</b> el círculo de líderes completa en grupo el <b>lienzo del círculo</b>: cómo su ritual impacta en ellos, en sus equipos, en las áreas y en TMF. Lo pega junto al mural.','La <i>kgotla</i> es el espacio donde la comunidad decide en voz alta.'],
       ej:'«Quiero escuchar antes de responder para que mi equipo proponga soluciones, con una hora protegida para el ritual, y así TMF responda a tiempo al cliente.»',
       mat:'Mi ficha de la huella y un plumón. El círculo de líderes: el lienzo del círculo.',
