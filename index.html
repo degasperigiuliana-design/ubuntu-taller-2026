@@ -1021,7 +1021,9 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .deck[data-k="t4"] .sx .vz-tres b{font-size:1.7rem}
 .deck[data-k="t4"] .sx .vz-tres span:not(.no){font-size:1.4rem;line-height:1.4}
 .deck[data-k="t4"] .sx .vz-tres .no{font-size:2.3rem}
-.deck[data-k="t4"] .sx-ruta .vz-ruta4 b{font-size:1.3rem}
+.deck[data-k="t4"] .sx-ruta .vz-ruta4 b{font-size:1.3rem;text-wrap:wrap}
+.deck[data-k="t4"] .sx .vz-tres.rep b{font-size:1.5rem}
+.deck[data-k="t4"] .sx .vz-tres.rep span:not(.no){font-size:1.25rem}
 .deck[data-k="t4"] .sx-ruta .vz-ruta4 em{font-size:1rem}
 .deck[data-k="t4"] .sx-ruta .vz-ruta4 .hr{font-size:1rem}
 .deck[data-k="t4"] .sx .vz-ciclo .k{font-size:.9rem}
@@ -1739,7 +1741,7 @@ aside.privacy h3{margin:0 0 6px}
     <h2>Trabajo en equipo</h2>
     <div class="panel ingreso">
       <div><h3>Ingreso del equipo</h3>
-      <p class="muted">Escriban el nombre del equipo y a sus integrantes con su celular. Si el equipo ya tiene su código, escríbanlo y verán sus tres actividades resueltas.</p></div>
+      <p class="muted">Escriban el nombre del equipo y a sus integrantes con su celular. Si el equipo ya tiene su código, escríbanlo y verán sus dos actividades resueltas.</p></div>
       <div class="eqgrid">
         <div class="field"><label for="eqNombre">Nombre del equipo</label><input type="text" id="eqNombre" autocomplete="off" placeholder="Ej.: Impuestos corporativos · Lima"></div>
         <div class="field"><label for="teamIn">Código del equipo <span class="opt-l">si ya lo tienen</span></label><input type="text" id="teamIn" autocomplete="off" spellcheck="false" placeholder="Ej.: KX4M7P"></div>
@@ -1756,7 +1758,7 @@ aside.privacy h3{margin:0 0 6px}
       <div class="row"><button type="button" id="eqPdf">Descargar y enviar el PDF del equipo</button></div>
       <div class="note" id="eqStep" hidden><p id="eqStepMsg"></p></div>
       <div class="field"><label>Enviar a cada integrante por WhatsApp</label><div class="mbrbtns" id="eqWa"></div></div>
-      <p class="legend">La ficha del equipo trae el ritual, el compromiso del círculo de dirección, los integrantes y el código. En el celular eliges WhatsApp y el PDF viaja adjunto. En el computador se descarga y WhatsApp se abre para que lo adjuntes.</p>
+      <p class="legend">La ficha del equipo trae los integrantes, el ritual, el compromiso del círculo de dirección y el código. En el celular eliges WhatsApp y el PDF viaja adjunto. En el computador se descarga y WhatsApp se abre para que lo adjuntes.</p>
       <div hidden>
         <div id="teams"></div><div class="row"><button type="button" id="addTeam">Registrar el ritual</button></div><div id="comprBox"></div>
         <button type="button" id="eqCopy">Copiar código</button><a id="eqWaAny" href="#">x</a>
@@ -2104,7 +2106,7 @@ function cloudSave(){if(!activeCel||!activePin)return;clearTimeout(cloudT);var c
 async function cloudRead(c,p){try{var r=await sbRpc('leer_perfil',{p_cel:c,p_pin:p});if(r&&r.ok===false)return {err:r.err||'clave'};return {ok:1,snap:(r&&r.payload)||null}}catch(e){return {off:1}}}
 function persistWorking(){store(LS_ANS,ans.join(''));store(LS_WHEEL,JSON.stringify(wheel));store(LS_TEAMS,JSON.stringify(teams));store(LS_NAME,nm.value);
   if(compr)store(LS_COMPR,JSON.stringify(compr));if(lid)store(LS_LID,JSON.stringify(lid));store(LS_EQ,JSON.stringify(eq));store(LS_CIRC,JSON.stringify(circ));if(hexPrev)store(LS_HEXPREV,JSON.stringify(hexPrev))}
-function resetState(){ans=new Array(24).fill(0);hexPrev=null;wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''};teams=[];compr=null;lid=null;eq={n:'',mbr:''};circ={n:'',mbr:''};circ={n:'',mbr:''};nm.value='';
+function resetState(){ans=new Array(24).fill(0);hexPrev=null;wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''};teams=[];compr=null;lid=null;eq={n:'',mbr:''};circ={n:'',mbr:''};nm.value='';
   [LS_ANS,LS_NAME,LS_TEAMS,LS_WHEEL,LS_COMPR,LS_LID,LS_EQ,LS_CIRC,LS_HEXPREV].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
 function applySnap(s){resetState();
   if(typeof s.ans==='string'&&/^[0-5]{24}$/.test(s.ans))ans=s.ans.split('').map(Number);
@@ -2471,7 +2473,7 @@ function joinLong(){
   if(/UL1[zj]/.test($('teamIn').value.replace(/\s+/g,''))){unpackL($('teamIn').value).then(function(l){lid=l;saveLid();$('teamIn').value='';refresh();toast('Compromiso de los líderes cargado')},function(){toast('No reconozco ese código. Cópialo completo, desde «UL1».')});return}
   if(/UC1[zj]/.test($('teamIn').value.replace(/\s+/g,''))){unpackC($('teamIn').value).then(function(c){compr=c;saveCompr();$('teamIn').value='';refresh();toast('Compromiso del círculo de dirección cargado')},function(){toast('No reconozco ese código. Cópialo completo, desde «UC1».')});return}
   unpack($('teamIn').value).then(function(t){
-    var dup=teams.findIndex(function(x){return x.equipo===t.equipo&&x.shared});if(dup>=0)teams[dup]=t;else teams.push(t);
+    var dup=teams.findIndex(function(x){return x.equipo&&x.equipo===t.equipo});if(dup>=0)teams[dup]=t;else teams.push(t);
     saveTeams();$('teamIn').value='';refresh();toast('Ficha del equipo cargada');tdiv.lastElementChild.scrollIntoView({behavior:'smooth',block:'center'});
   },function(){toast('No reconozco ese código. Cópialo completo, desde «UB1», «UC1» o «UL1».')});
 };
@@ -3092,7 +3094,7 @@ function dinHTML(b,slide){var f=FMT[b.fmt];
   return '<article class="din'+(b.central?' central':'')+(b.kick||b.rompe?' ap':'')+(b.ej&&slide?' has-ej':'')+'"><header>'+(b.rompe?'':'<p class="din-k">'+(b.kick||'Dinámica '+b.n)+(b.central?' · Actividad central':'')+'</p>')+'<h3>'+b.t+'</h3><ul class="din-meta"><li class="fmt '+f[1]+'">'+f[0]+'</li>'+(b.m?'<li class="tm">'+b.m+' min</li>':'')+(b.par?'<li class="par">En paralelo</li>':'')+'</ul></header>'+
    '<div class="din-b"><div class="din-a">'+a+'</div><div class="din-c">'+c+'</div></div></article>'}
 function dilHTML(){var d=T3.ap.dil;return '<div class="ap-dil"><p class="ap-k">El dilema</p><p class="q">'+d.q+'</p><div class="ab"><p><b>A</b>'+d.a+'</p><p><b>B</b>'+d.b+'</p></div></div>'}
-function datoHTML(d){d=d||T3.ap.dato;var e=L[d.src];return '<div class="ap-dato"><p class="ap-k">'+(d.k||'El dato')+'</p><p class="n">'+d.n+'</p><p class="t">'+d.t+'</p><p class="s"><a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> · '+esc(e[1])+'</p></div>'}
+function datoHTML(d){d=d||T3.ap.dato;var sl=[].concat(d.src).map(function(k){var e=L[k];return '<a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> · '+esc(e[1])}).join('<br>');return '<div class="ap-dato"><p class="ap-k">'+(d.k||'El dato')+'</p><p class="n">'+d.n+'</p><p class="t">'+d.t+'</p><p class="s">'+sl+'</p></div>'}
 function notaHTML(b){var f=FMT[b.fmt];return '<aside class="ed-nota"><p class="din-k">'+b.t+' · '+f[0]+' · '+b.m+' min</p><p>'+b.txt+'</p></aside>'}
 function supHTML(src){if(!src||!src.length)return '';return '<sup>'+src.map(srcN).sort(function(a,b){return a-b}).map(function(n){return '<a href="#'+T3.key+'-f'+n+'" aria-label="Fuente '+n+'">'+n+'</a>'}).join(', ')+'</sup>'}
 function slLinks(src){if(!src||!src.length)return '';return '<p class="sx-src">'+src.map(function(k){var e=L[k];return '<a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> · '+esc(e[1])}).join('<br>')+'</p>'}
@@ -3131,7 +3133,7 @@ function juegoSlides(mk,b){var ey='<p class="eyebrow">'+mk+' · ¿Jugamos? · ';
    +[['Formamos 3 equipos','Según tu número: 1, 2 o 3.'],['Elegimos un fiscal','Atento a las reglas del juego.'],['Nos dividimos en dos','Actores y público.']].map(function(x,i){return '<li style="--c:'+SPCOL[[0,1,2][i]]+'"><span class="n">'+(i+1)+'</span><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('')
    +'</ol>'+(b.dl?'<a class="jg-dl" href="'+b.dl[0]+'" target="_blank" rel="noopener">↓ Mensajes secretos (PDF)</a>':'')+'</div></div>';
   var B='<div class="slide v-dark sx sx-juego jg-b"><div class="tx">'+ey+'Los roles</p><h2>Actores y público</h2><div class="jg-roles">'
-   +'<div class="jg-rol" style="--c:'+SPCOL[4]+'"><b>Actores</b><span>Reciben una situación secreta y coordinan cómo actuarla.</span><em>Sin hablar</em></div>'
+   +'<div class="jg-rol" style="--c:'+SPCOL[4]+'"><b>Actores</b><span>Reciben una situación secreta y coordinan cómo representarla.</span><em>Sin hablar</em></div>'
    +'<div class="jg-rol" style="--c:'+SPCOL[0]+'"><b>Público</b><span>Tiene el reto de descifrar la situación.</span><em>Ojo atento</em></div>'
    +'</div><p class="jg-nota">Los tres equipos juegan a la vez.</p></div></div>';
   var cyc='<svg class="jg-cyc" viewBox="0 0 300 270" role="img" aria-label="El fiscal del equipo 1 supervisa al 2, el del 2 al 3 y el del 3 al 1"><defs><marker id="jgAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8CC8FF"/></marker></defs>'
@@ -3360,7 +3362,7 @@ function vFicha(o){var D=[0,2,4,3];
   return '<div class="vz vz-fic'+(o.cls?' '+o.cls:'')+'"><div class="fh"><img class="tmf" src="img/tmf-logo.png" alt="TMF Group"><img class="abe" src="img/abejaruco.png" alt="Silueta de un abejaruco en vuelo"><p class="ft"><b>'+o.h+'</b><i>TMF · «We make a complex world simple» · Hacemos simple un mundo complejo</i></p><span>'+o.f+' <i class="ln"></i></span></div><ol>'+o.R.map(function(r,i){return '<li style="--dot:'+SPCOL[D[i]]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><i class="ln"></i><i class="ln"></i></li>'}).join('')+'</ol><p class="ff"><b>'+o.fr[0]+'</b> '+o.fr[1]+'</p></div>'}
 VIZ.fic=function(){return vFicha({h:'Mi huella',f:'Nombre',R:[['Hacia mí','Lo que quiero trabajar en mí.'],['Hacia mi equipo','Lo que quiero que mi equipo logre.'],['Hacia mi área','Lo que necesitamos para lograrlo.'],['Hacia TMF','Lo que aporto para que TMF haga simple lo complejo.']],fr:['Mi frase','Quiero <i class="ln s"></i> para que mi equipo <i class="ln s"></i>, con <i class="ln s"></i>, y así TMF <i class="ln s"></i>.']})};
 VIZ.lie=function(){return vFicha({cls:'lie',h:'El lienzo del círculo',f:'Nuestro ritual',R:[['Hacia nosotros','Lo que nuestro ritual cambia en cada líder del círculo.'],['Hacia nuestros equipos','Lo que nuestros equipos ganan con él.'],['Hacia las áreas','Cómo renueva nuestro para qué y lo que necesitamos.'],['Hacia TMF','Lo que aporta para que TMF haga simple lo complejo.']],fr:['Nuestra frase','Nuestro ritual <i class="ln s"></i> para que nuestros equipos <i class="ln s"></i>, con <i class="ln s"></i>, y así TMF <i class="ln s"></i>.']})};
-VIZ.rep=function(){return vTres([['Liderar sin todas las respuestas','11 de septiembre. Cuatro estilos de liderazgo y la idea que sostiene el programa: Ubuntu.','Taller 1: el escape room y la rueda de la huella del líder.','1'],['La construcción del líder','16 de octubre. Seis superpoderes y 24 poderes que se observan y se entrenan.','Taller 2: el juego de roles sobre nuestro día a día.','2'],['Rituales que nos sostienen','20 de noviembre. Cada equipo diseñó su ritual y medimos el Hexágono Ubuntu.','Taller 3: un ritual de un mes, con tres señales.','3'],['Volamos juntos','Hoy. Cinco rituales con herramientas, el respaldo de la dirección y la huella de cada líder.','Taller 4: el Hexágono de diciembre y el mural de huellas.','4']],'c4')};
+VIZ.rep=function(){return vTres([['Liderar sin todas las respuestas','11 de septiembre. Cuatro estilos de liderazgo y la idea que sostiene el programa: Ubuntu.','Taller 1: el escape room y la rueda de la huella del líder.','1'],['La construcción del líder','16 de octubre. Seis superpoderes y 24 poderes que se observan y se entrenan.','Taller 2: el juego de roles sobre nuestro día a día.','2'],['Rituales que nos sostienen','20 de noviembre. Cada equipo diseñó su ritual y medimos el Hexágono Ubuntu.','Taller 3: un ritual de un mes, con tres señales.','3'],['Volamos juntos','Hoy. Cinco rituales con herramientas, el respaldo de la dirección y la huella de cada líder.','Taller 4: el Hexágono de diciembre y el mural de huellas.','4']],'c4 rep')};
 var T4D={
   key:'t4',num:4,dur:'3 horas',photo:'t4',noUpd:1,noIdeas:1,noSrcSlide:1,pauseTxt:'Al volver, cada uno se mira a sí mismo y elige su huella.',
   closeNote:'<b>Tu Hexágono de diciembre queda en Mi espacio,</b> junto al ritual de tu equipo. <a href="#mi-espacio">Abrir Mi espacio</a>',
@@ -3392,11 +3394,11 @@ var T4D={
      {type:'dos',slideOnly:1,k:'Antes de empezar',t:'Dos mesas de trabajo',c:[[1,'Las áreas','Cada equipo trabaja su ritual con sus herramientas.','Cuatro rituales'],[4,'Círculo de líderes','Trabaja aparte su Mesa de prácticas.','Aparte']],nota:'Trabajamos en paralelo y al final exponemos.'},
      {type:'din',t:'Nuestro ritual, en sus herramientas',fmt:'team',m:40,par:1,ng:1,
       para:'Recordar cómo nos fue con el ritual, revisarlo en su presentación y exponerlo a todos.',
-      pasos:['<b>Recordamos el ritual:</b> lo que hicimos, lo que no hicimos y por qué, sin reproches (8 min).','<b>Lo llevamos a la presentación:</b> verificamos si las recomendaciones que recibimos concuerdan con el ritual que planteamos (10 min).','<b>Nos preparamos para exponer</b> (7 min).','<b>Exponemos:</b> cada área presenta su ritual y el círculo de líderes, su Mesa de prácticas (15 min).'],
+      pasos:['<b>Recordamos el ritual:</b> lo que hicimos, lo que no hicimos y por qué, sin reproches (8 min).','<b>Lo llevamos a la presentación:</b> verificamos si las recomendaciones que recibimos concuerdan con el ritual que planteamos (10 min).','<b>Nos preparamos para exponer</b> (7 min).','<b>Exponemos:</b> cada área presenta su ritual y el círculo de líderes, su Mesa de prácticas (15 min).'],
       guia:['<b>Antes de empezar:</b> las áreas trabajan su ritual y el círculo de líderes trabaja aparte su Mesa de prácticas. Si ya la hizo, cuenta cómo le fue; si aún no, la prepara y fija su primera fecha.','<b>Dos exposiciones:</b> cada área presenta su ritual en dos minutos, primero con preguntas que abren y luego con aportes; el círculo de líderes presenta su Mesa de prácticas.','Si un equipo aún no hizo su ritual, sale con <b>fecha</b>: queda como compromiso.','La <i>indaba</i> es el encuentro Ubuntu donde se conversa lo que importa a todos.'],
       mat:'La presentación, el Excel y la encuesta de nuestro ritual.',dl:['https://1drv.ms/f/c/4633d7494c3c6665/IgB8fstaP2oCSIlluzSz3N9uARa4eQDbOYjm38i4KeFIAzE?e=R3ejjD','Abrir los materiales de cada equipo'],
       prod:'Los cinco rituales a la vista de todos: cuatro de equipo y la Mesa de prácticas.'},
-     {type:'dos',slideOnly:1,k:'Paso 4 · Exponemos',t:'Dos exposiciones',c:[[1,'Las áreas','Cada área presenta su ritual en dos minutos. Primero preguntas que abren, luego aportes.','2 min por área'],[4,'Círculo de líderes','Presenta su Mesa de prácticas: cómo le fue o cuándo la hará.','Su Mesa de prácticas']],nota:'Si un equipo aún no hizo su ritual, sale con fecha. Es nuestra <i>indaba</i>: conversamos lo que importa a todos.'}
+     {type:'dos',slideOnly:1,k:'Paso 4 · Exponemos',t:'Dos exposiciones',c:[[1,'Las áreas','Cada área presenta su ritual en dos minutos. Primero preguntas que abren, luego aportes.','2 min por área'],[4,'Círculo de líderes','Presenta su Mesa de prácticas: cómo le fue o cuándo la hará.','Su Mesa de prácticas']],nota:'Es nuestra <i>indaba</i>: conversamos lo que importa a todos. Si un equipo aún no hizo su ritual, sale con fecha.'}
    ]},
    {t:'Ningún equipo avanza solo',m:15,d:'El círculo de dirección abraza los rituales.',
     intro:'El círculo de dirección cuenta cómo abraza los rituales de cada equipo. No están solos.',blocks:[
@@ -3411,9 +3413,9 @@ var T4D={
     intro:'Volvemos a medirnos, miramos nuestro trabajo en cuatro niveles y cada uno elige la huella que quiere dejar.',ag:['Mi Hexágono de diciembre','Cuatro miradas','La huella que elijo dejar'],blocks:[
      {type:'din',t:'Mi Hexágono de diciembre',fmt:'indpair',m:20,
       para:'Ver qué cambió desde noviembre y contrastar lo que quiero proyectar con lo que ven los demás.',
-      pasos:['Entro a <b>Mi espacio</b> con mi número y mi clave. Si hice el Hexágono en otro celular, agrego mi código (2 min).','Toco <b>Volver a medirme</b> y rehago el <b>Hexágono Ubuntu</b> (6 min).','Miro el <b>antes y el ahora</b>: ¿qué cambió? (2 min).','Con un par: lo que quiero proyectar, ¿es lo que ves? (6 min).','Dos o tres parejas, voluntarias, lo cuentan al grupo (4 min).'],
+      pasos:['Entro a <b>Mi espacio</b> con mi número y mi clave. Si hice el Hexágono en otro celular, agrego mi código (2 min).','Toco <b>Volver a medirme</b> y rehago el <b>Hexágono Ubuntu</b> (6 min).','Miro el <b>antes y el ahora</b>: ¿qué cambió? (2 min).','Con un par: lo que quiero proyectar, ¿es lo que ves? (6 min).','Dos o tres parejas, voluntarias, lo cuentan al grupo (4 min).'],
       guia:['<b>Para leerlo:</b> subir 10 puntos en un superpoder ya es un avance que se nota. Es personal: no se muestran puntajes en sala.','<b>Yo digo:</b> «Quiero trabajar… y creo que estoy proyectando…». <b>Mi par responde:</b> «Lo que yo veo es…» y «Te sugiero…». Hablamos de conductas, no de la persona.'],
-      mat:'El celular y mi código personal.',
+      mat:'El celular, mi número y mi clave.',
       prod:'Un superpoder y una conducta para seguir trabajando.',link:['#perfil','Abrir Mi espacio']},
      {type:'tema',k:'Las cuatro miradas',t:'Cuatro miradas, un mismo norte',
       lead:'Liderar es ayudar a cumplir metas, no solo convivir mejor. El <b>norte</b> son los objetivos de cada área, alineados con los de TMF. Desde ahí nos miramos en cuatro niveles: <b>persona, equipo, área y TMF</b>.',
@@ -3422,7 +3424,7 @@ var T4D={
       take:'Cada mirada suma al mismo norte.',src:['eurich','rework','q12']},
      {type:'din',t:'La huella que elijo dejar',fmt:'ind',m:20,par:1,
       para:'Decidir mi compromiso conmigo, con mi equipo, con lo que demanda mi área y con TMF.',
-      pasos:['Escribo en mi ficha mi huella <b>hacia mí, mi equipo, mi área y TMF</b> (10 min).','La resumo en <b>una frase</b> y la pego en una <b>rama del mural</b> (5 min).','Algunos leen su frase en voz alta (3 min).','Cerramos con una <b>lluvia de palabras</b>: cada uno dice en una palabra la huella que elige dejar (2 min).'],
+      pasos:['Escribo en mi ficha mi huella <b>hacia mí, mi equipo, mi área y TMF</b> (10 min).','La resumo en <b>una frase</b> y la pego en una <b>rama del mural</b> (5 min).','Algunos leen su frase en voz alta (3 min).','Cerramos con una <b>lluvia de palabras</b>: cada uno dice en una palabra la huella que elige dejar (2 min).'],
       guia:['<b>La frase:</b> Quiero <i>(hacia mí)</i> para que mi equipo <i>(hacia mi equipo)</i>, con <i>(hacia mi área)</i>, y así TMF <i>(hacia TMF)</i>.','<b>En paralelo:</b> el círculo de líderes completa en grupo el <b>lienzo del círculo</b>: cómo su ritual impacta en ellos, en sus equipos, en las áreas y en TMF. Lo pega junto al mural.','La <i>kgotla</i> es el espacio donde la comunidad decide en voz alta.'],
       ej:'«Quiero escuchar antes de responder para que mi equipo proponga soluciones, con una hora protegida para el ritual, y así TMF responda a tiempo al cliente.»',
       mat:'Mi ficha de la huella y un plumón. El círculo de líderes: el lienzo del círculo.',
@@ -3444,7 +3446,7 @@ var T4D={
       take:'Lo construido es la base de lo que sigue.'},
      {type:'dato',d:{k:'Idea fuerza · 1 de 3',n:'77 %',t:'de las personas se compromete con su trabajo cuando el propósito de su empresa está activo y alineado con el suyo, frente al 20 % cuando no. En TMF lo decimos así: <b>hacemos simple un mundo complejo</b>. <b>Estamos de paso; lo que nos hace líderes es cómo convivimos, aportamos, crecemos y hacemos crecer a otros.</b>',src:'mck'},src:['mck','tmf','tours']},
      {type:'dato',d:{k:'Idea fuerza · 2 de 3',n:'39 %',t:'de las habilidades clave del trabajo <b>cambiará hacia 2030</b>.',src:'wef'},src:['wef']},
-     {type:'dato',d:{k:'Idea fuerza · 3 de 3',n:'N.º 1',t:'La <b>seguridad psicológica</b> fue el factor que más pesó en los equipos que estudió Google. Y, según el Foro Económico Mundial, la <b>resiliencia, la flexibilidad y la agilidad</b> ganan 17 puntos de importancia frente a 2023. La inteligencia artificial cambia lo operativo; las personas crean el valor.',src:'rework'},src:['rework','wef']}
+     {type:'dato',d:{k:'Idea fuerza · 3 de 3',n:'N.º 1',t:'La <b>seguridad psicológica</b> fue el factor que más pesó en los equipos que estudió Google. Y, según el Foro Económico Mundial, la <b>resiliencia, la flexibilidad y la agilidad</b> ganan 17 puntos de importancia frente a 2023. La inteligencia artificial cambia lo operativo; las personas crean el valor.',src:['rework','wef']},src:['rework','wef']}
    ]},
    {aux:'cierre',t:'Cierre',h:'Tu voz define lo que sigue',m:10,d:'La encuesta del programa.',close:1,blocks:[
      {type:'tema',k:'Tu voz',t:'La encuesta del programa',
