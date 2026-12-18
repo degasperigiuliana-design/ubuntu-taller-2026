@@ -971,11 +971,39 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .sx-din .din-c li{grid-template-columns:36px 1fr}
 .sx-fuentes ol{font-size:clamp(1rem,1.5vw,1.3rem)}
 /* apertura del Taller 4: «¿Jugamos?» como portada y letra grande para proyectar */
+.slide.sx-juego{grid-template-columns:1fr;color:#EAF3FF}
+.sx-juego .tx{max-width:1280px;width:100%;margin:0 auto}
+.sx-juego h2{font:700 clamp(2.6rem,5.2vw,4.6rem)/1.05 var(--display);color:#fff;margin:.2em 0 .6em;letter-spacing:-.02em}
+.sx-juego .eyebrow{font-size:clamp(.95rem,1.3vw,1.2rem)}
+.jg-pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.jg-pasos li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-top:6px solid var(--c);border-radius:22px;padding:clamp(18px,2.4vw,34px);display:grid;gap:10px;align-content:start}
+.jg-pasos .n{font:700 clamp(3rem,6vw,5.4rem)/1 var(--display);color:var(--c)}
+.jg-pasos b{font:700 clamp(1.5rem,2.6vw,2.4rem)/1.15 var(--display);color:#fff}
+.jg-pasos li>span:last-child{font-size:clamp(1.15rem,1.9vw,1.75rem);line-height:1.35;color:#CFE3F7}
+.jg-dl{display:inline-block;margin-top:clamp(16px,2.4vh,26px);padding:8px 18px;border-radius:999px;background:rgba(140,200,255,.18);color:#BFE0FF;font:600 1rem/1.3 var(--body);text-decoration:none}
+.jg-roles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px)}
+.jg-rol{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-left:8px solid var(--c);border-radius:22px;padding:clamp(20px,2.6vw,38px);display:grid;gap:14px;align-content:start}
+.jg-rol b{font:700 clamp(2rem,3.6vw,3.2rem)/1 var(--display);color:var(--c)}
+.jg-rol span{font-size:clamp(1.25rem,2.1vw,1.95rem);line-height:1.35;color:#EAF3FF}
+.jg-rol em{justify-self:start;font-style:normal;font:700 clamp(1rem,1.5vw,1.35rem)/1 var(--display);padding:10px 18px;border-radius:999px;background:var(--c);color:#0E2A47}
+.jg-nota{margin:clamp(18px,3vh,30px) 0 0;font:600 clamp(1.2rem,2vw,1.8rem)/1.3 var(--display);color:#8CC8FF}
+.jg-reglas{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3.5vw,56px);align-items:center}
+.jg-fis{margin:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px;text-align:center}
+.jg-cyc{width:min(100%,300px);height:auto}
+.jg-cyc .ar{fill:none;stroke:#8CC8FF;stroke-width:4;marker-end:url(#jgAr)}
+.jg-cyc text{font:700 38px var(--display);fill:#0E2A47}
+.jg-fis b{display:block;font:700 clamp(1.5rem,2.5vw,2.2rem)/1.1 var(--display);color:#fff}
+.jg-fis span{display:block;font-size:clamp(1.1rem,1.8vw,1.6rem);line-height:1.35;color:#CFE3F7}
+.jg-gana{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,2.4vh,24px)}
+.jg-gana li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:clamp(16px,2.2vw,28px);font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.3;color:#EAF3FF}
+.jg-gana b{color:#fff}
+.jg-gana .n{width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;background:#E9B949;color:#0E2A47;font:700 .9em/1 var(--display)}
+@media(max-width:820px){.jg-pasos,.jg-roles,.jg-reglas{grid-template-columns:1fr}}
 .slide.sx-jugamos{grid-template-columns:1fr;justify-items:center;text-align:center}
 .slide.sx-jugamos .tx{justify-items:center}
 .slide.sx-jugamos h2{font:700 clamp(4.5rem,13vw,11rem)/1 var(--display);letter-spacing:-.03em;color:#fff;margin:0}
 .slide.sx.sx-nota.sx-big{grid-template-columns:1fr;justify-items:center}
-.deck[data-k="t4"] .slide:not(.sx-big):not(.sx-jugamos):not(.cover):not(.sx-din):not(:has(.vz-fic)):not(.sx-her)>:not(.bgw):not(.art):not(img){zoom:1.3}
+.deck[data-k="t4"] .slide:not(.sx-big):not(.sx-jugamos):not(.sx-juego):not(.cover):not(.sx-din):not(:has(.vz-fic)):not(.sx-her)>:not(.bgw):not(.art):not(img){zoom:1.3}
 .deck[data-k="t4"] .slide:has(.vz-fic)>:not(.bgw):not(.art):not(img){zoom:1.1}
 .deck[data-k="t4"] .slide.sx-her>:not(.bgw):not(.art):not(img){zoom:1.15}
 .deck[data-k="t4"] .sx .eyebrow{font-size:1rem}
@@ -3080,6 +3108,20 @@ function t3Page(){var h='';
 
 /* ---------- La presentación (y su PDF): mismas secciones, mismo orden ---------- */
 var UPD_NOTE='Nombres actualizados en diciembre de 2026 para fortalecer los conceptos del programa: la <b>construcción del líder</b> se mide con el <b>Índice Ubuntu</b> y se ve en el <b>Hexágono Ubuntu</b>; la <b>huella del líder</b> se mide con el <b>Índice de huella</b> y se ve en la <b>rueda de cinco círculos</b>. El contenido del taller no cambió.';
+function juegoSlides(mk,b){var ey='<p class="eyebrow">'+mk+' · ¿Jugamos? · ';
+  var A='<div class="slide v-dark sx sx-juego jg-a"><div class="tx">'+ey+b.m+' min</p><h2>Charadas en equipo</h2><ol class="jg-pasos">'
+   +[['Formamos 3 equipos','Según tu número: 1, 2 o 3.'],['Elegimos un fiscal','Atento a las reglas del juego.'],['Nos dividimos en dos','Actores y público.']].map(function(x,i){return '<li style="--c:'+SPCOL[[0,1,2][i]]+'"><span class="n">'+(i+1)+'</span><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('')
+   +'</ol>'+(b.dl?'<a class="jg-dl" href="'+b.dl[0]+'" target="_blank" rel="noopener">↓ Mensajes secretos (PDF)</a>':'')+'</div></div>';
+  var B='<div class="slide v-dark sx sx-juego jg-b"><div class="tx">'+ey+'Los roles</p><h2>Actores y público</h2><div class="jg-roles">'
+   +'<div class="jg-rol" style="--c:'+SPCOL[4]+'"><b>Actores</b><span>Reciben una situación secreta y coordinan cómo actuarla.</span><em>Sin hablar</em></div>'
+   +'<div class="jg-rol" style="--c:'+SPCOL[0]+'"><b>Público</b><span>Tiene el reto de descifrar la situación.</span><em>Ojo atento</em></div>'
+   +'</div><p class="jg-nota">Los tres equipos juegan a la vez.</p></div></div>';
+  var cyc='<svg class="jg-cyc" viewBox="0 0 300 270" role="img" aria-label="El fiscal del equipo 1 supervisa al 2, el del 2 al 3 y el del 3 al 1"><defs><marker id="jgAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8CC8FF"/></marker></defs>'
+   +'<path d="M188 78 Q238 112 240 168" class="ar"/><path d="M206 236 Q150 262 94 236" class="ar"/><path d="M60 168 Q62 112 112 78" class="ar"/>'
+   +[[150,52,0,1],[252,214,1,2],[48,214,2,3]].map(function(c){return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="42" fill="'+SPCOL[c[2]]+'"/><text x="'+c[0]+'" y="'+(c[1]+15)+'" text-anchor="middle">'+c[3]+'</text>'}).join('')+'</svg>';
+  var C='<div class="slide v-dark sx sx-juego jg-c"><div class="tx">'+ey+'Las reglas</p><h2>¿Quién gana?</h2><div class="jg-reglas"><figure class="jg-fis">'+cyc+'<figcaption><b>Fiscal cruzado</b><span>El del 1 supervisa al 2, el del 2 al 3 y el del 3 al 1.</span></figcaption></figure>'
+   +'<ol class="jg-gana"><li><span class="n">1</span>El primer público que la descifra la <b>escribe</b> y la <b>entrega</b>.</li><li><span class="n">2</span>Gana quien la descifró <b>con más precisión</b>.</li></ol></div></div></div>';
+  return [A,B,C]}
 function t3Slides(){var S=[],alt=0;
   function add(cls,inner){S.push({html:'<div class="slide sx '+cls+'">'+inner+'</div>'})}
   S.push({html:'<div class="slide cover sx-cover"><img src="img/'+T3.photo+'.jpg" alt=""><div class="tx"><p class="eyebrow">Taller '+T3.num+' de 4 · Ubuntu en acción</p><h2 class="xl">'+T3.title+'</h2></div></div>'});
@@ -3097,6 +3139,7 @@ function t3Slides(){var S=[],alt=0;
       if(b.type==='lista'){add(bg+' sx-tema sx-lista','<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><ul class="pts">'+b.li.map(function(x,k){return '<li style="--dot:'+(b.dot||SPCOL[k%6])+'"><span>'+x+'</span></li>'}).join('')+'</ul>'+slLinks(b.src)+'</div>');return}
       if(b.type==='dato'){add('v-quote sx-dato','<div class="tx">'+datoHTML(b.d)+'</div>');return}
       if(b.type==='ejf'){add('bg-w sx-tema sx-ejf sx-wide','<div class="tx"><p class="eyebrow">'+mk+' · Un ejemplo</p><h2>'+b.t+'</h2>'+vizEjf()+'</div>');return}
+      if(b.type==='din'&&b.juego){juegoSlides(mk,b).forEach(function(h){S.push({html:h})});return}
       if(b.type==='din'){var big=M.first||T3.key==='t4',split=T3.key==='t4'&&!M.first&&!b.gl&&(b.guia||b.ej),bs=b;
         if(split){bs={};for(var q in b)bs[q]=b[q];bs.guia=null;bs.ej=null}
         add('v-dark sx-din'+(bs.ej?' sx-din-ej':'')+(big?' sx-big':''),'<div class="tx">'+'<p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(bs,true)+'</div>');
@@ -3304,8 +3347,8 @@ var T4D={
   mom:[
    {aux:'apertura',first:1,t:'Apertura',h:'Un juego para empezar',m:15,d:'Jugamos y salimos de la rutina.',blocks:[
      {type:'din',rompe:1,t:'¿Jugamos?',fmt:'team',m:7,
-      pasos:['Formamos <b>tres equipos</b> y los numeramos: <b>1, 2 y 3</b>.','Cada equipo elige a su <b>fiscal</b>: entiende bien la dinámica y se encarga de que se cumpla.','Cada equipo se divide en dos grupos: uno <b>actúa</b> y el otro <b>adivina</b>. Quienes actúan leen el mensaje y se organizan; los demás les dan la espalda.','Actuamos <b>sin hablar</b>, los tres equipos en paralelo.','Quienes adivinan escriben la situación tal cual la entendieron.','Leemos lo escrito y lo comparamos con el mensaje original.'],
-       guia:['El fiscal rota: el del <b>equipo 1</b> va al <b>equipo 2</b>, el del <b>2</b> al <b>3</b> y el del <b>3</b> al <b>1</b>. Ahí cuida que nadie hable ni espíe el mensaje.','Gana quien lo escriba idéntico; si nadie lo logra, nos queda la anécdota.'],
+      juego:1,pasos:['Formamos <b>tres equipos</b> según el número que recibió cada participante: <b>1, 2 o 3</b>.','Cada equipo elige a su <b>fiscal</b>, atento a las reglas del juego.','El equipo se divide en dos: <b>actores</b> y <b>público</b>. Los actores reciben una situación secreta y coordinan cómo representarla.','Los actores la representan <b>sin hablar</b> y el público la descifra. Los tres equipos juegan a la vez.','El primer público que la descifra la escribe tal cual la entendió y la entrega.'],
+       guia:['<b>Fiscal cruzado:</b> el del <b>equipo 1</b> supervisa al <b>2</b>, el del <b>2</b> al <b>3</b> y el del <b>3</b> al <b>1</b>.','Gana quien la descifró con más precisión.'],
        gl:1,mat:'Un mensaje secreto por equipo. Papel y lápiz.',dl:['pdf/taller-4-mensajes-secretos.pdf','Descargar los mensajes secretos (PDF)'],
        prod:'La situación escrita, tal cual la entendimos.'},
      {type:'tema',k:'',big:1,t:'A veces es bueno salir de la rutina',
