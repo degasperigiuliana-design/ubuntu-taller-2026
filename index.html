@@ -1003,7 +1003,11 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .slide.sx-jugamos .tx{justify-items:center}
 .slide.sx-jugamos h2{font:700 clamp(4.5rem,13vw,11rem)/1 var(--display);letter-spacing:-.03em;color:#fff;margin:0}
 .slide.sx.sx-nota.sx-big{grid-template-columns:1fr;justify-items:center}
-.deck[data-k="t4"] .slide:not(.sx-big):not(.sx-jugamos):not(.sx-juego):not(.cover):not(.sx-din):not(:has(.vz-fic)):not(.sx-her)>:not(.bgw):not(.art):not(img){zoom:1.3}
+.deck[data-k="t4"] .slide:not(.sx-big):not(.sx-jugamos):not(.sx-juego):not(.cover):not(.sx-din):not(:has(.vz-fic)):not(.sx-her)>:not(.bgw):not(.art):not(img){zoom:1.36}
+.md-ag{list-style:none;margin:clamp(14px,2.4vh,26px) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.md-ag li{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);font:600 1.1rem/1.2 var(--display);color:#10263A}
+.md-ag .n{width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:#1267E0;color:#fff;font:700 .9em/1 var(--display)}
+.deck[data-k="t4"] .sx-din.sx-big .din-a p:not(.lbl),.deck[data-k="t4"] .sx-din.sx-big .din-c li{font-size:clamp(1.2rem,1.85vw,1.7rem)}
 .deck[data-k="t4"] .slide:has(.vz-fic)>:not(.bgw):not(.art):not(img){zoom:1.1}
 .deck[data-k="t4"] .slide.sx-her>:not(.bgw):not(.art):not(img){zoom:1.15}
 .deck[data-k="t4"] .sx .eyebrow{font-size:1rem}
@@ -3100,7 +3104,7 @@ function t3Page(){var h='';
       if(b.type==='nota'){h+=notaHTML(b);return}
       h+='<div class="tema">'+(b.k?'<p class="tema-k">'+b.k+'</p>':'')+'<h3>'+b.t+'</h3><p class="ed-lead">'+b.lead+supHTML(b.dato?(b.src||[]).slice(0,1):b.src)+'</p>'+(b.dato?'<p class="ed-lead">'+b.dato+supHTML((b.src||[]).slice(1))+'</p>':'')+(b.qr?'<a class="qrbox" href="'+b.qr[1]+'" target="_blank" rel="noopener"><img src="'+b.qr[0]+'" alt="Código QR de la encuesta" width="180" height="180"><span>Abrir la encuesta</span></a>':'')+(b.body?'<p>'+b.body+'</p>':'')+
         (b.viz?'<figure class="ed-fig'+(b.wide?' wide':'')+'">'+VIZ[b.viz]()+'<figcaption><b>Figura '+b.fig+'.</b> '+capT(b.cap)+'</figcaption></figure>':'')+'<p class="ed-take">'+b.take+'</p></div>'});
-    if(M.close)h+=vizIdeas()+(M.after?'<p class="ed-after">'+M.after+supHTML(M.src)+'</p>':'')+(T3.closeNote?'<div class="note">'+T3.closeNote+'</div>':'');
+    if(M.close)h+=(T3.noIdeas?'':vizIdeas())+(M.after?'<p class="ed-after">'+M.after+supHTML(M.src)+'</p>':'')+(T3.closeNote?'<div class="note">'+T3.closeNote+'</div>':'');
     h+='</section>'});
   h+='<section class="mom ed-src" id="'+T3.key+'-fuentes"><p class="mom-k">Para profundizar</p><h2>Fuentes</h2><ol>'+T3.src.map(function(k,i){var e=L[k];return '<li id="'+T3.key+'-f'+(i+1)+'"><a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> <span>'+esc(e[1])+'</span></li>'}).join('')+
     '</ol>'+(T3.noUpd?'':'<p class="ed-after"><b>Nota de actualización.</b> '+UPD_NOTE+'</p>')+'</section>';
@@ -3133,22 +3137,24 @@ function t3Slides(){var S=[],alt=0;
     if(M.first)F0=S.length;
     if(M.pause){add('v-quote sx-pause','<div class="tx"><p class="eyebrow">Pausa</p><h2 class="xl">'+M.m+' minutos</h2><p class="sp-p">'+T3.pauseTxt+'</p></div>');return}
     var bg=(alt++)%2===0?'bg-w':'bg-b',mk=M.aux?M.t:'Momento '+M.n+' de '+T3.nm;
-    if(M.close){(M.blocks||[]).forEach(function(b){if(b.type==='din')add('v-dark sx-din','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(b,true)+'</div>');else if(b.type==='tema'&&!b.viz)add('v-quote sx-nota'+(b.qr?' sx-qr':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="sp-p">'+b.lead+'</p>'+(b.qr?'<img class="sl-qr" src="'+b.qr[0]+'" alt="Código QR de la encuesta">':'')+'</div>')});add(bg+' sx-ideas','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · Cierre')+'</p><h2>Tres ideas para llevar</h2>'+vizIdeas()+slLinks(M.src)+'</div>');return}
+    if(M.intro)add('v-quote sx-pause sx-mdiv','<div class="tx"><p class="eyebrow">Momento '+M.n+' de '+T3.nm+' · '+M.m+' min</p><h2>'+M.t+'</h2><p class="sp-p">'+M.intro+'</p>'+(M.ag?'<ol class="md-ag">'+M.ag.map(function(x,i){return '<li><span class="n">'+(i+1)+'</span>'+x+'</li>'}).join('')+'</ol>':'')+'</div>');
+    if(M.close){(M.blocks||[]).forEach(function(b){if(b.type==='din')add('v-dark sx-din','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(b,true)+'</div>');else if(b.type==='tema'&&!b.viz)add('v-quote sx-nota'+(b.qr?' sx-qr':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="sp-p">'+b.lead+'</p>'+(b.qr?'<img class="sl-qr" src="'+b.qr[0]+'" alt="Código QR de la encuesta">':'')+'</div>')});if(!T3.noIdeas)add(bg+' sx-ideas','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · Cierre')+'</p><h2>Tres ideas para llevar</h2>'+vizIdeas()+slLinks(M.src)+'</div>');return}
     (M.blocks||[]).forEach(function(b){
       if(b.pageOnly||b.type==='mount')return;
       if(b.type==='lista'){add(bg+' sx-tema sx-lista','<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><ul class="pts">'+b.li.map(function(x,k){return '<li style="--dot:'+(b.dot||SPCOL[k%6])+'"><span>'+x+'</span></li>'}).join('')+'</ul>'+slLinks(b.src)+'</div>');return}
+      if(b.type==='dos'){add('v-dark sx-juego sx-dos','<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><div class="jg-roles">'+b.c.map(function(c){return '<div class="jg-rol" style="--c:'+SPCOL[c[0]]+'"><b>'+c[1]+'</b><span>'+c[2]+'</span>'+(c[3]?'<em>'+c[3]+'</em>':'')+'</div>'}).join('')+'</div>'+(b.nota?'<p class="jg-nota">'+b.nota+'</p>':'')+'</div>');return}
       if(b.type==='dato'){add('v-quote sx-dato','<div class="tx">'+datoHTML(b.d)+'</div>');return}
       if(b.type==='ejf'){add('bg-w sx-tema sx-ejf sx-wide','<div class="tx"><p class="eyebrow">'+mk+' · Un ejemplo</p><h2>'+b.t+'</h2>'+vizEjf()+'</div>');return}
       if(b.type==='din'&&b.juego){juegoSlides(mk,b).forEach(function(h){S.push({html:h})});return}
-      if(b.type==='din'){var big=M.first||T3.key==='t4',split=T3.key==='t4'&&!M.first&&!b.gl&&(b.guia||b.ej),bs=b;
-        if(split){bs={};for(var q in b)bs[q]=b[q];bs.guia=null;bs.ej=null}
+      if(b.type==='din'){var big=M.first||T3.key==='t4',split=T3.key==='t4'&&!M.first&&!b.gl&&!b.ng&&(b.guia||b.ej),bs=b;
+        if(split||b.ng){bs={};for(var q in b)bs[q]=b[q];bs.guia=null;if(split)bs.ej=null}
         add('v-dark sx-din'+(bs.ej?' sx-din-ej':'')+(big?' sx-big':''),'<div class="tx">'+'<p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(bs,true)+'</div>');
         if(split)add('v-dark sx-din sx-big sx-guia','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p><article class="din"><header><p class="din-k">'+(b.kick||'Dinámica '+b.n)+' · Guía</p><h3>'+b.t+'</h3></header><div class="din-b"><div class="din-a">'+(b.guia?'<ul class="din-g">'+b.guia.map(function(g){return '<li><span>'+g+'</span></li>'}).join('')+'</ul>':'')+(b.ej?'<p class="lbl">Ejemplo</p><p class="din-ej">'+b.ej+'</p>':'')+'</div></div></article></div>');if(b.rama)add('v-quote sx-rama','<div class="tx"><p class="eyebrow">'+mk+' · La rama</p><h2>Cada tarde, la misma rama</h2>'+ramaHTML()+'</div>');return}
       if(b.type==='nota'){add('v-quote sx-nota','<div class="tx"><p class="eyebrow">'+mk+' · '+b.t+' · '+FMT[b.fmt][0]+' · '+b.m+' min</p><h2>'+b.txt+'</h2></div>');return}
       if(!b.viz){add('v-quote sx-nota'+(b.big?' sx-big':''),'<div class="tx">'+(b.k?'<p class="eyebrow">'+mk+' · '+b.k+'</p>':'')+'<h2>'+b.t+'</h2><p class="sp-p">'+b.lead+'</p>'+(b.dato?'<p class="sp-p">'+b.dato+'</p>':'')+slLinks(b.src)+'</div>');return}
       add((b.bg||bg)+' sx-tema sx-'+b.viz+(b.wide?' sx-wide':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="lead">'+b.lead+'</p><p class="take">'+b.take+'</p>'+slLinks(b.src)+'</div><figure class="vz-wrap">'+VIZ[b.viz]()+'</figure>')});
     if(M.first)F1=S.length});
-  add('bg-b sx-fuentes','<div class="tx"><p class="eyebrow">Para profundizar</p><h2>Fuentes</h2><ol'+(T3.src.length>12?' class="c2"':'')+'>'+T3.src.map(function(k){var e=L[k];return '<li><a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> · '+esc(e[1])+'</li>'}).join('')+'</ol></div>');
+  if(!T3.noSrcSlide)add('bg-b sx-fuentes','<div class="tx"><p class="eyebrow">Para profundizar</p><h2>Fuentes</h2><ol'+(T3.src.length>12?' class="c2"':'')+'>'+T3.src.map(function(k){var e=L[k];return '<li><a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> · '+esc(e[1])+'</li>'}).join('')+'</ol></div>');
   if(F0!=null&&F1>F0){var FS=S.splice(F0,F1-F0);FS.unshift({html:'<div class="slide v-dark sx sx-jugamos"><div class="tx"><h2>¿Jugamos?</h2></div></div>'});S=FS.concat(S)}
   if(!T3.noUpd)add('v-quote sx-nota sx-upd','<div class="tx"><p class="eyebrow">Nota de actualización · Diciembre 2026</p><h2>Afinamos los nombres para fortalecer los conceptos</h2><p class="sp-p">'+UPD_NOTE+'</p></div>');
   return S}
@@ -3324,7 +3330,7 @@ renderDoc(T1D);renderDoc(T2D);
 renderDoc(T3);
 
 /* ---------- Taller 4: mismo sistema editorial que el Taller 3 ---------- */
-L.mck=['Purpose: Shifting from why to how','McKinsey Quarterly · 2020','https://www.mckinsey.com/capabilities/people-and-organization/our-insights/purpose-shifting-from-why-to-how'];
+L.mck=['What’s your (corporate-purpose) sweet spot?','McKinsey · ene. 2021','https://www.mckinsey.com/featured-insights/week-in-charts/whats-your-corporate-purpose-sweet-spot'];
 L.eurich=['What Self-Awareness Really Is (and How to Cultivate It)','HBR · ene. 2018','https://hbr.org/2018/01/what-self-awareness-really-is-and-how-to-cultivate-it'];
 L.rework=['Guide: Understand team effectiveness (Proyecto Aristóteles)','Google re:Work','https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness'];
 L.q12=['How to Measure Employee Engagement With the Q12','Gallup','https://www.gallup.com/workplace/356045/gallup-q12-employee-engagement-survey.aspx'];
@@ -3338,7 +3344,7 @@ VIZ.fic=function(){var R=[['Hacia mí','Lo que quiero trabajar en mí.'],['Hacia
   return '<div class="vz vz-fic"><p class="fh"><b>Mi huella</b><span>Nombre <i class="ln"></i></span></p><ol>'+R.map(function(r,i){return '<li style="--dot:'+SPCOL[D[i]]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><i class="ln"></i><i class="ln"></i></li>'}).join('')+'</ol><p class="ff"><b>Mi frase</b> Quiero <i class="ln s"></i> para que mi equipo <i class="ln s"></i>, con <i class="ln s"></i>, y así TMF <i class="ln s"></i>.</p></div>'};
 VIZ.rep=function(){return vTres([['Liderar sin todas las respuestas','11 de septiembre. Cuatro estilos de liderazgo y la idea que sostiene el programa: Ubuntu.','Taller 1: el escape room y la rueda de la huella del líder.','1'],['La construcción del líder','16 de octubre. Seis superpoderes y 24 poderes que se observan y se entrenan.','Taller 2: el juego de roles sobre nuestro día a día.','2'],['Rituales que nos sostienen','20 de noviembre. Cada equipo diseñó su ritual y medimos el Hexágono Ubuntu.','Taller 3: un ritual de un mes, con tres señales.','3'],['Volamos juntos','Hoy. Cinco rituales con herramientas, el respaldo de la dirección y la huella de cada líder.','Taller 4: el Hexágono de diciembre y el mural de huellas.','4']],'c4')};
 var T4D={
-  key:'t4',num:4,dur:'3 horas',photo:'t4',noUpd:1,pauseTxt:'Al volver, cada uno se mira a sí mismo y elige su huella.',
+  key:'t4',num:4,dur:'3 horas',photo:'t4',noUpd:1,noIdeas:1,noSrcSlide:1,pauseTxt:'Al volver, cada uno se mira a sí mismo y elige su huella.',
   closeNote:'<b>Tu Hexágono de diciembre queda en Mi espacio,</b> junto al ritual de tu equipo. <a href="#mi-espacio">Abrir Mi espacio</a>',
   open:{q:'En tiempos de cambio, nadie vuela solo. <em>Volamos juntos.</em>',p:'Lo que hemos logrado, lo que necesitamos para seguir fortaleciéndolo y cómo crecemos, aportamos y dejamos huella en TMF.'},
   title:'Volamos juntos: liderar con Ubuntu en tiempos de cambio',
@@ -3357,20 +3363,25 @@ var T4D={
       dato:'Y no es solo Google: en 2024, Great Place to Work encontró que quienes sienten que su trabajo es divertido tienen <b>1,7 veces más probabilidades de quedarse</b>.',
        take:'Salir de la rutina también nos une.',src:['gzur','gptw']}
    ]},
-   {t:'Lo que se repite se vuelve costumbre',m:55,d:'Las herramientas del ritual y cómo nos fue con él.',blocks:[
+   {t:'Lo que se repite se vuelve costumbre',m:55,d:'Las herramientas del ritual y cómo nos fue con él.',
+    intro:'Recordamos el Taller 3, conocemos las herramientas de cada ritual y contamos cómo nos fue con el nuestro.',ag:['Repaso del Taller 3','Las herramientas','Nuestro ritual, en sus herramientas'],blocks:[
+     {type:'lista',slideOnly:1,k:'Repaso del Taller 3',t:'Rituales que nos sostienen',li:['Un <b>ritual de liderazgo</b> es una práctica repetida y con significado: la rutina ordena el cómo, el ritual renueva el porqué.','Cada equipo diseñó <b>su ritual</b> a partir de lo que más necesita su área: un ritual de un mes con <b>tres señales</b>. ¿Lo hicimos? ¿Lo sentimos útil? ¿Cambió algo en el área?','Y medimos nuestro <b>Hexágono Ubuntu</b>, que hoy volvemos a mirar.']},
      {type:'tema',k:'Las herramientas',t:'Cuatro herramientas para cada ritual',
-      lead:'En el Taller 3 diseñamos cada ritual. Hoy cada equipo recibe <b>sus herramientas</b> para que el ritual sea suyo: la presentación, el Excel y la encuesta, con el anfitrión que los pone en marcha.',
+      lead:'Cada equipo recibe <b>sus herramientas</b> para que el ritual sea suyo: la presentación, el Excel y la encuesta, con el anfitrión que los pone en marcha.',
       body:'Cada equipo recibe sus materiales por el enlace que compartimos en sala. La encuesta es la misma en todos los rituales: cada persona vota de 1 (nada de acuerdo) a 5 (totalmente de acuerdo) tres frases, «Nos sirvió para nuestro trabajo», «Valió el tiempo que le dedicamos» y «Salimos más unidos como equipo». Cada frase trae una breve guía, para que respondamos con criterio y no por responder. El indicador es el <b>porcentaje del equipo con promedio 4 o más</b>: verde desde 70 %, ámbar de 50 % a 69 % y rojo por debajo de 50 %.',
       viz:'her',wide:1,cap:'Las cuatro herramientas de cada ritual. Pasa el cursor por cada una para ver cómo se usa.',
       take:'Un ritual con herramientas no depende de la memoria de nadie.'},
-     {type:'din',t:'Nuestro ritual, en sus herramientas',fmt:'team',m:40,par:1,
-      para:'Contar cómo nos fue con el ritual, dejarlo en sus herramientas, evaluarlo y compartirlo con todos.',
-      pasos:['Nos coordinamos para contar nuestra experiencia: ¿hicimos el ritual? Si sí, cómo nos fue. Si aún no, <b>por qué</b>, sin reproches (8 min).','Lo bajamos a nuestra <b>presentación del ritual</b>, y al Excel solo si hace falta (10 min).','Lo evaluamos entre todos con la <b>encuesta de tres frases</b>, de 1 a 5. Si aún no lo hicimos, nos comprometemos a hacerlo y le ponemos fecha (7 min).','Cada equipo <b>presenta su ritual</b> en dos minutos. Primero preguntas que abren, luego aportes (15 min).'],
-      guia:['<b>En paralelo:</b> el círculo de líderes trabaja aparte su Mesa de prácticas. Si ya la hizo, cuenta cómo le fue; si aún no, la prepara y fija su primera fecha.','Si un equipo aún no hizo su ritual, sale con <b>fecha</b>: queda como compromiso.','La <i>indaba</i> es el encuentro Ubuntu donde se conversa lo que importa a todos.'],
-      mat:'La presentación y el Excel de nuestro ritual. La encuesta, en el celular.',
-      prod:'Los cinco rituales a la vista de todos: cuatro de equipo y la Mesa de prácticas.'}
+     {type:'dos',slideOnly:1,k:'Antes de empezar',t:'Dos mesas de trabajo',c:[[1,'Las áreas','Cada equipo trabaja su ritual con sus herramientas.','Cuatro rituales'],[4,'Círculo de líderes','Trabaja aparte su Mesa de prácticas.','Aparte']],nota:'Trabajamos en paralelo y al final exponemos.'},
+     {type:'din',t:'Nuestro ritual, en sus herramientas',fmt:'team',m:40,par:1,ng:1,
+      para:'Recordar cómo nos fue con el ritual, revisarlo en su presentación y exponerlo a todos.',
+      pasos:['<b>Recordamos el ritual:</b> lo que hicimos, lo que no hicimos y por qué, sin reproches (8 min).','<b>Lo llevamos a la presentación:</b> verificamos si las recomendaciones que recibimos concuerdan con el ritual que planteamos (10 min).','<b>Nos preparamos para exponer</b> (7 min).','<b>Exponemos:</b> cada área presenta su ritual y el círculo de líderes, su Mesa de prácticas (15 min).'],
+      guia:['<b>Antes de empezar:</b> las áreas trabajan su ritual y el círculo de líderes trabaja aparte su Mesa de prácticas. Si ya la hizo, cuenta cómo le fue; si aún no, la prepara y fija su primera fecha.','<b>Dos exposiciones:</b> cada área presenta su ritual en dos minutos, primero con preguntas que abren y luego con aportes; el círculo de líderes presenta su Mesa de prácticas.','Si un equipo aún no hizo su ritual, sale con <b>fecha</b>: queda como compromiso.','La <i>indaba</i> es el encuentro Ubuntu donde se conversa lo que importa a todos.'],
+      mat:'La presentación y el Excel de nuestro ritual.',
+      prod:'Los cinco rituales a la vista de todos: cuatro de equipo y la Mesa de prácticas.'},
+     {type:'dos',slideOnly:1,k:'Paso 4 · Exponemos',t:'Dos exposiciones',c:[[1,'Las áreas','Cada área presenta su ritual en dos minutos. Primero preguntas que abren, luego aportes.','2 min por área'],[4,'Círculo de líderes','Presenta su Mesa de prácticas: cómo le fue o cuándo la hará.','Su Mesa de prácticas']],nota:'Si un equipo aún no hizo su ritual, sale con fecha. Es nuestra <i>indaba</i>: conversamos lo que importa a todos.'}
    ]},
-   {t:'Ningún equipo avanza solo',m:15,d:'El círculo de dirección abraza los rituales.',blocks:[
+   {t:'Ningún equipo avanza solo',m:15,d:'El círculo de dirección abraza los rituales.',
+    intro:'El círculo de dirección cuenta cómo abraza los rituales de cada equipo. No están solos.',blocks:[
      {type:'tema',k:'No están solos',t:'La dirección abraza los rituales',
       lead:'Ningún equipo sostiene su ritual solo. El círculo de dirección <b>abraza los rituales</b>: los <b>protege</b>, los <b>acompaña</b> y los <b>reconoce</b>.',
       body:'El círculo de dirección cuenta en sala cómo lo hará. Los textos de la figura son solo ejemplos.',
@@ -3378,7 +3389,8 @@ var T4D={
       take:'Si los equipos se comprometen con su ritual, la dirección se compromete con ellos.'}
    ]},
    {pause:1,t:'Pausa',m:15},
-   {t:'La huella que elegimos dejar',m:45,d:'Nos miramos, contrastamos con un par y elegimos nuestra huella.',blocks:[
+   {t:'La huella que elegimos dejar',m:45,d:'Nos miramos, contrastamos con un par y elegimos nuestra huella.',
+    intro:'Volvemos a medirnos, miramos nuestro trabajo en cuatro niveles y cada uno elige la huella que quiere dejar.',ag:['Mi Hexágono de diciembre','Cuatro miradas','La huella que elijo dejar'],blocks:[
      {type:'din',t:'Mi Hexágono de diciembre',fmt:'indpair',m:20,
       para:'Ver qué cambió desde noviembre y contrastar lo que quiero proyectar con lo que ven los demás.',
       pasos:['Entro a <b>Mi espacio</b> con mi número y mi clave. Si hice el Hexágono en otro celular, agrego mi código (2 min).','Toco <b>Volver a medirme</b> y rehago el <b>Hexágono Ubuntu</b> (6 min).','Miro el <b>antes y el ahora</b>: ¿qué cambió? (2 min).','Con un par: lo que quiero proyectar, ¿es lo que ves? (6 min).','Dos o tres parejas, voluntarias, lo cuentan al grupo (4 min).'],
@@ -3402,19 +3414,17 @@ var T4D={
       viz:'fic',wide:1,cap:'La ficha de la huella, lista para imprimir.',
       take:'Mi huella, en cuatro miradas.'}
    ]},
-   {t:'De la costumbre a la cultura',m:25,d:'Lo que vivimos en el programa y tres ideas fuerza.',blocks:[
+   {t:'De la costumbre a la cultura',m:25,d:'Lo que vivimos en el programa y tres ideas fuerza.',
+    intro:'Repasamos lo que vivimos taller a taller y nos quedamos con tres ideas fuerza.',ag:['Del Taller 1 a hoy','Tres ideas fuerza'],blocks:[
      {type:'tema',k:'Lo que vivimos juntos',t:'Del Taller 1 a hoy',
       lead:'En cuatro talleres, la comunidad de líderes ya construyó algo propio: <b>hemos crecido un montón</b>.',
       viz:'rep',wide:1,cap:'El recorrido del programa, del Taller 1 a hoy. Pasa el cursor por cada taller para ver lo que nos dejó.',
       take:'Lo construido es la base de lo que sigue.'},
-     {type:'tema',big:1,k:'Idea fuerza · 1 de 3',t:'Ningún puesto es para siempre; la huella, sí',
-      lead:'«Los puestos difícilmente serán permanentes, pero las alianzas pueden durar.» Las reestructuraciones son parte del sistema en que trabajamos. Lo que sí elegimos es <b>la huella que dejamos</b> en cada organización y lo que nos llevamos de ella, sin resentimiento.',
-      body:'La huella también es propósito: quienes sienten que el propósito de su empresa está activo y alineado con el suyo se comprometen mucho más con su trabajo, 77 % frente a 20 %.',
-      take:'La cultura no se declara: se ve en lo que hacemos juntos, una y otra vez.',src:['tours','mck']},
+     {type:'dato',d:{k:'Idea fuerza · 1 de 3',n:'77 %',t:'de las personas se compromete con su trabajo cuando el propósito de su empresa está activo y alineado con el suyo, frente al 20 % cuando no. <b>Ningún puesto es para siempre; la huella, sí.</b>',src:'mck'},src:['mck','tours']},
      {type:'dato',d:{k:'Idea fuerza · 2 de 3',n:'39 %',t:'de las habilidades clave del trabajo <b>cambiará hacia 2030</b>.',src:'wef'},src:['wef']},
      {type:'dato',d:{k:'Idea fuerza · 3 de 3',n:'N.º 1',t:'La <b>seguridad psicológica</b> fue el factor que más pesó en los equipos que estudió Google. Y, según el Foro Económico Mundial, la <b>resiliencia, la flexibilidad y la agilidad</b> ganan 17 puntos de importancia frente a 2023. La inteligencia artificial cambia lo operativo; las personas crean el valor.',src:'rework'},src:['rework','wef']}
    ]},
-   {aux:'cierre',t:'Cierre',h:'Tu voz define lo que sigue',m:10,d:'La encuesta y tres ideas para llevar.',close:1,blocks:[
+   {aux:'cierre',t:'Cierre',h:'Tu voz define lo que sigue',m:10,d:'La encuesta del programa.',close:1,blocks:[
      {type:'tema',k:'Tu voz',t:'La encuesta del programa',
       lead:'Escanea el código QR y cuéntanos cómo viviste el programa: lo que más recuerdas, la idea con la que te quedas, qué tema impactó más en tu liderazgo, cómo calificas cada aspecto, qué mejorarías y si lo recomendarías. Son siete preguntas, es <b>anónima</b> y toma unos cinco minutos.',qr:['img/qr-encuesta.png','https://forms.cloud.microsoft/r/PUCKNDX5AF'],
       take:'Tu voz define lo que sigue.'}
