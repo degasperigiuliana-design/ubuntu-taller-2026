@@ -984,6 +984,9 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .sx-din.sx-big .din .lbl{font-size:1rem}
 .sx-din.sx-big .din-a p:not(.lbl),.sx-din.sx-big .din-c li{font-size:clamp(1.15rem,1.75vw,1.6rem);line-height:1.38}
 .sx-din.sx-big .din-c ol{gap:10px}
+.slide.sx-din.sx-big .din-a .din-g li{font-size:clamp(1.1rem,1.6vw,1.45rem);line-height:1.38;color:#EAF3FA}
+.sx-din.sx-big .din-a .din-g{gap:10px;margin-top:4px}
+.sx-din.sx-big .din-a .lbl{margin-top:14px}
 .sx-din.sx-big .din-b{gap:44px}
 .din-dl{margin:4px 0 18px}
 .din-dl a.btn{font-size:1rem;padding:10px 18px}
@@ -2991,8 +2994,10 @@ var VIZ={ciclo:vizCiclo,sps:vizSps,rueda:vizRueda,hex:vizHex,niv:vizNiv,why:vizW
 function dinHTML(b,slide){var f=FMT[b.fmt];
   var ejH=b.ej?'<p class="lbl">Ejemplo</p><p class="din-ej">'+b.ej+'</p>':'';
   var a=(b.para?'<p class="lbl">Para qué</p><p>'+b.para+'</p>':'')+(b.mat?'<p class="lbl">Materiales</p><p>'+b.mat+'</p>'+(b.dl?'<p class="din-dl"><a class="btn" href="'+b.dl[0]+'" target="_blank" rel="noopener">↓ '+b.dl[1]+'</a></p>':''):'')+'<p class="lbl">Resultado</p><p>'+b.prod+'</p>'+(slide?ejH:'')+(b.link&&!slide?'<p><a class="btn" href="'+b.link[0]+'">'+b.link[1]+' ›</a></p>':'');
+  var gH=b.guia?'<p class="lbl">Guía</p><ul class="din-g">'+b.guia.map(function(g){return '<li><span>'+g+'</span></li>'}).join('')+'</ul>':'';
+  if(slide&&b.gl){a+=gH;gH=''}
   var c='<p class="lbl">Cómo</p><ol>'+b.pasos.map(function(p){return '<li><span>'+p+'</span></li>'}).join('')+'</ol>'+
-    (b.guia?'<p class="lbl">Guía</p><ul class="din-g">'+b.guia.map(function(g){return '<li><span>'+g+'</span></li>'}).join('')+'</ul>':'')+
+    gH+
     (slide?'':ejH);
   return '<article class="din'+(b.central?' central':'')+(b.kick||b.rompe?' ap':'')+(b.ej&&slide?' has-ej':'')+'"><header>'+(b.rompe?'':'<p class="din-k">'+(b.kick||'Dinámica '+b.n)+(b.central?' · Actividad central':'')+'</p>')+'<h3>'+b.t+'</h3><ul class="din-meta"><li class="fmt '+f[1]+'">'+f[0]+'</li>'+(b.m?'<li class="tm">'+b.m+' min</li>':'')+(b.par?'<li class="par">En paralelo</li>':'')+'</ul></header>'+
    '<div class="din-b"><div class="din-a">'+a+'</div><div class="din-c">'+c+'</div></div></article>'}
@@ -3254,7 +3259,7 @@ var T4D={
      {type:'din',rompe:1,t:'¿Jugamos?',fmt:'team',m:7,
       pasos:['Formamos <b>tres equipos</b> y los numeramos: <b>1, 2 y 3</b>.','Cada equipo elige a su <b>fiscal</b>: entiende bien la dinámica y se encarga de que se cumpla.','Cada equipo se divide en dos grupos: uno <b>actúa</b> y el otro <b>adivina</b>. Quienes actúan leen el mensaje y se organizan; los demás les dan la espalda.','Actuamos <b>sin hablar</b>, los tres equipos en paralelo.','Quienes adivinan escriben la situación tal cual la entendieron.','Leemos lo escrito y lo comparamos con el mensaje original.'],
        guia:['El fiscal rota: el del <b>equipo 1</b> va al <b>equipo 2</b>, el del <b>2</b> al <b>3</b> y el del <b>3</b> al <b>1</b>. Ahí cuida que nadie hable ni espíe el mensaje.','Gana quien lo escriba idéntico; si nadie lo logra, nos queda la anécdota.'],
-       mat:'Un mensaje secreto por equipo. Papel y lápiz.',dl:['pdf/taller-4-mensajes-secretos.pdf','Descargar los mensajes secretos (PDF)'],
+       gl:1,mat:'Un mensaje secreto por equipo. Papel y lápiz.',dl:['pdf/taller-4-mensajes-secretos.pdf','Descargar los mensajes secretos (PDF)'],
        prod:'La situación escrita, tal cual la entendimos.'},
      {type:'tema',k:'',big:1,t:'A veces es bueno salir de la rutina',
       lead:'Jugar juntos nos saca de la rutina y nos acerca. Google lo lleva a sus oficinas: tiene <b>espacios de juego y recreación</b> porque parte de la idea de que las actividades compartidas generan ideas creativas e innovación.',
