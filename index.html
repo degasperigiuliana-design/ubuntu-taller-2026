@@ -1025,6 +1025,7 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .deck[data-k="t4"] .sx .vz-ciclo .d{font-size:1.08rem}
 .deck[data-k="t4"] .sx .vz-fic li b{font-size:1.25rem}
 .deck[data-k="t4"] .sx .vz-fic li span,.deck[data-k="t4"] .sx .vz-fic .fh span{font-size:1.08rem}
+.deck[data-k="t4"] .sx .vz-fic .fh .ft i{font-size:.92rem}
 .deck[data-k="t4"] .sx .vz-fic .ff{font-size:1.15rem}
 .deck .slide,.deck-stage{scrollbar-width:none}
 .deck .slide::-webkit-scrollbar,.deck-stage::-webkit-scrollbar{display:none}
@@ -1097,9 +1098,12 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .vz-pri{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vz-tres.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vz-fic{background:#fff;color:#14283A;border:1px solid #CBD6DF;border-radius:16px;padding:22px 26px;display:grid;gap:16px}
-.vz-fic .fh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0}
-.vz-fic .fh b{font:600 1.4rem var(--display)}
-.vz-fic .fh span{display:flex;align-items:flex-end;gap:8px;flex:0 1 55%;font-size:.95rem;color:#51687A}
+.vz-fic .fh{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0}
+.vz-fic .fh .tmf{width:58px;height:58px;border-radius:4px;flex:none}
+.vz-fic .fh .ft{margin:0;display:grid;gap:2px;flex:1 1 auto}
+.vz-fic .fh .ft i{font-style:normal;font-size:.8rem;color:#51687A;letter-spacing:.01em}
+.vz-fic .fh b{font:600 1.4rem var(--display);line-height:1.1}
+.vz-fic .fh span{display:flex;align-items:flex-end;gap:8px;flex:0 1 42%;font-size:.95rem;color:#51687A;white-space:nowrap}
 .vz-fic ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
 .vz-fic li{display:grid;gap:6px;border-top:4px solid var(--dot);padding-top:10px}
 .vz-fic li b{font:600 1.05rem var(--display)}
@@ -3336,14 +3340,17 @@ L.mck=['What’s your (corporate-purpose) sweet spot?','McKinsey · ene. 2021','
 L.eurich=['What Self-Awareness Really Is (and How to Cultivate It)','HBR · ene. 2018','https://hbr.org/2018/01/what-self-awareness-really-is-and-how-to-cultivate-it'];
 L.rework=['Guide: Understand team effectiveness (Proyecto Aristóteles)','Google re:Work','https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness'];
 L.q12=['How to Measure Employee Engagement With the Q12','Gallup','https://www.gallup.com/workplace/356045/gallup-q12-employee-engagement-survey.aspx'];
+L.tmf=['We make a complex world simple','TMF Group','https://www.tmf-group.com/en/about-us/'];
 L.tours=['Tours of Duty: The New Employer-Employee Compact','HBR · jun. 2013','https://hbr.org/2013/06/tours-of-duty-the-new-employer-employee-compact'];
 L.gptw=['Research: 3 Employee Experiences Most Likely to Drive Retention','Great Place to Work · ene. 2024','https://www.greatplacetowork.com/press-releases/employee-experiences-drive-retention'];
 L.gzur=['Tour Google\'s Zurich Office in These 21 Amazing Photos','World Economic Forum · ene. 2018','https://www.weforum.org/stories/jobs-and-the-future-of-work/21-google-jp'];
 VIZ.her=function(){return vTres([['El anfitrión','Abre, modera y registra. Primero el líder; después rota.','El anfitrión cuida el tiempo y los cinco pasos. Que rote desarrolla capacidad en otros.'],['La presentación del ritual','El para qué, el superpoder y los cinco pasos: abrir, temas, resolver, lo pendiente y cerrar.','Resolver y lo pendiente se usan solo si el ritual lo demanda.'],['El Excel','Los acuerdos, los responsables y lo pendiente, con cuatro estados: pendiente, en proceso, fuera de fecha y terminado.','Solo si el ritual lo demanda. Los cuadros del encabezado se suman solos.'],['La encuesta','Tres frases de 1 a 5, cada una con una breve guía para responder con criterio: nos sirvió para el trabajo, valió el tiempo y salimos más unidos.','Meta: 70 % del equipo con promedio 4 o más. Quien marca 1 o 2 escribe qué faltó.']],'c4')};
 VIZ.resp=function(){return vTres([['Protege','el tiempo del ritual: nadie agenda reuniones a esa hora.','Ejemplo ilustrativo. El círculo de dirección dice en sala cómo lo hará.','P'],['Acompaña','las ediciones del ritual cuando el equipo lo pide.','Ejemplo ilustrativo. El círculo de dirección dice en sala cómo lo hará.','A'],['Reconoce','lo que cada equipo logra con su ritual.','Ejemplo ilustrativo. El círculo de dirección dice en sala cómo lo hará.','R']])};
 VIZ.mir=function(){return vCiclo([['Persona','Autopercepción','Lo que percibo que soy y doy.','Eurich distingue cómo me veo y cómo me ven los demás.'],['Equipo','Interacción, coherencia y capacidades','Cómo nos tratamos, si cumplo lo que ofrezco y lo que sabemos hacer juntos.','Google encontró que la seguridad psicológica es lo que más pesa en un equipo.'],['Área','Rituales y recursos','Los rituales que nos ordenan y lo que necesitamos: materiales, cursos, espacio.','Gallup Q12: «Tengo los materiales y el equipo que necesito».'],['TMF','Cultura y propósito','Lo que TMF necesita de cada área, equipo y persona.','El norte: los objetivos de cada área, alineados con los de TMF.']],'',[0,2,4,3])};
-VIZ.fic=function(){var R=[['Hacia mí','Lo que quiero trabajar en mí.'],['Hacia mi equipo','Lo que quiero que mi equipo logre.'],['Hacia mi área','Lo que necesitamos para lograrlo.'],['Hacia TMF','Lo que aporto a TMF.']],D=[0,2,4,3];
-  return '<div class="vz vz-fic"><p class="fh"><b>Mi huella</b><span>Nombre <i class="ln"></i></span></p><ol>'+R.map(function(r,i){return '<li style="--dot:'+SPCOL[D[i]]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><i class="ln"></i><i class="ln"></i></li>'}).join('')+'</ol><p class="ff"><b>Mi frase</b> Quiero <i class="ln s"></i> para que mi equipo <i class="ln s"></i>, con <i class="ln s"></i>, y así TMF <i class="ln s"></i>.</p></div>'};
+function vFicha(o){var D=[0,2,4,3];
+  return '<div class="vz vz-fic'+(o.cls?' '+o.cls:'')+'"><div class="fh"><img class="tmf" src="img/tmf-logo.png" alt="TMF Group"><p class="ft"><b>'+o.h+'</b><i>TMF · «We make a complex world simple» · Hacemos simple un mundo complejo</i></p><span>'+o.f+' <i class="ln"></i></span></div><ol>'+o.R.map(function(r,i){return '<li style="--dot:'+SPCOL[D[i]]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><i class="ln"></i><i class="ln"></i></li>'}).join('')+'</ol><p class="ff"><b>'+o.fr[0]+'</b> '+o.fr[1]+'</p></div>'}
+VIZ.fic=function(){return vFicha({h:'Mi huella',f:'Nombre',R:[['Hacia mí','Lo que quiero trabajar en mí.'],['Hacia mi equipo','Lo que quiero que mi equipo logre.'],['Hacia mi área','Lo que necesitamos para lograrlo.'],['Hacia TMF','Lo que aporto para que TMF haga simple lo complejo.']],fr:['Mi frase','Quiero <i class="ln s"></i> para que mi equipo <i class="ln s"></i>, con <i class="ln s"></i>, y así TMF <i class="ln s"></i>.']})};
+VIZ.lie=function(){return vFicha({cls:'lie',h:'El lienzo del círculo',f:'Nuestro ritual',R:[['Hacia nosotros','Lo que nuestro ritual cambia en cada líder del círculo.'],['Hacia nuestros equipos','Lo que nuestros equipos ganan con él.'],['Hacia las áreas','Lo que ordena y lo que necesitamos para sostenerlo.'],['Hacia TMF','Lo que aporta para que TMF haga simple lo complejo.']],fr:['Nuestra frase','Nuestro ritual <i class="ln s"></i> para que nuestros equipos <i class="ln s"></i>, con <i class="ln s"></i>, y así TMF <i class="ln s"></i>.']})};
 VIZ.rep=function(){return vTres([['Liderar sin todas las respuestas','11 de septiembre. Cuatro estilos de liderazgo y la idea que sostiene el programa: Ubuntu.','Taller 1: el escape room y la rueda de la huella del líder.','1'],['La construcción del líder','16 de octubre. Seis superpoderes y 24 poderes que se observan y se entrenan.','Taller 2: el juego de roles sobre nuestro día a día.','2'],['Rituales que nos sostienen','20 de noviembre. Cada equipo diseñó su ritual y medimos el Hexágono Ubuntu.','Taller 3: un ritual de un mes, con tres señales.','3'],['Volamos juntos','Hoy. Cinco rituales con herramientas, el respaldo de la dirección y la huella de cada líder.','Taller 4: el Hexágono de diciembre y el mural de huellas.','4']],'c4')};
 var T4D={
   key:'t4',num:4,dur:'3 horas',photo:'t4',noUpd:1,noIdeas:1,noSrcSlide:1,pauseTxt:'Al volver, cada uno se mira a sí mismo y elige su huella.',
@@ -3407,14 +3414,18 @@ var T4D={
      {type:'din',t:'La huella que elijo dejar',fmt:'ind',m:20,par:1,
       para:'Decidir mi compromiso conmigo, con mi equipo, con lo que demanda mi área y con TMF.',
       pasos:['Escribo en mi ficha mi huella <b>hacia mí, mi equipo, mi área y TMF</b> (10 min).','La resumo en <b>una frase</b> y la pego en una <b>rama del mural</b> (5 min).','Algunos leen su frase en voz alta (5 min).'],
-      guia:['<b>La frase:</b> Quiero <i>(hacia mí)</i> para que mi equipo <i>(hacia mi equipo)</i>, con <i>(hacia mi área)</i>, y así TMF <i>(hacia TMF)</i>.','<b>En paralelo:</b> el círculo de líderes arma en grupo el <b>lienzo del círculo</b>, con dos o tres prácticas que se compromete a sostener, y lo pega junto al mural.','La <i>kgotla</i> es el espacio donde la comunidad decide en voz alta.'],
+      guia:['<b>La frase:</b> Quiero <i>(hacia mí)</i> para que mi equipo <i>(hacia mi equipo)</i>, con <i>(hacia mi área)</i>, y así TMF <i>(hacia TMF)</i>.','<b>En paralelo:</b> el círculo de líderes completa en grupo el <b>lienzo del círculo</b>: cómo su ritual impacta en ellos, en sus equipos, en las áreas y en TMF. Lo pega junto al mural.','La <i>kgotla</i> es el espacio donde la comunidad decide en voz alta.'],
       ej:'«Quiero escuchar antes de responder para que mi equipo proponga soluciones, con una hora protegida para el ritual, y así TMF responda a tiempo al cliente.»',
-      mat:'Mi ficha de la huella y un plumón.',
+      mat:'Mi ficha de la huella y un plumón. El círculo de líderes: el lienzo del círculo.',
       prod:'El mural con la huella de cada líder y el lienzo del círculo.'},
      {type:'tema',bg:'bg-w',k:'Para imprimir',t:'La ficha de la huella',
       lead:'Una ficha por participante. Se completa en la dinámica y la frase va al mural.',
       viz:'fic',wide:1,cap:'La ficha de la huella, lista para imprimir.',
-      take:'Mi huella, en cuatro miradas.'}
+      take:'Mi huella, en cuatro miradas.'},
+     {type:'tema',bg:'bg-w',k:'Para imprimir',t:'El lienzo del círculo',
+      lead:'Uno para el círculo de líderes. Lo completan en grupo durante la dinámica y va junto al mural.',
+      viz:'lie',wide:1,cap:'El lienzo del círculo de líderes, listo para imprimir.',
+      take:'Nuestro ritual, en cuatro miradas.'}
    ]},
    {t:'De la costumbre a la cultura',m:25,d:'Lo que vivimos en el programa y tres ideas fuerza.',
     intro:'Repasamos lo que vivimos taller a taller y nos quedamos con tres ideas fuerza.',ag:['Del Taller 1 a hoy','Tres ideas fuerza'],blocks:[
@@ -3422,7 +3433,7 @@ var T4D={
       lead:'En cuatro talleres, la comunidad de líderes ya construyó algo propio: <b>hemos crecido un montón</b>.',
       viz:'rep',wide:1,cap:'El recorrido del programa, del Taller 1 a hoy. Pasa el cursor por cada taller para ver lo que nos dejó.',
       take:'Lo construido es la base de lo que sigue.'},
-     {type:'dato',d:{k:'Idea fuerza · 1 de 3',n:'77 %',t:'de las personas se compromete con su trabajo cuando el propósito de su empresa está activo y alineado con el suyo, frente al 20 % cuando no. <b>Ningún puesto es para siempre; la huella, sí.</b>',src:'mck'},src:['mck','tours']},
+     {type:'dato',d:{k:'Idea fuerza · 1 de 3',n:'77 %',t:'de las personas se compromete con su trabajo cuando el propósito de su empresa está activo y alineado con el suyo, frente al 20 % cuando no. En TMF lo decimos así: <b>hacemos simple un mundo complejo</b>. <b>Estamos de paso; lo que nos hace líderes es cómo convivimos, aportamos, crecemos y hacemos crecer a otros.</b>',src:'mck'},src:['mck','tmf','tours']},
      {type:'dato',d:{k:'Idea fuerza · 2 de 3',n:'39 %',t:'de las habilidades clave del trabajo <b>cambiará hacia 2030</b>.',src:'wef'},src:['wef']},
      {type:'dato',d:{k:'Idea fuerza · 3 de 3',n:'N.º 1',t:'La <b>seguridad psicológica</b> fue el factor que más pesó en los equipos que estudió Google. Y, según el Foro Económico Mundial, la <b>resiliencia, la flexibilidad y la agilidad</b> ganan 17 puntos de importancia frente a 2023. La inteligencia artificial cambia lo operativo; las personas crean el valor.',src:'rework'},src:['rework','wef']}
    ]},
@@ -3432,7 +3443,7 @@ var T4D={
       take:'Tu voz define lo que sigue.'}
    ]}
   ],
-  ideas:['<b>Ningún puesto es para siempre; la huella, sí.</b> Elegimos lo que dejamos en cada organización.','<b>El 39 % de las habilidades clave cambiará hacia 2030.</b> Aprender es parte del trabajo.','<b>Las personas crean el valor.</b> La seguridad psicológica es lo que más pesa en un equipo. Yo soy porque nosotros somos.']
+  ideas:['<b>Estamos de paso; la huella queda.</b> Lo que nos hace líderes es cómo convivimos, aportamos, crecemos y hacemos crecer a otros, para que TMF haga simple un mundo complejo.','<b>El 39 % de las habilidades clave cambiará hacia 2030.</b> Aprender es parte del trabajo.','<b>Las personas crean el valor.</b> La seguridad psicológica es lo que más pesa en un equipo. Yo soy porque nosotros somos.']
 };
 renderDoc(T4D);
 
