@@ -975,7 +975,7 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .slide.sx-jugamos .tx{justify-items:center}
 .slide.sx-jugamos h2{font:700 clamp(4.5rem,13vw,11rem)/1 var(--display);letter-spacing:-.03em;color:#fff;margin:0}
 .slide.sx.sx-nota.sx-big{grid-template-columns:1fr;justify-items:center}
-.deck[data-k="t4"] .slide:not(.sx-big):not(.sx-jugamos):not(.cover)>:not(.bgw):not(.art):not(img){zoom:1.22}
+.deck[data-k="t4"] .slide:not(.sx-big):not(.sx-jugamos):not(.cover):not(.sx-din)>:not(.bgw):not(.art):not(img){zoom:1.22}
 .deck[data-k="t4"] .slide.cover>.tx{zoom:1.18}
 .slide.sx-nota.sx-big .tx{max-width:1240px;width:100%;margin:0 auto;gap:24px}
 .slide.sx-nota.sx-big h2{font-size:clamp(2.8rem,5.4vw,5rem);line-height:1.1}
@@ -991,6 +991,11 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .sx-din.sx-big .din-a .din-g{gap:10px;margin-top:4px}
 .sx-din.sx-big .din-a .lbl{margin-top:14px}
 .sx-din.sx-big .din-b{gap:44px}
+.sx-din.sx-guia .din-b{grid-template-columns:1fr}
+.slide.sx-din.sx-guia .din-a .din-g{gap:18px}
+.slide.sx-din.sx-guia .din-a .din-g li{font-size:clamp(1.4rem,2.3vw,2.1rem);line-height:1.38;color:#EAF3FA}
+.slide.sx-din.sx-guia .din-a .din-ej{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.4;padding:18px 24px}
+.slide.sx-din.sx-guia .din-a .lbl{margin-top:22px}
 .din-dl{margin:4px 0 18px}
 .din-dl a.btn{font-size:1rem;padding:10px 18px}
 .sx-din .din-dl a.btn{background:#8CC8FF;color:#0E2A47}
@@ -3056,7 +3061,10 @@ function t3Slides(){var S=[],alt=0;
       if(b.type==='lista'){add(bg+' sx-tema sx-lista','<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><ul class="pts">'+b.li.map(function(x,k){return '<li style="--dot:'+(b.dot||SPCOL[k%6])+'"><span>'+x+'</span></li>'}).join('')+'</ul>'+slLinks(b.src)+'</div>');return}
       if(b.type==='dato'){add('v-quote sx-dato','<div class="tx">'+datoHTML(b.d)+'</div>');return}
       if(b.type==='ejf'){add('bg-w sx-tema sx-ejf sx-wide','<div class="tx"><p class="eyebrow">'+mk+' · Un ejemplo</p><h2>'+b.t+'</h2>'+vizEjf()+'</div>');return}
-      if(b.type==='din'){add('v-dark sx-din'+(b.ej?' sx-din-ej':'')+(M.first?' sx-big':''),'<div class="tx">'+'<p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(b,true)+'</div>');if(b.rama)add('v-quote sx-rama','<div class="tx"><p class="eyebrow">'+mk+' · La rama</p><h2>Cada tarde, la misma rama</h2>'+ramaHTML()+'</div>');return}
+      if(b.type==='din'){var big=M.first||T3.key==='t4',split=T3.key==='t4'&&!M.first&&!b.gl&&(b.guia||b.ej),bs=b;
+        if(split){bs={};for(var q in b)bs[q]=b[q];bs.guia=null;bs.ej=null}
+        add('v-dark sx-din'+(bs.ej?' sx-din-ej':'')+(big?' sx-big':''),'<div class="tx">'+'<p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(bs,true)+'</div>');
+        if(split)add('v-dark sx-din sx-big sx-guia','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p><article class="din"><header><p class="din-k">'+(b.kick||'Dinámica '+b.n)+' · Guía</p><h3>'+b.t+'</h3></header><div class="din-b"><div class="din-a">'+(b.guia?'<ul class="din-g">'+b.guia.map(function(g){return '<li><span>'+g+'</span></li>'}).join('')+'</ul>':'')+(b.ej?'<p class="lbl">Ejemplo</p><p class="din-ej">'+b.ej+'</p>':'')+'</div></div></article></div>');if(b.rama)add('v-quote sx-rama','<div class="tx"><p class="eyebrow">'+mk+' · La rama</p><h2>Cada tarde, la misma rama</h2>'+ramaHTML()+'</div>');return}
       if(b.type==='nota'){add('v-quote sx-nota','<div class="tx"><p class="eyebrow">'+mk+' · '+b.t+' · '+FMT[b.fmt][0]+' · '+b.m+' min</p><h2>'+b.txt+'</h2></div>');return}
       if(!b.viz){add('v-quote sx-nota'+(b.big?' sx-big':''),'<div class="tx">'+(b.k?'<p class="eyebrow">'+mk+' · '+b.k+'</p>':'')+'<h2>'+b.t+'</h2><p class="sp-p">'+b.lead+'</p>'+(b.dato?'<p class="sp-p">'+b.dato+'</p>':'')+slLinks(b.src)+'</div>');return}
       add((b.bg||bg)+' sx-tema sx-'+b.viz+(b.wide?' sx-wide':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="lead">'+b.lead+'</p><p class="take">'+b.take+'</p>'+slLinks(b.src)+'</div><figure class="vz-wrap">'+VIZ[b.viz]()+'</figure>')});
