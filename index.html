@@ -89,6 +89,8 @@ button:disabled{opacity:.5;cursor:default}
 .bars.cmp .bar u{position:absolute;left:0;top:-3px;height:16px;border:2px dashed var(--muted);border-radius:6px;box-sizing:border-box;text-decoration:none;opacity:.8}
 .bars.cmp .bar em{font-style:normal;font-weight:700;font-size:.85rem;text-align:right;color:var(--muted)}
 .bars.cmp .bar em.up{color:#1E8E5A}.bars.cmp .bar em.dn{color:#C0563B}
+.qrbox{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0 4px;padding:12px;background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.08);text-decoration:none;color:#1265E0;font-weight:600;font-size:.9rem}.qrbox img{display:block;width:180px;height:180px}
+.sl-qr{display:block;width:min(30vh,260px);height:auto;margin:2.2vh auto 0;background:#fff;padding:10px;border-radius:14px}
 .bars.cmp .bar.hd{font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.bars.cmp .bar.hd b{font-weight:600}
 .cmpnote{margin:6px 0 4px;padding:10px 12px;border-radius:10px;background:var(--line);font-size:.92rem}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;word-break:break-all;letter-spacing:.06em}
@@ -3001,7 +3003,7 @@ function t3Page(){var h='';
       if(b.type==='dato'){h+='<div class="ap-grid one">'+datoHTML(b.d)+'</div>';return}
       if(b.type==='din'){h+=dinHTML(b,false);return}
       if(b.type==='nota'){h+=notaHTML(b);return}
-      h+='<div class="tema"><p class="tema-k">'+b.k+'</p><h3>'+b.t+'</h3><p class="ed-lead">'+b.lead+supHTML(b.src)+'</p>'+(b.body?'<p>'+b.body+'</p>':'')+
+      h+='<div class="tema"><p class="tema-k">'+b.k+'</p><h3>'+b.t+'</h3><p class="ed-lead">'+b.lead+supHTML(b.src)+'</p>'+(b.qr?'<a class="qrbox" href="'+b.qr[1]+'" target="_blank" rel="noopener"><img src="'+b.qr[0]+'" alt="Código QR de la encuesta" width="180" height="180"><span>Abrir la encuesta</span></a>':'')+(b.body?'<p>'+b.body+'</p>':'')+
         (b.viz?'<figure class="ed-fig'+(b.wide?' wide':'')+'">'+VIZ[b.viz]()+'<figcaption><b>Figura '+b.fig+'.</b> '+capT(b.cap)+'</figcaption></figure>':'')+'<p class="ed-take">'+b.take+'</p></div>'});
     if(M.close)h+=vizIdeas()+(M.after?'<p class="ed-after">'+M.after+supHTML(M.src)+'</p>':'')+(T3.closeNote?'<div class="note">'+T3.closeNote+'</div>':'');
     h+='</section>'});
@@ -3020,7 +3022,7 @@ function t3Slides(){var S=[],alt=0;
   T3.mom.forEach(function(M){
     if(M.pause){add('v-quote sx-pause','<div class="tx"><p class="eyebrow">Pausa</p><h2 class="xl">'+M.m+' minutos</h2><p class="sp-p">'+T3.pauseTxt+'</p></div>');return}
     var bg=(alt++)%2===0?'bg-w':'bg-b',mk=M.aux?M.t:'Momento '+M.n+' de '+T3.nm;
-    if(M.close){(M.blocks||[]).forEach(function(b){if(b.type==='din')add('v-dark sx-din','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(b,true)+'</div>');else if(b.type==='tema'&&!b.viz)add('v-quote sx-nota','<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="sp-p">'+b.lead+'</p></div>')});add(bg+' sx-ideas','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · Cierre')+'</p><h2>Tres ideas para llevar</h2>'+vizIdeas()+slLinks(M.src)+'</div>');return}
+    if(M.close){(M.blocks||[]).forEach(function(b){if(b.type==='din')add('v-dark sx-din','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(b,true)+'</div>');else if(b.type==='tema'&&!b.viz)add('v-quote sx-nota'+(b.qr?' sx-qr':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="sp-p">'+b.lead+'</p>'+(b.qr?'<img class="sl-qr" src="'+b.qr[0]+'" alt="Código QR de la encuesta">':'')+'</div>')});add(bg+' sx-ideas','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · Cierre')+'</p><h2>Tres ideas para llevar</h2>'+vizIdeas()+slLinks(M.src)+'</div>');return}
     (M.blocks||[]).forEach(function(b){
       if(b.pageOnly||b.type==='mount')return;
       if(b.type==='lista'){add(bg+' sx-tema sx-lista','<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><ul class="pts">'+b.li.map(function(x,k){return '<li style="--dot:'+(b.dot||SPCOL[k%6])+'"><span>'+x+'</span></li>'}).join('')+'</ul>'+slLinks(b.src)+'</div>');return}
@@ -3295,7 +3297,7 @@ var T4D={
    ]},
    {aux:'cierre',t:'Cierre',h:'Tu voz define lo que sigue',m:10,d:'La encuesta y tres ideas para llevar.',close:1,blocks:[
      {type:'tema',k:'Tu voz',t:'La encuesta del programa',
-      lead:'Escanea el código QR y cuéntanos tu experiencia: qué te gustó más, qué mejorarías, qué concepto ya usas y si recomendarías el programa. Es <b>anónima</b> y toma tres minutos.',
+      lead:'Escanea el código QR y cuéntanos tu experiencia: qué te gustó más, qué mejorarías, qué concepto ya usas y si recomendarías el programa. Es <b>anónima</b> y toma tres minutos.',qr:['img/qr-encuesta.png','https://forms.cloud.microsoft/r/PUCKNDX5AF'],
       take:'Tu voz define lo que sigue.'}
    ]}
   ],
