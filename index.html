@@ -1409,12 +1409,13 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .mbrbtns{display:flex;gap:8px;flex-wrap:wrap}
 @media(min-width:821px){.ws-head{background:linear-gradient(180deg,#C6E1F5,#B8D4EB)}.ws-head img{left:auto;right:0;width:auto;max-width:100%;aspect-ratio:3/2;object-fit:cover;object-position:100% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}}
 .who4{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr) auto}
+.who5{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.55fr) minmax(0,.8fr) auto}
 .opt-l{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
 .eqgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:end}
 .eqgrid .eq-m{grid-column:1/-1}
 .eqgrid textarea{font:inherit;font-size:1.05rem;padding:13px 14px;border-radius:14px;width:100%;min-height:7.5em;resize:vertical}
 .eqgrid button{justify-self:start}
-@media(max-width:700px){.who4,.eqgrid{grid-template-columns:1fr}.eqgrid button{width:100%}}
+@media(max-width:700px){.who4,.who5,.eqgrid{grid-template-columns:1fr}.eqgrid button{width:100%}}
 .step .exfull dd,.step .exfull .legend{color:var(--fg)}
 #eqShare{margin-top:28px}
 .tool.fin .st{color:var(--accent);font-weight:600}
@@ -1645,15 +1646,15 @@ aside.privacy h3{margin:0 0 6px}
     <div class="pv-ic" aria-hidden="true">🔒</div>
     <div>
       <h3 id="privT">Tu información es confidencial</h3>
-      <p>Lo que respondes aquí se usa <strong>solo para los fines del taller en TMF Group Perú</strong>. Hoy se guarda únicamente <strong>en este dispositivo</strong> y en los archivos que tú descargues. Si decides compartirlo con nosotros (PDF, código o WhatsApp), nos autorizas a almacenarlo con ese único fin.</p>
+      <p>Lo que respondes aquí se usa <strong>solo para los fines del taller en TMF Group Perú</strong>. Se guarda <strong>con tu número y tu clave</strong> en un servidor protegido del taller, en este dispositivo y en los archivos que tú descargues. Si decides compartirlo con nosotros (PDF, código o WhatsApp), nos autorizas a almacenarlo con ese único fin.</p>
       <details><summary>Cómo se guarda y cómo borrarlo</summary>
         <ul>
-          <li><b>Rueda, Hexágono y nombre:</b> en la memoria de tu navegador, en este dispositivo. No viajan a ningún servidor.</li>
+          <li><b>Rueda, Hexágono y nombre:</b> en tu navegador y en un servidor protegido del taller, ligados a tu número. Solo se abren con tu clave.</li>
           <li><b>PDF y códigos:</b> son tuyos. Quien reciba tu PDF o tu código puede ver lo que contiene, así que compártelo con cuidado.</li>
           <li><b>Códigos de 6 letras:</b> guardan tu perfil o las actividades del equipo, con los nombres y celulares de sus integrantes, en un servidor protegido del taller. Solo quien tiene el código puede abrirlos. Compártelos solo con tu equipo.</li>
-          <li><b>Tu celular:</b> identifica tu espacio dentro de este dispositivo. No se envía a ningún servidor.</li>
+          <li><b>Tu celular y tu clave:</b> identifican tu espacio. La clave se guarda cifrada y tras 5 intentos fallidos el ingreso se bloquea 15 minutos.</li>
         </ul>
-        <div class="row"><button type="button" class="small ghost" id="wipeBtn">Borrar mis datos de este dispositivo</button></div>
+        <div class="row"><button type="button" class="small ghost" id="wipeBtn">Borrar mis datos</button></div>
       </details>
     </div>
   </aside>
@@ -1662,10 +1663,11 @@ aside.privacy h3{margin:0 0 6px}
     <h2>Mi espacio personal</h2>
     <div class="panel ingreso">
       <div><h3>Mi ingreso</h3>
-      <p class="muted">Escribe tu nombre y tu celular. Si ya hiciste la rueda o el Hexágono, agrega tu código y verás tus dos actividades resueltas.</p></div>
-      <div class="who3 who4">
+      <p class="muted">Escribe tu nombre, tu celular y una clave de 4 números. La primera vez tú eliges la clave; después, con tu número y tu clave recuperas tu trabajo en cualquier celular o computadora. Si hiciste la rueda o el Hexágono en otro equipo, agrega también tu código.</p></div>
+      <div class="who3 who4 who5">
         <div class="field"><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
         <div class="field"><label for="cel">Tu celular</label><input type="tel" id="cel" inputmode="tel" autocomplete="tel" placeholder="987 654 321"></div>
+        <div class="field"><label for="pin">Tu clave <span class="opt-l">4 números</span></label><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
         <div class="field"><label for="codeIn">Tu código <span class="opt-l">si ya hiciste el test</span></label><input type="text" id="codeIn" autocomplete="off" spellcheck="false" placeholder="Ej.: KX4M7P"></div>
         <button type="button" id="ingresoBtn">Ingresar</button>
       </div>
@@ -1745,7 +1747,7 @@ aside.privacy h3{margin:0 0 6px}
 </main>
 
 <footer>
-  <p><strong>Confidencial.</strong> Tus respuestas se guardan solo en este dispositivo y se usan únicamente para los fines del taller en TMF Group Perú.</p>
+  <p><strong>Confidencial.</strong> Tus respuestas se guardan con tu número y tu clave, y se usan únicamente para los fines del taller en TMF Group Perú.</p>
   <p>Ubuntu en acción · Wonderland Studio para TMF Group Perú</p>
 </footer>
 </div>
@@ -1920,7 +1922,7 @@ var WHEEL=[
  {n:'Coherencia',q:'¿Qué pienso? ¿Qué siento? ¿Qué hago?',s:'Lo que pienso, lo que siento y lo que hago van en la misma dirección.'},
  {n:'Cultura y propósito',q:'¿Qué hago visible de la cultura TMF?',s:'Hago visible la cultura de TMF en mi día a día.'}
 ];
-var LS_ANS='ua_ans_v2',LS_NAME='ua_name_v2',LS_TEAMS='ua_teams_v2',LS_WHEEL='ua_wheel_v2',LS_COMPR='ua_compr_v2',LS_LID='ua_lid_v2',LS_CEL='ua_cel_v2',LS_PROF='ua_prof_v2',LS_EQ='ua_eq_v2',LS_CIRC='ua_circ_v2',LS_HEXPREV='ua_hexprev_v2';
+var LS_ANS='ua_ans_v2',LS_NAME='ua_name_v2',LS_TEAMS='ua_teams_v2',LS_WHEEL='ua_wheel_v2',LS_COMPR='ua_compr_v2',LS_LID='ua_lid_v2',LS_CEL='ua_cel_v2',LS_PROF='ua_prof_v2',LS_EQ='ua_eq_v2',LS_CIRC='ua_circ_v2',LS_HEXPREV='ua_hexprev_v2',LS_PIN='ua_pin_v2';
 ['ua_ans_v1','ua_name_v1','ua_teams_v1','ua_wheel_v1'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 
 /* ---------- Estado ---------- */
@@ -2047,10 +2049,13 @@ function normCel(v){var d=(v||'').replace(/\D/g,'');if(d.length===9)d='51'+d;ret
 function setShare(){$('waLink').href='https://wa.me/'+normCel($('cel').value)+'?text='+encodeURIComponent('Mi perfil de liderazgo · Ubuntu en acción (PDF adjunto)')}
 $('cel').addEventListener('input',setShare);
 /* ---------- Ingreso por celular (guardado local por número) ---------- */
-var activeCel=load(LS_CEL)||'';
+var activeCel=load(LS_CEL)||'',activePin=load(LS_PIN)||'',cloudT=null;
 function loadReg(){try{return JSON.parse(load(LS_PROF)||'{}')||{}}catch(e){return {}}}
-function snapNow(){return {name:nm.value,ans:ans.join(''),hp:hexPrev,wheel:wheel,teams:teams,compr:compr,lid:lid,eq:eq,circ:circ}}
-function saveProf(){if(!activeCel)return;var r=loadReg();r[activeCel]=snapNow();store(LS_PROF,JSON.stringify(r))}
+function snapNow(){return {t:Date.now(),name:nm.value,ans:ans.join(''),hp:hexPrev,wheel:wheel,teams:teams,compr:compr,lid:lid,eq:eq,circ:circ}}
+function saveProf(){if(!activeCel)return;var r=loadReg();r[activeCel]=snapNow();store(LS_PROF,JSON.stringify(r));cloudSave()}
+/* Guardado en línea: número + clave de 4 números (Supabase). Sin conexión, queda en el dispositivo. */
+function cloudSave(){if(!activeCel||!activePin)return;clearTimeout(cloudT);var c=activeCel,p=activePin;cloudT=setTimeout(function(){var r=loadReg();if(r[c])sbRpc('guardar_perfil',{p_cel:c,p_pin:p,p_payload:r[c]}).catch(function(){})},1200)}
+async function cloudRead(c,p){try{var r=await sbRpc('leer_perfil',{p_cel:c,p_pin:p});if(r&&r.ok===false)return {err:r.err||'clave'};return {ok:1,snap:(r&&r.payload)||null}}catch(e){return {off:1}}}
 function persistWorking(){store(LS_ANS,ans.join(''));store(LS_WHEEL,JSON.stringify(wheel));store(LS_TEAMS,JSON.stringify(teams));store(LS_NAME,nm.value);
   if(compr)store(LS_COMPR,JSON.stringify(compr));if(lid)store(LS_LID,JSON.stringify(lid));store(LS_EQ,JSON.stringify(eq));store(LS_CIRC,JSON.stringify(circ));if(hexPrev)store(LS_HEXPREV,JSON.stringify(hexPrev))}
 function resetState(){ans=new Array(24).fill(0);hexPrev=null;wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''};teams=[];compr=null;lid=null;eq={n:'',mbr:''};circ={n:'',mbr:''};circ={n:'',mbr:''};nm.value='';
@@ -2062,17 +2067,24 @@ function applySnap(s){resetState();
   teams=Array.isArray(s.teams)?s.teams:[];compr=s.compr||null;lid=s.lid||null;eq=s.eq||{n:'',mbr:''};circ=s.circ||{n:'',mbr:''};nm.value=s.name||''}
 function fmtCel(c){return c?'+51 '+c.slice(2,5)+' '+c.slice(5,8)+' '+c.slice(8):''}
 function renderIngreso(){var m=$('ingresoMsg');if(!m)return;
-  if(activeCel){m.innerHTML='Estás en el espacio de <b>'+esc(nm.value||'tu número')+'</b> · '+fmtCel(activeCel)+'. Lo que completes se guarda con este número en este dispositivo.';$('salirBtn').hidden=false;$('ingresoBtn').textContent='Actualizar'}
-  else{m.textContent='Aún no ingresaste. Ingresa con tu celular para guardar tu trabajo con tu número y recuperarlo aquí cuando vuelvas.';$('salirBtn').hidden=true;$('ingresoBtn').textContent='Ingresar'}}
-$('ingresoBtn').onclick=function(){
-  var c=normCel($('cel').value);
+  if(activeCel){m.innerHTML='Estás en el espacio de <b>'+esc(nm.value||'tu número')+'</b> · '+fmtCel(activeCel)+'. Lo que completes se guarda con tu número y tu clave.';$('salirBtn').hidden=false;$('ingresoBtn').textContent='Actualizar'}
+  else{m.textContent='Aún no ingresaste. Ingresa con tu celular y una clave de 4 números para guardar tu trabajo y recuperarlo en cualquier equipo.';$('salirBtn').hidden=true;$('ingresoBtn').textContent='Ingresar'}}
+$('ingresoBtn').onclick=async function(){
+  var c=normCel($('cel').value),p=($('pin').value||'').replace(/\D/g,'');
   if(!/^51\d{9}$/.test(c)){toast('Escribe tu celular de 9 dígitos, por ejemplo 987 654 321.');$('cel').focus();return}
-  var reg=loadReg(),prev=activeCel,msg='Listo. Desde ahora tu trabajo se guarda con este número.';
-  if(prev&&prev!==c){saveProf();resetState();if(reg[c]){applySnap(reg[c]);msg='Recuperé tu espacio de este dispositivo.'}}
-  else if(prev!==c&&reg[c]){applySnap(reg[c]);msg='Recuperé tu espacio de este dispositivo.'}
-  activeCel=c;store(LS_CEL,c);persistWorking();saveProf();refresh();toast(msg);var cv=$('codeIn').value.trim();if(cv)restoreCode(cv)};
-$('salirBtn').onclick=function(){saveProf();resetState();activeCel='';try{localStorage.removeItem(LS_CEL)}catch(e){}$('cel').value='';refresh();toast('Listo: ya puede ingresar otra persona')};
-if(activeCel)$('cel').value=activeCel.slice(2);
+  if(!/^\d{4}$/.test(p)){toast('Escribe una clave de 4 números. La primera vez la eliges tú.');$('pin').focus();return}
+  var btn=$('ingresoBtn');btn.disabled=true;var cr=await cloudRead(c,p);btn.disabled=false;
+  if(cr.err){toast(cr.err==='bloqueado'?'Hubo muchos intentos con este número. Prueba de nuevo en 15 minutos.':'La clave no coincide con este número.');$('pin').value='';$('pin').focus();return}
+  var prev=activeCel;if(prev)saveProf();
+  var reg=loadReg(),loc=reg[c]||null,cl=cr.snap,src=null,msg=cr.off?'Listo. Sin conexión, por ahora tu trabajo se guarda en este dispositivo.':'Listo. Tu trabajo se guarda con tu número y tu clave.';
+  if(cl&&(!loc||(cl.t||0)>=(loc.t||0)))src=cl;else if(prev!==c&&loc)src=loc;
+  if(prev!==c&&!src)resetState();
+  if(src){applySnap(src);msg='Recuperé tu espacio.'}
+  activeCel=c;activePin=p;store(LS_CEL,c);store(LS_PIN,p);persistWorking();saveProf();refresh();toast(msg);var cv=$('codeIn').value.trim();if(cv)restoreCode(cv)};
+$('salirBtn').onclick=function(){saveProf();var c0=activeCel,p0=activePin;clearTimeout(cloudT);var r0=loadReg();if(c0&&p0&&r0[c0])sbRpc('guardar_perfil',{p_cel:c0,p_pin:p0,p_payload:r0[c0]}).catch(function(){});resetState();activeCel='';activePin='';try{localStorage.removeItem(LS_CEL);localStorage.removeItem(LS_PIN)}catch(e){}$('cel').value='';$('pin').value='';refresh();toast('Listo: ya puede ingresar otra persona')};
+if(activeCel){$('cel').value=activeCel.slice(2);if(activePin)$('pin').value=activePin}
+/* Al abrir: si en línea hay algo más nuevo (otro equipo), lo trae */
+if(activeCel&&activePin)setTimeout(async function(){var cr=await cloudRead(activeCel,activePin);if(cr.err==='clave'){activePin='';try{localStorage.removeItem(LS_PIN)}catch(e){}$('pin').value='';return}var loc=loadReg()[activeCel];if(cr.snap&&(cr.snap.t||0)>((loc&&loc.t)||0)){applySnap(cr.snap);persistWorking();var r=loadReg();r[activeCel]=cr.snap;store(LS_PROF,JSON.stringify(r));refresh()}else if(cr.ok&&!cr.snap)cloudSave()},0);
 /* ---------- Integrantes: nombre y celular, uno por línea ---------- */
 function parseMbr(t){return String(t||'').split(/\n+/).map(function(l){l=l.trim();if(!l)return null;
   var d=l.replace(/\D/g,''),c=d.length===9?'51'+d:(d.length===11&&d.slice(0,2)==='51'?d:'');
@@ -2821,9 +2833,9 @@ async function sendTeamPdf(kind){
 $('eqPdf').onclick=function(){sendTeamPdf('eq')};$('lidPdf').onclick=function(){sendTeamPdf('lid')};$('imgClose').onclick=function(){$('imgDlg').close()};
 /* Borrar mis datos de este dispositivo */
 $('wipeBtn').onclick=function(){var b=$('wipeBtn');
-  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Confirmar: borrar todo';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='Borrar mis datos de este dispositivo'}},4000);return}
-  [LS_ANS,LS_NAME,LS_TEAMS,LS_WHEEL,LS_COMPR,LS_LID,LS_CEL,LS_EQ,LS_CIRC,LS_HEXPREV].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});var rg=loadReg();if(activeCel){delete rg[activeCel];store(LS_PROF,JSON.stringify(rg))}activeCel='';$('cel').value='';compr=null;lid=null;eq={n:'',mbr:''};
-  ans=new Array(24).fill(0);hexPrev=null;wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''};teams=[];nm.value='';delete b.dataset.sure;b.textContent='Borrar mis datos de este dispositivo';refresh();toast('Listo: borré tus datos de este dispositivo')};
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Confirmar: borrar todo';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='Borrar mis datos'}},4000);return}
+  [LS_ANS,LS_NAME,LS_TEAMS,LS_WHEEL,LS_COMPR,LS_LID,LS_CEL,LS_EQ,LS_CIRC,LS_HEXPREV].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});var rg=loadReg();if(activeCel){delete rg[activeCel];store(LS_PROF,JSON.stringify(rg))}clearTimeout(cloudT);if(activeCel&&activePin)sbRpc('borrar_perfil',{p_cel:activeCel,p_pin:activePin}).catch(function(){});try{localStorage.removeItem(LS_PIN)}catch(e){}activeCel='';activePin='';$('cel').value='';$('pin').value='';compr=null;lid=null;eq={n:'',mbr:''};
+  ans=new Array(24).fill(0);hexPrev=null;wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''};teams=[];nm.value='';delete b.dataset.sure;b.textContent='Borrar mis datos';refresh();toast('Listo: borré tus datos')};
 
 /* ---------- Taller 3: un solo contenido para la página (artículo), la presentación y el PDF ---------- */
 L.ritz=['How to Become the Ritz-Carlton of Your Industry in 7 Steps (Micah Solomon)','Entrepreneur · ene. 2024','https://www.entrepreneur.com/leadership/how-to-become-the-ritz-carlton-of-your-industry-in-7/467592'];
@@ -3326,7 +3338,7 @@ var T4D={
    {t:'La huella que elegimos dejar',m:45,d:'Nos miramos, contrastamos con un par y elegimos nuestra huella.',blocks:[
      {type:'din',t:'Mi Hexágono de diciembre',fmt:'indpair',m:20,
       para:'Ver qué cambió desde noviembre y contrastar lo que quiero proyectar con lo que ven los demás.',
-      pasos:['Entro a <b>Mi espacio</b>: en el mismo celular, con mi número; en otro, con mi código (2 min).','Toco <b>Volver a medirme</b> y rehago el <b>Hexágono Ubuntu</b> (6 min).','Miro el <b>antes y el ahora</b>: ¿qué cambió? (2 min).','Con un par: lo que quiero proyectar, ¿es lo que ves? (6 min).','Dos o tres parejas, voluntarias, lo cuentan al grupo (4 min).'],
+      pasos:['Entro a <b>Mi espacio</b> con mi número y mi clave. Si hice el Hexágono en otro celular, agrego mi código (2 min).','Toco <b>Volver a medirme</b> y rehago el <b>Hexágono Ubuntu</b> (6 min).','Miro el <b>antes y el ahora</b>: ¿qué cambió? (2 min).','Con un par: lo que quiero proyectar, ¿es lo que ves? (6 min).','Dos o tres parejas, voluntarias, lo cuentan al grupo (4 min).'],
       guia:['<b>Para leerlo:</b> subir 10 puntos en un superpoder ya es un avance que se nota. Es personal: no se muestran puntajes en sala.','<b>Yo digo:</b> «Quiero trabajar… y creo que estoy proyectando…». <b>Mi par responde:</b> «Lo que yo veo es…» y «Te sugiero…». Hablamos de conductas, no de la persona.'],
       mat:'El celular y mi código personal.',
       prod:'Un superpoder y una conducta para seguir trabajando.',link:['#perfil','Abrir Mi espacio']},
