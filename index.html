@@ -3117,7 +3117,7 @@ function t3Page(){var h='';
       if(b.type==='din'){h+=dinHTML(b,false);return}
       if(b.type==='nota'){h+=notaHTML(b);return}
       h+='<div class="tema">'+(b.k?'<p class="tema-k">'+b.k+'</p>':'')+'<h3>'+b.t+'</h3><p class="ed-lead">'+b.lead+supHTML(b.dato?(b.src||[]).slice(0,1):b.src)+'</p>'+(b.dato?'<p class="ed-lead">'+b.dato+supHTML((b.src||[]).slice(1))+'</p>':'')+(b.qr?'<a class="qrbox" href="'+b.qr[1]+'" target="_blank" rel="noopener"><img src="'+b.qr[0]+'" alt="Código QR de la encuesta" width="180" height="180"><span>Abrir la encuesta</span></a>':'')+(b.body?'<p>'+b.body+'</p>':'')+
-        (b.viz?'<figure class="ed-fig'+(b.wide?' wide':'')+'">'+VIZ[b.viz]()+'<figcaption><b>Figura '+b.fig+'.</b> '+capT(b.cap)+'</figcaption></figure>':'')+'<p class="ed-take">'+b.take+'</p></div>'});
+        (b.viz?'<figure class="ed-fig'+(b.wide?' wide':'')+'">'+VIZ[b.viz]()+'<figcaption><b>Figura '+b.fig+'.</b> '+capT(b.cap)+'</figcaption></figure>':'')+(b.dl?'<p class="din-dl"><a class="btn" href="'+b.dl[0]+'" target="_blank" rel="noopener">↓ '+b.dl[1]+'</a></p>':'')+'<p class="ed-take">'+b.take+'</p></div>'});
     if(M.close)h+=(T3.noIdeas?'':vizIdeas())+(M.after?'<p class="ed-after">'+M.after+supHTML(M.src)+'</p>':'')+(T3.closeNote?'<div class="note">'+T3.closeNote+'</div>':'');
     h+='</section>'});
   h+='<section class="mom ed-src" id="'+T3.key+'-fuentes"><p class="mom-k">Para profundizar</p><h2>Fuentes</h2><ol>'+T3.src.map(function(k,i){var e=L[k];return '<li id="'+T3.key+'-f'+(i+1)+'"><a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> <span>'+esc(e[1])+'</span></li>'}).join('')+
@@ -3429,11 +3429,11 @@ var T4D={
       prod:'El mural con la huella de cada líder y el lienzo del círculo.'},
      {type:'tema',bg:'bg-w',k:'Para imprimir',t:'La ficha de la huella',
       lead:'Una ficha por participante. Se completa en la dinámica y la frase va al mural.',
-      viz:'fic',wide:1,cap:'La ficha de la huella, lista para imprimir.',
+      viz:'fic',wide:1,cap:'La ficha de la huella, lista para imprimir.',dl:['pdf/taller-4-ficha-de-la-huella.pdf','Descargar la ficha de la huella (PDF)'],
       take:'Mi huella, en cuatro miradas.'},
      {type:'tema',bg:'bg-w',k:'Para imprimir',t:'El lienzo del círculo',
       lead:'Uno para el círculo de líderes. Se completa en grupo y va junto al mural.',
-      viz:'lie',wide:1,cap:'El lienzo del círculo de líderes, listo para imprimir.',
+      viz:'lie',wide:1,cap:'El lienzo del círculo de líderes, listo para imprimir.',dl:['pdf/taller-4-lienzo-del-circulo.pdf','Descargar el lienzo del círculo (PDF)'],
       take:'Nuestro ritual, en cuatro miradas.'}
    ]},
    {t:'De la costumbre a la cultura',m:25,d:'Lo que vivimos en el programa y tres ideas fuerza.',
