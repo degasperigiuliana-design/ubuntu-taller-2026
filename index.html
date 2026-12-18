@@ -970,6 +970,24 @@ ol.vz,ul.vz{list-style:none;margin:0;padding:0}
 .sx-din .din-c li::before{width:32px;height:32px;font-size:.95rem}
 .sx-din .din-c li{grid-template-columns:36px 1fr}
 .sx-fuentes ol{font-size:clamp(1rem,1.5vw,1.3rem)}
+/* apertura del Taller 4: «¿Jugamos?» como portada y letra grande para proyectar */
+.slide.sx-jugamos{grid-template-columns:1fr;justify-items:center;text-align:center}
+.slide.sx-jugamos .tx{justify-items:center}
+.slide.sx-jugamos h2{font:700 clamp(4.5rem,13vw,11rem)/1 var(--display);letter-spacing:-.03em;color:#fff;margin:0}
+.slide.sx-nota.sx-big .tx{max-width:1240px;gap:26px}
+.slide.sx-nota.sx-big h2{font-size:clamp(2.8rem,5.4vw,5rem);line-height:1.1}
+.slide.sx-nota.sx-big .sp-p{font-size:clamp(1.45rem,2.4vw,2.1rem);line-height:1.4;color:#10263A}
+.slide.sx-nota.sx-big .sx-src{font-size:clamp(1rem,1.3vw,1.2rem)}
+.sx-din.sx-big .tx{max-width:1500px}
+.sx-din.sx-big .din h3{font-size:clamp(2.6rem,4.4vw,4.2rem)}
+.sx-din.sx-big .din-meta li{font-size:1.2rem;padding:7px 16px}
+.sx-din.sx-big .din .lbl{font-size:1rem}
+.sx-din.sx-big .din-a p:not(.lbl),.sx-din.sx-big .din-c li{font-size:clamp(1.15rem,1.75vw,1.6rem);line-height:1.38}
+.sx-din.sx-big .din-c ol{gap:10px}
+.sx-din.sx-big .din-b{gap:44px}
+.din-dl{margin:4px 0 18px}
+.din-dl a.btn{font-size:1rem;padding:10px 18px}
+.sx-din .din-dl a.btn{background:#8CC8FF;color:#0E2A47}
 .printing .pdeck .slide{width:1280px;height:720px;zoom:1.25;padding:64px 76px 64px}
 .printing .pdeck .slide::after{left:76px;right:76px;bottom:26px;font-size:12px}
 .printing .pdeck .slide.cover{padding:0 0 0 76px}.printing .pdeck .slide.cover>img{height:720px}
@@ -1723,7 +1741,7 @@ aside.privacy h3{margin:0 0 6px}
 </dialog>
 
 <div id="deck" class="deck" hidden role="dialog" aria-modal="true" aria-label="Presentación">
-  <div class="deck-bar"><span id="deckCount"></span><div class="row"><button type="button" class="small" id="deckPdf">PDF</button><button type="button" class="small" id="deckClose">Cerrar</button></div></div>
+  <div class="deck-bar"><span id="deckCount"></span><div class="row"><button type="button" class="small" id="deckClose">Cerrar</button></div></div>
   <div class="deck-stage" id="deckStage"></div>
   <div class="deck-nav"><button type="button" id="deckPrev" aria-label="Anterior">←</button><button type="button" id="deckNext" aria-label="Siguiente">→</button></div>
 </div>
@@ -2972,7 +2990,7 @@ var VIZ={ciclo:vizCiclo,sps:vizSps,rueda:vizRueda,hex:vizHex,niv:vizNiv,why:vizW
 
 function dinHTML(b,slide){var f=FMT[b.fmt];
   var ejH=b.ej?'<p class="lbl">Ejemplo</p><p class="din-ej">'+b.ej+'</p>':'';
-  var a=(b.para?'<p class="lbl">Para qué</p><p>'+b.para+'</p>':'')+(b.mat?'<p class="lbl">Materiales</p><p>'+b.mat+'</p>':'')+'<p class="lbl">Resultado</p><p>'+b.prod+'</p>'+(slide?ejH:'')+(b.link&&!slide?'<p><a class="btn" href="'+b.link[0]+'">'+b.link[1]+' ›</a></p>':'');
+  var a=(b.para?'<p class="lbl">Para qué</p><p>'+b.para+'</p>':'')+(b.mat?'<p class="lbl">Materiales</p><p>'+b.mat+'</p>'+(b.dl?'<p class="din-dl"><a class="btn" href="'+b.dl[0]+'" target="_blank" rel="noopener">↓ '+b.dl[1]+'</a></p>':''):'')+'<p class="lbl">Resultado</p><p>'+b.prod+'</p>'+(slide?ejH:'')+(b.link&&!slide?'<p><a class="btn" href="'+b.link[0]+'">'+b.link[1]+' ›</a></p>':'');
   var c='<p class="lbl">Cómo</p><ol>'+b.pasos.map(function(p){return '<li><span>'+p+'</span></li>'}).join('')+'</ol>'+
     (b.guia?'<p class="lbl">Guía</p><ul class="din-g">'+b.guia.map(function(g){return '<li><span>'+g+'</span></li>'}).join('')+'</ul>':'')+
     (slide?'':ejH);
@@ -3003,7 +3021,7 @@ function t3Page(){var h='';
       if(b.type==='dato'){h+='<div class="ap-grid one">'+datoHTML(b.d)+'</div>';return}
       if(b.type==='din'){h+=dinHTML(b,false);return}
       if(b.type==='nota'){h+=notaHTML(b);return}
-      h+='<div class="tema"><p class="tema-k">'+b.k+'</p><h3>'+b.t+'</h3><p class="ed-lead">'+b.lead+supHTML(b.src)+'</p>'+(b.qr?'<a class="qrbox" href="'+b.qr[1]+'" target="_blank" rel="noopener"><img src="'+b.qr[0]+'" alt="Código QR de la encuesta" width="180" height="180"><span>Abrir la encuesta</span></a>':'')+(b.body?'<p>'+b.body+'</p>':'')+
+      h+='<div class="tema">'+(b.k?'<p class="tema-k">'+b.k+'</p>':'')+'<h3>'+b.t+'</h3><p class="ed-lead">'+b.lead+supHTML(b.dato?(b.src||[]).slice(0,1):b.src)+'</p>'+(b.dato?'<p class="ed-lead">'+b.dato+supHTML((b.src||[]).slice(1))+'</p>':'')+(b.qr?'<a class="qrbox" href="'+b.qr[1]+'" target="_blank" rel="noopener"><img src="'+b.qr[0]+'" alt="Código QR de la encuesta" width="180" height="180"><span>Abrir la encuesta</span></a>':'')+(b.body?'<p>'+b.body+'</p>':'')+
         (b.viz?'<figure class="ed-fig'+(b.wide?' wide':'')+'">'+VIZ[b.viz]()+'<figcaption><b>Figura '+b.fig+'.</b> '+capT(b.cap)+'</figcaption></figure>':'')+'<p class="ed-take">'+b.take+'</p></div>'});
     if(M.close)h+=vizIdeas()+(M.after?'<p class="ed-after">'+M.after+supHTML(M.src)+'</p>':'')+(T3.closeNote?'<div class="note">'+T3.closeNote+'</div>':'');
     h+='</section>'});
@@ -3019,7 +3037,9 @@ function t3Slides(){var S=[],alt=0;
   add('v-quote sx-open','<div class="tx"><blockquote>'+T3.open.q+'</blockquote><p class="sp-p">'+T3.open.p+'</p></div>');
   add('v-quoteW sx-goal','<div class="tx"><p class="eyebrow">Objetivo del taller</p><h2>'+T3.goal+'</h2></div>');
   add('bg-w sx-ruta','<div class="tx"><p class="eyebrow">Hoja de ruta'+(T3.dur?' · '+T3.dur:'')+'</p><h2>'+momTitle()+'</h2>'+vizRuta()+'</div>');
+  var F0=null,F1=null;
   T3.mom.forEach(function(M){
+    if(M.first)F0=S.length;
     if(M.pause){add('v-quote sx-pause','<div class="tx"><p class="eyebrow">Pausa</p><h2 class="xl">'+M.m+' minutos</h2><p class="sp-p">'+T3.pauseTxt+'</p></div>');return}
     var bg=(alt++)%2===0?'bg-w':'bg-b',mk=M.aux?M.t:'Momento '+M.n+' de '+T3.nm;
     if(M.close){(M.blocks||[]).forEach(function(b){if(b.type==='din')add('v-dark sx-din','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(b,true)+'</div>');else if(b.type==='tema'&&!b.viz)add('v-quote sx-nota'+(b.qr?' sx-qr':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="sp-p">'+b.lead+'</p>'+(b.qr?'<img class="sl-qr" src="'+b.qr[0]+'" alt="Código QR de la encuesta">':'')+'</div>')});add(bg+' sx-ideas','<div class="tx"><p class="eyebrow">'+mk+(M.aux?'':' · Cierre')+'</p><h2>Tres ideas para llevar</h2>'+vizIdeas()+slLinks(M.src)+'</div>');return}
@@ -3028,11 +3048,13 @@ function t3Slides(){var S=[],alt=0;
       if(b.type==='lista'){add(bg+' sx-tema sx-lista','<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><ul class="pts">'+b.li.map(function(x,k){return '<li style="--dot:'+(b.dot||SPCOL[k%6])+'"><span>'+x+'</span></li>'}).join('')+'</ul>'+slLinks(b.src)+'</div>');return}
       if(b.type==='dato'){add('v-quote sx-dato','<div class="tx">'+datoHTML(b.d)+'</div>');return}
       if(b.type==='ejf'){add('bg-w sx-tema sx-ejf sx-wide','<div class="tx"><p class="eyebrow">'+mk+' · Un ejemplo</p><h2>'+b.t+'</h2>'+vizEjf()+'</div>');return}
-      if(b.type==='din'){add('v-dark sx-din'+(b.ej?' sx-din-ej':''),'<div class="tx">'+'<p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(b,true)+'</div>');if(b.rama)add('v-quote sx-rama','<div class="tx"><p class="eyebrow">'+mk+' · La rama</p><h2>Cada tarde, la misma rama</h2>'+ramaHTML()+'</div>');return}
+      if(b.type==='din'){add('v-dark sx-din'+(b.ej?' sx-din-ej':'')+(M.first?' sx-big':''),'<div class="tx">'+'<p class="eyebrow">'+mk+(M.aux?'':' · '+M.t)+'</p>'+dinHTML(b,true)+'</div>');if(b.rama)add('v-quote sx-rama','<div class="tx"><p class="eyebrow">'+mk+' · La rama</p><h2>Cada tarde, la misma rama</h2>'+ramaHTML()+'</div>');return}
       if(b.type==='nota'){add('v-quote sx-nota','<div class="tx"><p class="eyebrow">'+mk+' · '+b.t+' · '+FMT[b.fmt][0]+' · '+b.m+' min</p><h2>'+b.txt+'</h2></div>');return}
-      if(!b.viz){add('v-quote sx-nota','<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="sp-p">'+b.lead+'</p>'+slLinks(b.src)+'</div>');return}
-      add((b.bg||bg)+' sx-tema sx-'+b.viz+(b.wide?' sx-wide':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="lead">'+b.lead+'</p><p class="take">'+b.take+'</p>'+slLinks(b.src)+'</div><figure class="vz-wrap">'+VIZ[b.viz]()+'</figure>')})});
+      if(!b.viz){add('v-quote sx-nota'+(b.big?' sx-big':''),'<div class="tx">'+(b.k?'<p class="eyebrow">'+mk+' · '+b.k+'</p>':'')+'<h2>'+b.t+'</h2><p class="sp-p">'+b.lead+'</p>'+(b.dato?'<p class="sp-p">'+b.dato+'</p>':'')+slLinks(b.src)+'</div>');return}
+      add((b.bg||bg)+' sx-tema sx-'+b.viz+(b.wide?' sx-wide':''),'<div class="tx"><p class="eyebrow">'+mk+' · '+b.k+'</p><h2>'+b.t+'</h2><p class="lead">'+b.lead+'</p><p class="take">'+b.take+'</p>'+slLinks(b.src)+'</div><figure class="vz-wrap">'+VIZ[b.viz]()+'</figure>')});
+    if(M.first)F1=S.length});
   add('bg-b sx-fuentes','<div class="tx"><p class="eyebrow">Para profundizar</p><h2>Fuentes</h2><ol'+(T3.src.length>12?' class="c2"':'')+'>'+T3.src.map(function(k){var e=L[k];return '<li><a href="'+e[2]+'" target="_blank" rel="noopener">'+esc(e[0])+'</a> · '+esc(e[1])+'</li>'}).join('')+'</ol></div>');
+  if(F0!=null&&F1>F0){var FS=S.splice(F0,F1-F0);FS.unshift({html:'<div class="slide v-dark sx sx-jugamos"><div class="tx"><h2>¿Jugamos?</h2></div></div>'});S=FS.concat(S)}
   if(!T3.noUpd)add('v-quote sx-nota sx-upd','<div class="tx"><p class="eyebrow">Nota de actualización · Diciembre 2026</p><h2>Afinamos los nombres para fortalecer los conceptos</h2><p class="sp-p">'+UPD_NOTE+'</p></div>');
   return S}
 function renderDoc(D){var keep=T3;T3=D;if(D.nm==null)prepDoc(D);
@@ -3208,10 +3230,11 @@ renderDoc(T3);
 
 /* ---------- Taller 4: mismo sistema editorial que el Taller 3 ---------- */
 L.mck=['Purpose: Shifting from why to how','McKinsey Quarterly · 2020','https://www.mckinsey.com/capabilities/people-and-organization/our-insights/purpose-shifting-from-why-to-how'];
-L.eurich=['What Self-Awareness Really Is (and How to Cultivate It)','HBR · ene. 2018','https://store.hbr.org/product/what-self-awareness-really-is-and-how-to-cultivate-it/H042DK'];
-L.rework=['Guide: Understand team effectiveness (Proyecto Aristóteles)','Google re:Work','https://rework.withgoogle.com/en/guides/understanding-team-effectiveness'];
+L.eurich=['What Self-Awareness Really Is (and How to Cultivate It)','HBR · ene. 2018','https://hbr.org/2018/01/what-self-awareness-really-is-and-how-to-cultivate-it'];
+L.rework=['Guide: Understand team effectiveness (Proyecto Aristóteles)','Google re:Work','https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness'];
 L.q12=['How to Measure Employee Engagement With the Q12','Gallup','https://www.gallup.com/workplace/356045/gallup-q12-employee-engagement-survey.aspx'];
 L.tours=['Tours of Duty: The New Employer-Employee Compact','HBR · jun. 2013','https://hbr.org/2013/06/tours-of-duty-the-new-employer-employee-compact'];
+L.gptw=['Research: 3 Employee Experiences Most Likely to Drive Retention','Great Place to Work · ene. 2024','https://www.greatplacetowork.com/press-releases/employee-experiences-drive-retention'];
 L.gzur=['Tour Google\'s Zurich Office in These 21 Amazing Photos','World Economic Forum · ene. 2018','https://www.weforum.org/stories/jobs-and-the-future-of-work/21-google-jp'];
 VIZ.her=function(){return vTres([['El anfitrión','Abre, modera y registra. Primero el líder; después rota.','El anfitrión cuida el tiempo y los cinco pasos. Que rote desarrolla capacidad en otros.'],['La presentación del ritual','El para qué, el superpoder y los cinco pasos: abrir, temas, resolver, lo pendiente y cerrar.','Resolver y lo pendiente se usan solo si el ritual lo demanda.'],['El Excel','Los acuerdos, los responsables y lo pendiente, con cuatro estados: pendiente, en proceso, fuera de fecha y terminado.','Solo si el ritual lo demanda. Los cuadros del encabezado se suman solos.'],['La encuesta','Tres frases de 1 a 5, cada una con una breve guía para responder con criterio: nos sirvió para el trabajo, valió el tiempo y salimos más unidos.','Meta: 70 % del equipo con promedio 4 o más. Quien marca 1 o 2 escribe qué faltó.']],'c4')};
 VIZ.resp=function(){return vTres([['Protege','el tiempo del ritual: nadie agenda reuniones a esa hora.','Ejemplo ilustrativo. El círculo de dirección dice en sala cómo lo hará.','P'],['Acompaña','las ediciones del ritual cuando el equipo lo pide.','Ejemplo ilustrativo. El círculo de dirección dice en sala cómo lo hará.','A'],['Reconoce','lo que cada equipo logra con su ritual.','Ejemplo ilustrativo. El círculo de dirección dice en sala cómo lo hará.','R']])};
@@ -3227,16 +3250,17 @@ var T4D={
   stand:'Cerramos el programa mirando lo que construimos. Cada equipo trae su <b>ritual con sus herramientas</b> y recibe el respaldo del círculo de dirección; cada líder vuelve a medir su <b>Hexágono Ubuntu</b> y elige la <b>huella</b> que quiere dejar en TMF.',
   goal:'Que cada equipo se lleve su ritual <b>con las herramientas para sostenerlo</b> y el respaldo del círculo de dirección, y que cada líder vea cuánto avanzó desde noviembre y <b>elija la huella</b> que quiere dejar en sí mismo, en su equipo, en su área y en TMF.',
   mom:[
-   {aux:'apertura',t:'Apertura',h:'Un juego para empezar',m:15,d:'Jugamos y salimos de la rutina.',blocks:[
+   {aux:'apertura',first:1,t:'Apertura',h:'Un juego para empezar',m:15,d:'Jugamos y salimos de la rutina.',blocks:[
      {type:'din',rompe:1,t:'¿Jugamos?',fmt:'team',m:7,
-      pasos:['Formamos <b>tres equipos</b>. Cada equipo se divide en tres: un grupo <b>actúa</b>, otro <b>adivina</b> y, de quienes adivinan, sale el <b>fiscal</b>.','Quienes actúan leen el mensaje y se organizan para representarlo. Los demás les dan la espalda.','Actuamos <b>sin hablar</b>, los tres equipos en paralelo.','Quienes adivinan escriben la situación tal cual la entendieron.','Leemos lo escrito y lo comparamos con el mensaje original.'],
-      guia:['El fiscal cuida, en el equipo siguiente, que nadie hable ni espíe el mensaje.','Gana quien lo escriba idéntico; si nadie lo logra, igual nos reímos.'],
-      mat:'Un mensaje secreto por equipo. Papel y lápiz.',
-      prod:'La situación escrita, tal cual la entendimos.'},
-     {type:'tema',k:'Antes de empezar',t:'A veces es bueno salir de la rutina',
+      pasos:['Formamos <b>tres equipos</b> y los numeramos: <b>1, 2 y 3</b>.','Cada equipo elige a su <b>fiscal</b>: entiende bien la dinámica y se encarga de que se cumpla.','Cada equipo se divide en dos grupos: uno <b>actúa</b> y el otro <b>adivina</b>. Quienes actúan leen el mensaje y se organizan; los demás les dan la espalda.','Actuamos <b>sin hablar</b>, los tres equipos en paralelo.','Quienes adivinan escriben la situación tal cual la entendieron.','Leemos lo escrito y lo comparamos con el mensaje original.'],
+       guia:['El fiscal rota: el del <b>equipo 1</b> va al <b>equipo 2</b>, el del <b>2</b> al <b>3</b> y el del <b>3</b> al <b>1</b>. Ahí cuida que nadie hable ni espíe el mensaje.','Gana quien lo escriba idéntico; si nadie lo logra, nos queda la anécdota.'],
+       mat:'Un mensaje secreto por equipo. Papel y lápiz.',dl:['pdf/taller-4-mensajes-secretos.pdf','Descargar los mensajes secretos (PDF)'],
+       prod:'La situación escrita, tal cual la entendimos.'},
+     {type:'tema',k:'',big:1,t:'A veces es bueno salir de la rutina',
       lead:'Jugar juntos nos saca de la rutina y nos acerca. Google lo lleva a sus oficinas: tiene <b>espacios de juego y recreación</b> porque parte de la idea de que las actividades compartidas generan ideas creativas e innovación.',
       body:'Un ambiente más creativo, más colectivo y más de comunidad también se construye así: haciendo cosas juntos fuera de lo de siempre.',
-      take:'Salir de la rutina también nos une.',src:['gzur']}
+      dato:'Y no es solo Google: en 2024, Great Place to Work encontró que quienes sienten que su trabajo es divertido tienen <b>1,7 veces más probabilidades de quedarse</b>.',
+       take:'Salir de la rutina también nos une.',src:['gzur','gptw']}
    ]},
    {t:'Lo que se repite se vuelve costumbre',m:55,d:'Las herramientas del ritual y cómo nos fue con él.',blocks:[
      {type:'tema',k:'Las herramientas',t:'Cuatro herramientas para cada ritual',
@@ -3335,7 +3359,7 @@ function openDeck(k){dk=k;di=0;deckFocus=document.activeElement;deck.hidden=fals
 function closeDeck(){deck.hidden=true;document.body.style.overflow='';if(deckFocus)deckFocus.focus()}
 function go(n){var len=DECKS[dk].slides.length;di=Math.max(0,Math.min(len-1,di+n));renderSlide()}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-present]');if(b)openDeck(b.dataset.present);var p=e.target.closest('[data-pdf]');if(p)deckPDF(p.dataset.pdf)});
-$('deckClose').onclick=closeDeck;$('deckPrev').onclick=function(){go(-1)};$('deckNext').onclick=function(){go(1)};if(/[?&]clean(&|$)/.test(location.search))deck.classList.add('clean');$('deckPdf').onclick=function(){deckPDF(dk)};
+$('deckClose').onclick=closeDeck;$('deckPrev').onclick=function(){go(-1)};$('deckNext').onclick=function(){go(1)};if(/[?&]clean(&|$)/.test(location.search))deck.classList.add('clean');
 document.addEventListener('keydown',function(e){if(deck.hidden)return;if(/^(input|textarea)$/i.test(e.target.tagName||'')&&e.key!=='Escape')return;if(e.key==='Escape')closeDeck();if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1)}if(e.key==='ArrowLeft')go(-1)});
 var tx=null;deck.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
 deck.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(dx<0?1:-1);tx=null});
