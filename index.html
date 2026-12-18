@@ -84,7 +84,13 @@ button:disabled{opacity:.5;cursor:default}
 .bars{display:grid;gap:10px}
 .bar{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:.92rem}
 .bar i{display:block;height:10px;border-radius:5px;background:var(--accent)}
-.bar span.track{background:var(--line);border-radius:5px;display:block}
+.bar span.track{background:var(--line);border-radius:5px;display:block;position:relative}
+.bars.cmp .bar{grid-template-columns:110px 1fr 34px 40px}
+.bars.cmp .bar u{position:absolute;left:0;top:-3px;height:16px;border:2px dashed var(--muted);border-radius:6px;box-sizing:border-box;text-decoration:none;opacity:.8}
+.bars.cmp .bar em{font-style:normal;font-weight:700;font-size:.85rem;text-align:right;color:var(--muted)}
+.bars.cmp .bar em.up{color:#1E8E5A}.bars.cmp .bar em.dn{color:#C0563B}
+.bars.cmp .bar.hd{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.bars.cmp .bar.hd b{font-weight:600}
+.cmpnote{margin:6px 0 4px;padding:10px 12px;border-radius:10px;background:var(--line);font-size:.92rem}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;word-break:break-all;letter-spacing:.06em}
 .team{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;background:var(--bg)}
 .team header{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -1859,12 +1865,13 @@ var WHEEL=[
  {n:'Coherencia',q:'¿Qué pienso? ¿Qué siento? ¿Qué hago?',s:'Lo que pienso, lo que siento y lo que hago van en la misma dirección.'},
  {n:'Cultura y propósito',q:'¿Qué hago visible de la cultura TMF?',s:'Hago visible la cultura de TMF en mi día a día.'}
 ];
-var LS_ANS='ua_ans_v2',LS_NAME='ua_name_v2',LS_TEAMS='ua_teams_v2',LS_WHEEL='ua_wheel_v2',LS_COMPR='ua_compr_v2',LS_LID='ua_lid_v2',LS_CEL='ua_cel_v2',LS_PROF='ua_prof_v2',LS_EQ='ua_eq_v2',LS_CIRC='ua_circ_v2';
+var LS_ANS='ua_ans_v2',LS_NAME='ua_name_v2',LS_TEAMS='ua_teams_v2',LS_WHEEL='ua_wheel_v2',LS_COMPR='ua_compr_v2',LS_LID='ua_lid_v2',LS_CEL='ua_cel_v2',LS_PROF='ua_prof_v2',LS_EQ='ua_eq_v2',LS_CIRC='ua_circ_v2',LS_HEXPREV='ua_hexprev_v2';
 ['ua_ans_v1','ua_name_v1','ua_teams_v1','ua_wheel_v1'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 
 /* ---------- Estado ---------- */
-var ans=new Array(24).fill(0),wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''},teams=[],compr=null,lid=null,eq={n:'',mbr:''},circ={n:'',mbr:''};
+var ans=new Array(24).fill(0),wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''},teams=[],compr=null,lid=null,eq={n:'',mbr:''},circ={n:'',mbr:''},hexPrev=null;
 (function(){
+  try{var hp0=JSON.parse(load(LS_HEXPREV)||'null');if(hp0&&/^[1-5]{24}$/.test(hp0.a))hexPrev=hp0}catch(e){}
   try{var k0=JSON.parse(load(LS_CIRC)||'null');if(k0&&typeof k0==='object')circ={n:String(k0.n||''),mbr:String(k0.mbr||'')}}catch(e){}
   try{var e0=JSON.parse(load(LS_EQ)||'null');if(e0&&typeof e0==='object')eq={n:String(e0.n||''),mbr:String(e0.mbr||'')}}catch(e){}
   var sa=load(LS_ANS);if(sa&&/^[0-5]{24}$/.test(sa))ans=sa.split('').map(Number);
@@ -1874,6 +1881,22 @@ var ans=new Array(24).fill(0),wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''}
   try{var t=JSON.parse(load(LS_TEAMS)||'[]');if(Array.isArray(t))teams=t.filter(function(x){return x&&(x.equipo||x.gesto||x.poder)})}catch(e){}
 })();
 function saveAns(){store(LS_ANS,ans.join(''));saveProf()}
+/* Histórico del Hexágono: la primera medición queda como «antes» al volver a medirse */
+function saveHexPrev(){if(hexPrev)store(LS_HEXPREV,JSON.stringify(hexPrev));else try{localStorage.removeItem(LS_HEXPREV)}catch(e){}saveProf()}
+function prevArr(){return hexPrev?hexPrev.a.split('').map(Number):null}
+function prevScores(){var a=prevArr();return POWERS.map(function(P,pi){var s=0;for(var k=0;k<4;k++)s+=a[pi*4+k];return s/4})}
+function prevSpIdx(){var a=prevArr();return POWERS.map(function(P,pi){return Math.round(avg(a.slice(pi*4,pi*4+4).map(pct)))})}
+function prevIdx(){return Math.round(avg(prevArr().map(pct)))}
+function hasCmp(){return !!hexPrev&&hexDone()}
+function dif(d){return d>0?'+'+d:d<0?'−'+(-d):'0'}
+function yj2(a){return a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0]}
+function cambio(){var a=prevSpIdx(),b=spIdx(),up=[],dn=[],di=hexIdx()-prevIdx();
+  POWERS.forEach(function(P,i){var d=b[i]-a[i];if(d>=10)up.push(P.n);else if(d<=-10)dn.push(P.n)});
+  return 'Antes tu Índice Ubuntu era '+prevIdx()+' y ahora es '+hexIdx()+': '+(di>0?'subió '+di+(di===1?' punto':' puntos'):di<0?'bajó '+(-di)+(di===-1?' punto':' puntos'):'se mantuvo')+'. '+
+    (up.length?'Avanzaste 10 puntos o más en '+yj2(up)+'. ':'')+(dn.length?'Bajaste 10 puntos o más en '+yj2(dn)+': a veces es una mirada más honesta, conversa qué cambió. ':'')+
+    (!up.length&&!dn.length?'Ningún superpoder se movió 10 puntos o más. Elige uno para seguir trabajando.':'')}
+function remeasure(){if(!hexDone()){openFlow('hex');return}if(!hexPrev)hexPrev={a:ans.join(''),t:Date.now()};ans=new Array(24).fill(0);saveHexPrev();saveAns();refresh();openFlow('hex')}
+document.addEventListener('click',function(e){if(e.target.closest('[data-remeasure]'))remeasure()});
 function saveWheel(){store(LS_WHEEL,JSON.stringify(wheel));saveProf()}
 function saveTeams(){store(LS_TEAMS,JSON.stringify(teams));saveProf()}
 function saveCompr(){if(compr)store(LS_COMPR,JSON.stringify(compr));else try{localStorage.removeItem(LS_COMPR)}catch(e){}saveProf()}
@@ -1910,11 +1933,15 @@ window.addEventListener('hashchange',function(){route(false)});
 function hexA(h,a){var m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h);if(!m)return h;return 'rgba('+parseInt(m[1],16)+','+parseInt(m[2],16)+','+parseInt(m[3],16)+','+a+')'}
 var LIGHT={line:'#C5D5E0',accent:'#1267E0',fg:'#10263A'};
 function pal(){return{line:css('--rule'),accent:css('--accent'),fg:css('--fg')}}
-function drawHex(cv,sc,p){
+function drawHex(cv,sc,p,ps){
   var c=cv.getContext('2d'),W=cv.width,cx=W/2,cy=W/2,R=W*.26,fs=W*.034;c.clearRect(0,0,W,W);
   function pt(i,r){var a=-Math.PI/2+i*Math.PI/3;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
   for(var ring=1;ring<=5;ring++){c.beginPath();for(var i=0;i<6;i++){var q=pt(i,R*ring/5);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.closePath();c.strokeStyle=p.line;c.lineWidth=ring===5?W*.004:W*.002;c.stroke()}
   for(var j=0;j<6;j++){var e=pt(j,R);c.beginPath();c.moveTo(cx,cy);c.lineTo(e[0],e[1]);c.strokeStyle=p.line;c.lineWidth=W*.002;c.stroke()}
+  if(ps){c.beginPath();ps.forEach(function(s,i){var q=pt(i,R*s/5);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.fillStyle=hexA(p.fg,.05);c.fill();c.setLineDash([W*.016,W*.011]);c.strokeStyle=hexA(p.fg,.6);c.lineWidth=W*.005;c.lineJoin='round';c.stroke();c.setLineDash([]);
+    c.font='600 '+fs*.82+'px Figtree,system-ui,sans-serif';c.textBaseline='middle';c.textAlign='left';var ly=W*.94,lx=W*.2;
+    c.setLineDash([W*.016,W*.011]);c.strokeStyle=hexA(p.fg,.6);c.lineWidth=W*.005;c.beginPath();c.moveTo(lx,ly);c.lineTo(lx+W*.07,ly);c.stroke();c.setLineDash([]);c.fillStyle=p.fg;c.fillText('Antes',lx+W*.09,ly);
+    c.strokeStyle=p.accent;c.lineWidth=W*.006;c.beginPath();c.moveTo(lx+W*.33,ly);c.lineTo(lx+W*.4,ly);c.stroke();c.fillText('Ahora',lx+W*.42,ly)}
   c.beginPath();sc.forEach(function(s,i){var q=pt(i,R*s/5);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();
   c.fillStyle=hexA(p.accent,.24);c.fill();c.strokeStyle=p.accent;c.lineWidth=W*.006;c.lineJoin='round';c.stroke();
   sc.forEach(function(s,i){var q=pt(i,R*s/5);c.beginPath();c.arc(q[0],q[1],W*.011,0,7);c.fillStyle=SPCOL[i];c.fill();c.strokeStyle='#fff';c.lineWidth=W*.003;c.stroke()});
@@ -1936,7 +1963,7 @@ function lectura(){
   function yj(a){return a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0]}
   var hi=yj(POWERS.filter(function(_,i){return sc[i]===mx}).map(function(P){return P.n}));
   var lo=yj(POWERS.filter(function(_,i){return sc[i]===mn}).map(function(P){return P.n}));
-  var n=hexIdx();return 'Tu Índice Ubuntu es '+n+' de 100: '+lvl(n).toLowerCase()+'. '+(mx===mn?'Tus seis superpoderes están parejos hoy. Elige el que más necesita tu equipo.':'Tu práctica más constante es '+hi+'. El mayor espacio para crecer está en '+lo+'. En el Taller 4 vuelves a medirte: subir 10 puntos en un superpoder es un avance real.');
+  var n=hexIdx();return 'Tu Índice Ubuntu es '+n+' de 100: '+lvl(n).toLowerCase()+'. '+(mx===mn?'Tus seis superpoderes están parejos hoy. Elige el que más necesita tu equipo.':'Tu práctica más constante es '+hi+'. El mayor espacio para crecer está en '+lo+'.'+(hexPrev?'':' Al volver a medirte, subir 10 puntos en un superpoder es un avance real.'));
 }
 function drawCharts(){
   var wb=$('wheelBox'),hb=$('hexBox');
@@ -1947,16 +1974,17 @@ function drawCharts(){
   }else wb.innerHTML='<div class="empty"><p>Cinco preguntas para mirarte como líder. Toma unos tres minutos.</p><div class="row" style="justify-content:center;margin-top:12px"><button type="button" data-flow="rueda">'+(wheel.s.some(Boolean)?'Continuar la rueda':'Empezar la rueda')+'</button></div></div>';
   if(hexDone()){
     var sc=scores(),si=spIdx(),hi=hexIdx();
-    hb.innerHTML='<div class="idx"><b>'+hi+'</b><span>de 100 · '+lvl(hi)+'</span><p>Mi Índice Ubuntu</p></div><canvas id="hexCanvas" width="900" height="900" role="img" aria-label="Gráfico de seis vértices con tu puntaje en cada superpoder"></canvas><div class="bars">'+POWERS.map(function(P,i){return '<div class="bar"><span>'+P.n+'</span><span class="track"><i style="width:'+si[i]+'%;background:'+SPCOL[i]+'"></i></span><b>'+si[i]+'</b></div>'}).join('')+'</div><p class="muted">'+lectura()+'</p><div class="row"><button type="button" class="small ghost" data-flow="hex">Revisar mis respuestas</button></div>';
-    drawHex($('hexCanvas'),sc,pal());
-  }else{var n=ans.filter(Boolean).length;hb.innerHTML='<div class="empty"><p>24 afirmaciones, una por cada poder. Responde según lo que haces habitualmente, no según lo que quisieras.</p><div class="row" style="justify-content:center;margin-top:12px"><button type="button" data-flow="hex">'+(n?'Continuar ('+n+' de 24)':'Empezar el Hexágono')+'</button></div></div>'}
+    var cm=hasCmp(),pv=cm?prevSpIdx():null,ph=cm?prevIdx():0;
+    hb.innerHTML='<div class="idx"><b>'+hi+'</b><span>de 100 · '+lvl(hi)+(cm?' · antes '+ph+' ('+dif(hi-ph)+')':'')+'</span><p>Mi Índice Ubuntu'+(cm?' · antes y ahora':'')+'</p></div><canvas id="hexCanvas" width="900" height="900" role="img" aria-label="Gráfico de seis vértices con tu puntaje en cada superpoder'+(cm?', con tu medición anterior en línea punteada':'')+'"></canvas><div class="bars'+(cm?' cmp':'')+'">'+(cm?'<div class="bar hd"><span></span><span></span><b>Ahora</b><em>Cambio</em></div>':'')+POWERS.map(function(P,i){return '<div class="bar"><span>'+P.n+'</span><span class="track">'+(cm?'<u style="width:'+pv[i]+'%"></u>':'')+'<i style="width:'+si[i]+'%;background:'+SPCOL[i]+'"></i></span><b>'+si[i]+'</b>'+(cm?'<em class="'+(si[i]-pv[i]>0?'up':si[i]-pv[i]<0?'dn':'')+'" title="Antes '+pv[i]+'">'+dif(si[i]-pv[i])+'</em>':'')+'</div>'}).join('')+'</div>'+(cm?'<p class="cmpnote"><b>Antes y ahora.</b> '+cambio()+'</p>':'')+'<p class="muted">'+lectura()+'</p><div class="row">'+(cm?'':'<button type="button" class="small" data-remeasure>Volver a medirme</button>')+'<button type="button" class="small ghost" data-flow="hex">Revisar mis respuestas</button></div>';
+    drawHex($('hexCanvas'),sc,pal(),cm?prevScores():null);
+  }else{var n=ans.filter(Boolean).length;hb.innerHTML='<div class="empty"><p>'+(hexPrev?'Tu Hexágono anterior quedó guardado (Índice Ubuntu '+prevIdx()+'). Responde de nuevo las 24 afirmaciones y al terminar verás el antes y el ahora.':'24 afirmaciones, una por cada poder. Responde según lo que haces habitualmente, no según lo que quisieras.')+'</p><div class="row" style="justify-content:center;margin-top:12px"><button type="button" data-flow="hex">'+(n?'Continuar ('+n+' de 24)':'Empezar el Hexágono')+'</button></div></div>'}
   var any=hexDone()||wheelDone();$('keepBox').hidden=!any;$('codeOut').textContent=any?(SHORT['UP'+myCode()]||'Generando…'):'Tu código aparece cuando completes la rueda o el Hexágono.';if(any){var mc='UP'+myCode();shortOf(mc).then(function(c){if(myCode()&&'UP'+myCode()===mc)setCode($('codeOut'),c===mc?myCode():c)})}setShare()
 }
 function myCode(){return (wheelDone()?wheel.s.join(''):'')+(hexDone()?ans.join(''):'')}
 function summaryText(){
   var n=nm.value.trim(),t='Mi perfil de liderazgo'+(n?' · '+n:'')+' · Ubuntu en acción, TMF Group Perú\n';
   if(wheelDone())t+='\nLa huella del líder · Índice de huella '+wheelIdx()+' / 100\n'+WHEEL.map(function(w,i){return w.n+': '+pct(wheel.s[i])+' / 100'}).join('\n')+(wheel.a?'\nYa tengo: '+wheel.a:'')+(wheel.b?'\nQuiero fortalecer: '+wheel.b:'')+'\n';
-  if(hexDone()){var sc=scores();var si=spIdx();t+='\nHexágono Ubuntu · Índice Ubuntu '+hexIdx()+' / 100 ('+lvl(hexIdx())+')\n'+POWERS.map(function(P,i){return P.n+': '+si[i]+' / 100'}).join('\n')+'\n'}
+  if(hexDone()){var sc=scores();var si=spIdx(),cm=hasCmp(),pv=cm?prevSpIdx():null;t+='\nHexágono Ubuntu · Índice Ubuntu '+hexIdx()+' / 100 ('+lvl(hexIdx())+')'+(cm?' · antes '+prevIdx():'')+'\n'+POWERS.map(function(P,i){return P.n+': '+si[i]+' / 100'+(cm?' (antes '+pv[i]+', '+dif(si[i]-pv[i])+')':'')}).join('\n')+'\n'+(cm?cambio()+'\n':'')}
   var sc2=SHORT['UP'+myCode()];return t+'\nMi código para recuperarlo: '+(sc2&&sc2.length===6?sc2:myCode());
 }
 function normCel(v){var d=(v||'').replace(/\D/g,'');if(d.length===9)d='51'+d;return d}
@@ -1965,14 +1993,15 @@ $('cel').addEventListener('input',setShare);
 /* ---------- Ingreso por celular (guardado local por número) ---------- */
 var activeCel=load(LS_CEL)||'';
 function loadReg(){try{return JSON.parse(load(LS_PROF)||'{}')||{}}catch(e){return {}}}
-function snapNow(){return {name:nm.value,ans:ans.join(''),wheel:wheel,teams:teams,compr:compr,lid:lid,eq:eq,circ:circ}}
+function snapNow(){return {name:nm.value,ans:ans.join(''),hp:hexPrev,wheel:wheel,teams:teams,compr:compr,lid:lid,eq:eq,circ:circ}}
 function saveProf(){if(!activeCel)return;var r=loadReg();r[activeCel]=snapNow();store(LS_PROF,JSON.stringify(r))}
 function persistWorking(){store(LS_ANS,ans.join(''));store(LS_WHEEL,JSON.stringify(wheel));store(LS_TEAMS,JSON.stringify(teams));store(LS_NAME,nm.value);
-  if(compr)store(LS_COMPR,JSON.stringify(compr));if(lid)store(LS_LID,JSON.stringify(lid));store(LS_EQ,JSON.stringify(eq));store(LS_CIRC,JSON.stringify(circ))}
-function resetState(){ans=new Array(24).fill(0);wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''};teams=[];compr=null;lid=null;eq={n:'',mbr:''};circ={n:'',mbr:''};circ={n:'',mbr:''};nm.value='';
-  [LS_ANS,LS_NAME,LS_TEAMS,LS_WHEEL,LS_COMPR,LS_LID,LS_EQ,LS_CIRC].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
+  if(compr)store(LS_COMPR,JSON.stringify(compr));if(lid)store(LS_LID,JSON.stringify(lid));store(LS_EQ,JSON.stringify(eq));store(LS_CIRC,JSON.stringify(circ));if(hexPrev)store(LS_HEXPREV,JSON.stringify(hexPrev))}
+function resetState(){ans=new Array(24).fill(0);hexPrev=null;wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''};teams=[];compr=null;lid=null;eq={n:'',mbr:''};circ={n:'',mbr:''};circ={n:'',mbr:''};nm.value='';
+  [LS_ANS,LS_NAME,LS_TEAMS,LS_WHEEL,LS_COMPR,LS_LID,LS_EQ,LS_CIRC,LS_HEXPREV].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
 function applySnap(s){resetState();
   if(typeof s.ans==='string'&&/^[0-5]{24}$/.test(s.ans))ans=s.ans.split('').map(Number);
+  if(s.hp&&/^[1-5]{24}$/.test(s.hp.a))hexPrev=s.hp;
   if(s.wheel&&s.wheel.s&&s.wheel.s.length===5)wheel=s.wheel;
   teams=Array.isArray(s.teams)?s.teams:[];compr=s.compr||null;lid=s.lid||null;eq=s.eq||{n:'',mbr:''};circ=s.circ||{n:'',mbr:''};nm.value=s.name||''}
 function fmtCel(c){return c?'+51 '+c.slice(2,5)+' '+c.slice(5,8)+' '+c.slice(8):''}
@@ -2012,7 +2041,7 @@ function restoreCode(v){v=(v||'').trim();
 function renderTools(){
   var w=wheel.s.filter(Boolean).length,hh=ans.filter(Boolean).length;
   var TT={
-   hex:{id:'hex',c:'#B77BC8',c2:'#5B5BD6',no:'Personal · 1 de 2',tags:['Construcción del líder','Índice Ubuntu','7 min'],h:'Hexágono Ubuntu',d:'24 afirmaciones sobre lo que haces habitualmente. Te da tu Índice Ubuntu de 0 a 100, para compararlo en el Taller 4, el 18 de diciembre.',n:hh,of:24,ok:hexDone()?'Completo · Índice Ubuntu '+hexIdx()+' de 100':''},
+   hex:{id:'hex',c:'#B77BC8',c2:'#5B5BD6',no:'Personal · 1 de 2',tags:['Construcción del líder','Índice Ubuntu','7 min'],h:'Hexágono Ubuntu',d:'24 afirmaciones sobre lo que haces habitualmente. Te da tu Índice Ubuntu de 0 a 100. En el Taller 4 vuelves a medirte y ves el antes y el ahora.',n:hh,of:24,ok:hexDone()?'Completo · Índice Ubuntu '+hexIdx()+' de 100'+(hexPrev?' · antes '+prevIdx():''):''},
    rueda:{id:'rueda',c:'#2FB7B0',c2:'#1267E0',no:'Personal · 2 de 2',tags:['Huella del líder','Índice de huella','2 min'],h:'La huella del líder',d:'Cinco preguntas para mirarte como líder y dos para decidir qué quieres fortalecer.',n:w,of:5,ok:wheelDone()?'Completo · Índice de huella '+wheelIdx()+' de 100':''},
    piloto:{id:'piloto',c:'#C98A4B',c2:'#D9738F',no:'Equipo · 1 de 2',tags:['Rituales con sentido','Piloto de un mes','8 pasos'],h:'Ritual de mi equipo',d:'El ritual que tu equipo practicará durante un mes: qué hacen, cuándo, quién conduce y cómo sabrán que funciona.',n:teams.length?1:0,of:0,ti:teams.length?0:null},
    compr:{id:'compr',c:'#5B5BD6',c2:'#1267E0',no:'Equipo · 2 de 2',tags:['El respaldo de la dirección','5 pasos'],h:'Compromiso del círculo de dirección con los equipos',d:'Qué protege, cómo acompaña y cómo reconoce el círculo de dirección los rituales de sus equipos.',n:compr?1:0,of:0},
@@ -2022,7 +2051,7 @@ function renderTools(){
     var st=x.of?(x.n===0?'Sin empezar':x.n<x.of?x.n+' de '+x.of:(x.ok||'Completo')):(x.n?'Completo':'Sin empezar');
     var lb=x.n===0?'Empezar':x.of&&x.n<x.of?'Continuar':'Revisar';
     return '<div class="tool'+((x.of?x.n>=x.of:x.n)?' fin':'')+'"><i class="ic" aria-hidden="true" style="background:radial-gradient(circle at 32% 28%,#fff 0,'+x.c+' 45%,'+x.c2+' 100%)"></i><p class="no">'+x.no+'</p><div class="tags">'+x.tags.map(function(g){return '<span>'+g+'</span>'}).join('')+'</div><h3>'+x.h+'</h3><p class="muted">'+x.d+'</p>'+
-      '<p class="st">'+st+(x.of?'<i><b style="width:'+(x.n/x.of*100)+'%"></b></i>':'')+'</p><button type="button" data-flow="'+x.id+'"'+(x.ti!=null?' data-ti="'+x.ti+'"':'')+'>'+lb+'</button></div>'}
+      '<p class="st">'+st+(x.of?'<i><b style="width:'+(x.n/x.of*100)+'%"></b></i>':'')+'</p>'+(x.id==='hex'&&hexDone()&&!hexPrev?'<button type="button" data-remeasure>Volver a medirme</button>':'<button type="button" data-flow="'+x.id+'"'+(x.ti!=null?' data-ti="'+x.ti+'"':'')+'>'+lb+'</button>')+'</div>'}
   $('toolsP').innerHTML='<div class="tgroup"><header><p class="eyebrow">Personal</p><h2>Dos actividades para mí</h2><p class="muted">Quedan en este dispositivo y en tu PDF. Nadie las ve si tú no las compartes.</p></header><div class="tools">'+card(TT.hex)+card(TT.rueda)+'</div></div>';
   $('toolsE').innerHTML='<div class="tgroup"><header><p class="eyebrow">Equipo</p><h2>Dos actividades del equipo</h2><p class="muted">Se completan en el Taller 3: el ritual en la Dinámica 3 y el compromiso del círculo de dirección en la Dinámica 5. Al terminar, se envían a cada integrante con el código del equipo.</p></header><div class="tools">'+card(TT.piloto)+card(TT.compr)+'</div></div>';
   $('toolsL').innerHTML='<div class="tgroup"><header><p class="eyebrow">Círculo de líderes</p><h2>Una actividad del círculo de líderes</h2><p class="muted">Se completa en la Dinámica 6 del Taller 3, entre los líderes de todas las áreas. Al terminar, se envía a cada líder con el código del círculo.</p></header><div class="tools">'+card(TT.lideres)+'</div></div>';
@@ -2185,6 +2214,7 @@ function closeFlow(){
   if(!F)return;commit();
   if(F.key==='compr'&&compr&&!(compr.protege||compr.acompana||compr.reconoce)){compr=null;saveCompr()}
   if(F.key==='lideres'&&lid&&!(lid.practica||lid.oport||lid.ritual)){lid=null;saveLid()}
+  if(F.key==='hex'&&hexPrev&&!ans.some(Boolean)){ans=prevArr();hexPrev=null;saveHexPrev();saveAns()}
   if(F.key==='piloto'){teams=teams.filter(function(x){return x.equipo||x.gesto||x.poder});saveTeams()}
   F=null;flow.hidden=true;document.body.style.overflow='';refresh();if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
@@ -2194,7 +2224,7 @@ function renderStep(){
   $('flowProg').style.width=(Math.min(F.i,n)/n*100)+'%';$('flowPrev').disabled=F.i===0;
   if(F.i>=n){
     $('flowCount').textContent='';$('flowNext').textContent=F.key==='piloto'||F.key==='compr'||F.key==='lideres'?'Enviar al equipo':'Enviar mi PDF';
-    var msg=F.key==='rueda'?'Tu rueda quedó guardada. Ahora envía a tu celular el PDF con tus resultados y tu código.':F.key==='hex'?'Tu Hexágono quedó guardado. Ahora envía a tu celular el PDF con tus resultados y tu código.':F.key==='lideres'?'El compromiso de los líderes quedó registrado. Ahora envíenlo a cada integrante con el código del equipo.':F.key==='compr'?'El compromiso del círculo de dirección quedó registrado. Ahora envíenlo a cada integrante con el código del equipo.':'El ritual quedó registrado. Ahora envíenlo a cada integrante con el código del equipo y agenden el check-in.';
+    var msg=F.key==='rueda'?'Tu rueda quedó guardada. Ahora envía a tu celular el PDF con tus resultados y tu código.':F.key==='hex'?(hexPrev?'Tu Hexágono de hoy quedó guardado junto al anterior. Mira el antes y el ahora en Mi espacio y envía a tu celular el PDF con los dos.':'Tu Hexágono quedó guardado. Ahora envía a tu celular el PDF con tus resultados y tu código.'):F.key==='lideres'?'El compromiso de los líderes quedó registrado. Ahora envíenlo a cada integrante con el código del equipo.':F.key==='compr'?'El compromiso del círculo de dirección quedó registrado. Ahora envíenlo a cada integrante con el código del equipo.':'El ritual quedó registrado. Ahora envíenlo a cada integrante con el código del equipo y agenden el check-in.';
     st.innerHTML='<div class="step done"><i class="orb" aria-hidden="true"></i><h2>Listo</h2><p class="help">'+msg+'</p></div>';$('flowNext').focus();return;
   }
   var s=F.steps[F.i],v=s.val(),off=F.steps[0].type==='intro'?1:0;
@@ -2640,7 +2670,8 @@ async function buildProfile(){
   await fontsReady();var cv=mk(PW,PH),c=cv.getContext('2d'),k=210/PW,name=nm.value.trim()||'Mi perfil',pages=[],imgs=[],codeList=[];
   var sc=hexDone()?scores():[],wn=wheelDone();
   var wl=[];if(wheel.a)wl.push(['Ya tengo',wheel.a]);if(wheel.b)wl.push(['Quiero fortalecer',wheel.b]);
-  var hexO=hexDone()?{eyebrow:'Construcción del líder · Índice Ubuntu',title:'Hexágono Ubuntu',draw:function(t){drawHex(t,sc,LIGHT)},rows:POWERS.map(function(P,i){return [P.n,spIdx()[i]/20,spIdx()[i]+' / 100',SPCOL[i]]}),rh:56,ch:340,notes:[['Lectura',lectura()]]}:{empty:1,eyebrow:'Construcción del líder · Índice Ubuntu',title:'Hexágono Ubuntu'};
+  var cmP=hasCmp(),pvP=cmP?prevSpIdx():null;
+  var hexO=hexDone()?{eyebrow:'Construcción del líder · Índice Ubuntu'+(cmP?' · antes y ahora':''),title:'Hexágono Ubuntu',draw:function(t){drawHex(t,sc,LIGHT,cmP?prevScores():null)},rows:POWERS.map(function(P,i){return [P.n,spIdx()[i]/20,spIdx()[i]+' / 100'+(cmP?' · antes '+pvP[i]:''),SPCOL[i]]}),rh:56,ch:340,notes:(cmP?[['Antes y ahora',cambio()]]:[]).concat([['Lectura',lectura()]])}:{empty:1,eyebrow:'Construcción del líder · Índice Ubuntu',title:'Hexágono Ubuntu'};
   var whO=wn?{eyebrow:'Huella del líder · Índice de huella',title:'La huella del líder',draw:function(t){drawWheel(t,wheel.s,LIGHT)},rows:RING.slice().reverse().map(function(i){return [WHEEL[i].n,wheel.s[i]?(wheel.s[i]-1)*1.25:0,pct(wheel.s[i])+' / 100',SPCOL[i]]}),rh:60,ch:300,notes:[['Índice de huella',wheelIdx()+' / 100 · '+lvl(wheelIdx())]].concat(wl)}:{empty:1,eyebrow:'Huella del líder · Índice de huella',title:'La huella del líder'};
   var items=[{h:toolBand(c,0,hexO,true),draw:function(c,y){return toolBand(c,y,hexO)}},{h:toolBand(c,0,whO,true),draw:function(c,y){return toolBand(c,y,whO)}}],dn=[];WHEEL.forEach(function(w,i){if(wheel.n[i])dn.push([w.n,wheel.n[i]])});
   if(dn.length)items.push({h:notesH(c,dn),draw:function(c,y){return notesBand(c,y,dn)}});
@@ -2734,8 +2765,8 @@ $('eqPdf').onclick=function(){sendTeamPdf('eq')};$('lidPdf').onclick=function(){
 /* Borrar mis datos de este dispositivo */
 $('wipeBtn').onclick=function(){var b=$('wipeBtn');
   if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Confirmar: borrar todo';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='Borrar mis datos de este dispositivo'}},4000);return}
-  [LS_ANS,LS_NAME,LS_TEAMS,LS_WHEEL,LS_COMPR,LS_LID,LS_CEL,LS_EQ,LS_CIRC].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});var rg=loadReg();if(activeCel){delete rg[activeCel];store(LS_PROF,JSON.stringify(rg))}activeCel='';$('cel').value='';compr=null;lid=null;eq={n:'',mbr:''};
-  ans=new Array(24).fill(0);wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''};teams=[];nm.value='';delete b.dataset.sure;b.textContent='Borrar mis datos de este dispositivo';refresh();toast('Listo: borré tus datos de este dispositivo')};
+  [LS_ANS,LS_NAME,LS_TEAMS,LS_WHEEL,LS_COMPR,LS_LID,LS_CEL,LS_EQ,LS_CIRC,LS_HEXPREV].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});var rg=loadReg();if(activeCel){delete rg[activeCel];store(LS_PROF,JSON.stringify(rg))}activeCel='';$('cel').value='';compr=null;lid=null;eq={n:'',mbr:''};
+  ans=new Array(24).fill(0);hexPrev=null;wheel={s:[0,0,0,0,0],n:['','','','',''],a:'',b:''};teams=[];nm.value='';delete b.dataset.sure;b.textContent='Borrar mis datos de este dispositivo';refresh();toast('Listo: borré tus datos de este dispositivo')};
 
 /* ---------- Taller 3: un solo contenido para la página (artículo), la presentación y el PDF ---------- */
 L.ritz=['How to Become the Ritz-Carlton of Your Industry in 7 Steps (Micah Solomon)','Entrepreneur · ene. 2024','https://www.entrepreneur.com/leadership/how-to-become-the-ritz-carlton-of-your-industry-in-7/467592'];
@@ -3227,7 +3258,7 @@ var T4D={
    {t:'La huella que elegimos dejar',m:45,d:'Nos miramos, contrastamos con un par y elegimos nuestra huella.',blocks:[
      {type:'din',t:'Mi Hexágono de diciembre',fmt:'indpair',m:20,
       para:'Ver qué cambió desde noviembre y contrastar lo que quiero proyectar con lo que ven los demás.',
-      pasos:['Entro a <b>Mi espacio</b> con mi código personal (2 min).','Rehago el <b>Hexágono Ubuntu</b> en mi celular (6 min).','Lo comparo con noviembre: ¿qué cambió? (2 min).','Con un par: lo que quiero proyectar, ¿es lo que ves? (6 min).','Dos o tres parejas, voluntarias, lo cuentan al grupo (4 min).'],
+      pasos:['Entro a <b>Mi espacio</b>: en el mismo celular, con mi número; en otro, con mi código (2 min).','Toco <b>Volver a medirme</b> y rehago el <b>Hexágono Ubuntu</b> (6 min).','Miro el <b>antes y el ahora</b>: ¿qué cambió? (2 min).','Con un par: lo que quiero proyectar, ¿es lo que ves? (6 min).','Dos o tres parejas, voluntarias, lo cuentan al grupo (4 min).'],
       guia:['<b>Para leerlo:</b> subir 10 puntos en un superpoder ya es un avance que se nota. Es personal: no se muestran puntajes en sala.','<b>Yo digo:</b> «Quiero trabajar… y creo que estoy proyectando…». <b>Mi par responde:</b> «Lo que yo veo es…» y «Te sugiero…». Hablamos de conductas, no de la persona.'],
       mat:'El celular y mi código personal.',
       prod:'Un superpoder y una conducta para seguir trabajando.',link:['#perfil','Abrir Mi espacio']},
